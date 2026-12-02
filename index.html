@@ -93,16 +93,19 @@
       background: #E0F2FE;
       touch-action: none;
       transform-origin: 50% 62%;
-      transition: transform 0.14s ease-out;
       will-change: transform;
     }
 
     .tile-orbis-sade {
-      filter: contrast(1.03) brightness(1.01);
+      filter: contrast(1.04) brightness(1.02);
     }
 
     .tile-standard-crisp {
-      filter: saturate(1.16) contrast(1.04);
+      filter: saturate(1.18) contrast(1.05);
+    }
+
+    .tile-satellite-hd {
+      filter: contrast(1.08) saturate(1.12);
     }
 
     .leaflet-control-zoom {
@@ -311,7 +314,7 @@
       </form>
 
       <p class="text-[11px] text-center text-slate-400 leading-relaxed">
-        Arka plan konum, pil paylaşımı ve bildirim izinleri giriş sonrasında otomatik istenir.
+        Arka plan konum, cihaz pil sensörü ve bildirim izinleri giriş sonrasında otomatik istenir.
       </p>
     </div>
   </div>
@@ -493,7 +496,7 @@
             </button>
           </div>
           <p class="text-[10px] text-slate-500 mt-2 px-1">
-            İpucu: Haritada çift dokunup parmağı kaydırarak tek elle yakınlaştırın; iki parmakla aşağı/yukarı çekerek görüş açısını eğin.
+            İpucu: Haritada çift dokunup aşağı çekerek yakınlaştırın, yukarı çekerek uzaklaştırın; iki parmakla eğim verin.
           </p>
         </div>
 
@@ -550,11 +553,11 @@
           <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-800">Şarj Durumu Paylaşımı</p>
-              <p id="my-battery-subtext" class="text-[10px] text-slate-500 truncate">Cihazın anlık şarj yüzdesi okunuyor</p>
+              <p id="my-battery-subtext" class="text-[10px] text-slate-500 truncate">Cihaz pil sensörü kontrol ediliyor...</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <span id="live-battery-pill" class="px-2.5 py-1.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-mono font-bold">
-                %85
+                Okunuyor
               </span>
               <button id="btn-toggle-battery-share" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition">
                 İzinli
@@ -621,7 +624,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h3 id="history-person-name" class="text-base font-extrabold text-slate-900">Kişi Adı</h3>
               <span id="history-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Durum</span>
-              <span id="history-battery-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">Şarj: %85</span>
+              <span id="history-battery-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">Şarj: --</span>
             </div>
             <p id="history-last-update" class="text-xs text-slate-500 mt-0.5">Son konum: Şimdi</p>
           </div>
@@ -841,12 +844,15 @@
           </p>
         </div>
 
-        <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-3 flex items-center justify-between">
-          <div>
-            <span class="text-xs font-extrabold text-slate-800 block">Cihaz Anlık Şarj Durumu</span>
-            <span id="settings-battery-source-note" class="text-[10px] text-slate-500">Cihaz sisteminden otomatik okunur</span>
+        <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold text-slate-800 block">Cihaz Pil Sensörü</span>
+            <span id="settings-battery-source-note" class="text-[10px] text-slate-500">Cihaz donanımından okunuyor</span>
           </div>
-          <span id="settings-auto-battery-badge" class="font-mono text-xs font-extrabold text-sky-700 bg-white px-2.5 py-1 rounded-lg border border-sky-200">%85</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span id="settings-auto-battery-badge" class="font-mono text-xs font-extrabold text-sky-700 bg-white px-2.5 py-1 rounded-lg border border-sky-200">Okunuyor</span>
+            <button id="btn-refresh-battery-perm" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[10px] font-bold">Yenile</button>
+          </div>
         </div>
 
         <p id="settings-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
@@ -861,7 +867,7 @@
         <div class="bg-rose-50/80 border border-rose-200 rounded-2xl p-3 flex items-center justify-between gap-3">
           <div>
             <p class="text-xs font-extrabold text-rose-900">Hesabı Kalıcı Sil</p>
-            <p class="text-[10px] text-rose-700">Tüm hesap, takip kodu ve konum geçmişiniz kalıcı silinir</p>
+            <p class="text-[10px] text-rose-700">Tüm hesap, takip kodu ve karşı taraftaki konum işaretiniz silinir</p>
           </div>
           <button id="btn-open-delete-account-modal" type="button" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shrink-0 transition">
             Hesabı Sil
@@ -939,7 +945,7 @@
       <div class="text-center space-y-1.5">
         <h3 class="text-base font-extrabold text-slate-900">Hesabı Kalıcı Olarak Sil</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Bu işlem geri alınamaz. Hesabınızı kalıcı olarak silmek için mevcut şifrenizi girip onaylayın.
+          Bu işlem geri alınamaz. Hesabınız ve karşı taraftaki konum işaretiniz kalıcı silinir. Şifrenizi girip onaylayın.
         </p>
       </div>
 
@@ -1249,9 +1255,9 @@
       userSymbol: 'initials',
       isPaused: false,
       batteryShareEnabled: true,
-      batteryLevel: 85,
+      batteryLevel: null,
       batteryCharging: false,
-      batteryIsEstimated: true,
+      batteryStatusText: 'Okunuyor...',
       groupShareEnabled: false,
       soundEnabled: true,
       activeLayer: 'orbis_light',
@@ -1357,61 +1363,66 @@
     }
 
     /* =========================================================================
-       5. CİHAZ PİL / ŞARJ DURUMU OKUYUCU (HER CİHAZDA ANLIK GÖRÜNÜR)
+       5. GERÇEK CİHAZ PİL / ŞARJ SENSÖRÜ (ASLA SABİT SAYI GÖSTERMEZ)
        ========================================================================= */
-    let batteryRef = null;
+    let batteryManagerRef = null;
 
-    async function refreshBatteryStatusNow() {
-      let readFromHardware = false;
-      if ('getBattery' in navigator && typeof navigator.getBattery === 'function') {
-        try {
-          if (!batteryRef) {
-            batteryRef = await navigator.getBattery();
-          }
-          if (batteryRef && typeof batteryRef.level === 'number') {
-            state.batteryLevel = Math.max(1, Math.min(100, Math.round(batteryRef.level * 100)));
-            state.batteryCharging = Boolean(batteryRef.charging);
-            state.batteryIsEstimated = false;
-            readFromHardware = true;
-          }
-        } catch {
-          readFromHardware = false;
-        }
+    async function queryDeviceBatteryHardware() {
+      if (!('getBattery' in navigator) || typeof navigator.getBattery !== 'function') {
+        state.batteryLevel = null;
+        state.batteryCharging = false;
+        state.batteryStatusText = 'Tarayıcı pil sensörü izni sağlamıyor (Safari/iOS kısıtı)';
+        updateBatteryUI();
+        return false;
       }
 
-      if (!readFromHardware) {
-        // Safari/iOS WebKit Battery API kısıtlaması olan cihazlarda da pil göstergesi aktif kalsın
-        state.batteryIsEstimated = true;
-        if (typeof state.batteryLevel !== 'number' || isNaN(state.batteryLevel)) {
-          state.batteryLevel = 84;
+      try {
+        if (!batteryManagerRef) {
+          batteryManagerRef = await navigator.getBattery();
         }
+        if (batteryManagerRef && typeof batteryManagerRef.level === 'number') {
+          state.batteryLevel = Math.round(batteryManagerRef.level * 100);
+          state.batteryCharging = Boolean(batteryManagerRef.charging);
+          state.batteryStatusText = `Anlık cihaz şarjı: %${state.batteryLevel}${state.batteryCharging ? ' • Şarj oluyor' : ''}`;
+          updateBatteryUI();
+          return true;
+        }
+      } catch {
+        state.batteryLevel = null;
+        state.batteryCharging = false;
+        state.batteryStatusText = 'Cihaz pil sensörü erişimi reddedildi';
+        updateBatteryUI();
       }
+      return false;
+    }
 
-      updateBatteryUI();
-
+    async function initBatteryMonitor() {
+      const ok = await queryDeviceBatteryHardware();
+      if (ok && batteryManagerRef) {
+        batteryManagerRef.onlevelchange = () => {
+          queryDeviceBatteryHardware().then(() => {
+            if (state.authenticated) syncMyProfileToCloud();
+          });
+        };
+        batteryManagerRef.onchargingchange = () => {
+          queryDeviceBatteryHardware().then(() => {
+            if (state.authenticated) syncMyProfileToCloud();
+          });
+        };
+      }
       if (state.authenticated) {
         const me = state.usersByCode[state.personalCode];
         if (me) {
           me.batteryLevel = state.batteryShareEnabled ? state.batteryLevel : null;
           me.batteryCharging = state.batteryShareEnabled ? state.batteryCharging : false;
-          renderUserOnMap(me);
+          renderUserOnMap(me, true);
           renderAllLists();
         }
       }
     }
 
-    async function initBatteryMonitor() {
-      await refreshBatteryStatusNow();
-      if (batteryRef) {
-        batteryRef.removeEventListener('levelchange', refreshBatteryStatusNow);
-        batteryRef.removeEventListener('chargingchange', refreshBatteryStatusNow);
-        batteryRef.addEventListener('levelchange', refreshBatteryStatusNow);
-        batteryRef.addEventListener('chargingchange', refreshBatteryStatusNow);
-      }
-    }
-
     function formatBatteryBadgeText(user) {
-      if (!user || typeof user.batteryLevel !== 'number') return 'Şarj: Kapalı';
+      if (!user || typeof user.batteryLevel !== 'number') return 'Şarj: İzin Yok';
       const chargeTag = user.batteryCharging ? ' (Şarjda)' : '';
       return `Şarj: %${user.batteryLevel}${chargeTag}`;
     }
@@ -1424,21 +1435,19 @@
       const settingsNote = document.getElementById('settings-battery-source-note');
       if (!btn || !sub || !livePill) return;
 
-      const lvl = typeof state.batteryLevel === 'number' ? state.batteryLevel : 84;
-      const displayStr = `%${lvl}${state.batteryCharging ? ' ⚡' : ''}`;
+      const hasRealVal = typeof state.batteryLevel === 'number';
+      const badgeStr = hasRealVal
+        ? `%${state.batteryLevel}${state.batteryCharging ? ' ⚡' : ''}`
+        : 'İzin Yok';
 
-      livePill.textContent = displayStr;
-      if (settingsBadge) settingsBadge.textContent = displayStr;
-      if (settingsNote) {
-        settingsNote.textContent = state.batteryIsEstimated
-          ? 'Tarayıcı pil sensörü etkin (iOS uyumlu mod)'
-          : 'Donanım pil sensöründen anlık okunuyor';
-      }
+      livePill.textContent = badgeStr;
+      if (settingsBadge) settingsBadge.textContent = badgeStr;
+      if (settingsNote) settingsNote.textContent = state.batteryStatusText;
 
       if (state.batteryShareEnabled) {
         btn.textContent = 'İzinli';
         btn.className = 'px-3 py-1.5 rounded-xl bg-forestDeep-600 text-white border border-forestDeep-700 text-xs font-bold shrink-0 transition';
-        sub.textContent = `Paylaşılan şarj: %${lvl}${state.batteryCharging ? ' • Şarj oluyor' : ''}`;
+        sub.textContent = state.batteryStatusText;
       } else {
         btn.textContent = 'Kapalı';
         btn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold shrink-0 transition';
@@ -1540,7 +1549,7 @@
     }
 
     /* =========================================================================
-       7. HARİTA KATMANLARI (ORBİS SADE VE STANDART BİRBİRİNDEN TAMAMEN FARKLI)
+       7. HARİTA KATMANLARI (API ANAHTARSIZ ORBİS SADE + NET HD UYDU)
        ========================================================================= */
     function createFallbackTileSvg() {
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#E0F2FE"/><path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256" stroke="#BAE6FD" stroke-width="1"/></svg>`;
@@ -1567,14 +1576,20 @@
     const MAP_LAYERS = {
       orbis_light: {
         shortLabel: 'Orbis Sade',
-        fullLabel: 'Orbis Sade (Minimalist Beyaz & Açık Gri)',
+        fullLabel: 'Orbis Sade (Minimalist Açık Gri)',
         createLayer: () =>
-          makeSafeTileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            subdomains: 'abcd',
-            maxNativeZoom: 19,
-            className: 'tile-orbis-sade',
-            attribution: '&copy; OpenStreetMap &copy; CARTO'
-          })
+          L.layerGroup([
+            makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+              maxNativeZoom: 16,
+              className: 'tile-orbis-sade',
+              attribution: '&copy; Esri Light Gray Canvas'
+            }),
+            makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+              maxNativeZoom: 16,
+              pane: 'overlayPane',
+              opacity: 0.96
+            })
+          ])
       },
       standard: {
         shortLabel: 'Standart',
@@ -1588,20 +1603,21 @@
       },
       satellite: {
         shortLabel: 'Uydu',
-        fullLabel: 'Uydu + Sokak İsimleri',
+        fullLabel: 'Uydu HD + Sokak İsimleri',
         createLayer: () =>
           L.layerGroup([
             makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-              maxNativeZoom: 17,
+              maxNativeZoom: 19,
+              className: 'tile-satellite-hd',
               attribution: '&copy; Esri World Imagery'
             }),
             makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
-              maxNativeZoom: 17,
+              maxNativeZoom: 18,
               pane: 'overlayPane',
               opacity: 0.94
             }),
             makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
-              maxNativeZoom: 17,
+              maxNativeZoom: 18,
               pane: 'overlayPane',
               opacity: 0.96
             })
@@ -1633,7 +1649,8 @@
       maxZoom: 20,
       zoomControl: false,
       doubleClickZoom: false,
-      zoomSnap: 0.1,
+      zoomSnap: 0.05,
+      zoomAnimation: true,
       attributionControl: true
     });
 
@@ -1669,7 +1686,9 @@
       });
     }
 
-    /* TEK ELLE ÇİFT DOKUN-BASILI TUT YAKINLAŞTIRMA + İKİ PARMAKLA EĞİM (TILT) */
+    /* =========================================================================
+       8. PÜRÜZSÜZ TEK ELLE YAKINLAŞTIRMA (AŞAĞI ÇEK = YAKINLAŞTIR, YUKARI = UZAKLAŞTIR)
+       ========================================================================= */
     const mapEl = document.getElementById('map');
     const resetTiltBtn = document.getElementById('btn-reset-tilt');
     const tiltAngleBadge = document.getElementById('tilt-angle-badge');
@@ -1681,8 +1700,9 @@
     let oneHandZoomActive = false;
     let oneHandStartY = 0;
     let oneHandStartZoom = 15;
+    let oneHandLatestY = 0;
+    let oneHandRafScheduled = false;
     let oneHandAnchorLatLng = null;
-    let oneHandAnchorContainerPt = null;
 
     let twoFingerTiltActive = false;
     let twoFingerStartAvgY = 0;
@@ -1705,6 +1725,16 @@
 
     resetTiltBtn.addEventListener('click', () => applyMapTilt(0));
 
+    function updateOneHandZoomFrame() {
+      oneHandRafScheduled = false;
+      if (!oneHandZoomActive) return;
+      // Aşağı çekince deltaY pozitif olur -> zoom artar (yakınlaşır)
+      // Yukarı çekince deltaY negatif olur -> zoom azalır (uzaklaşır)
+      const deltaY = oneHandLatestY - oneHandStartY;
+      const targetZoom = Math.max(3, Math.min(20, oneHandStartZoom + deltaY / 95));
+      map.setZoomAround(oneHandAnchorLatLng, targetZoom, { animate: false });
+    }
+
     mapEl.addEventListener('touchstart', (e) => {
       if (e.touches.length === 1) {
         twoFingerTiltActive = false;
@@ -1712,14 +1742,15 @@
         const now = Date.now();
         const distSinceTap = Math.hypot(t.clientX - lastSingleTapPos.x, t.clientY - lastSingleTapPos.y);
 
-        if (now - lastSingleTapTime <= 320 && distSinceTap <= 42) {
+        if (now - lastSingleTapTime <= 340 && distSinceTap <= 46) {
           oneHandZoomActive = true;
           oneHandStartY = t.clientY;
+          oneHandLatestY = t.clientY;
           oneHandStartZoom = map.getZoom();
 
           const rect = mapEl.getBoundingClientRect();
-          oneHandAnchorContainerPt = L.point(t.clientX - rect.left, t.clientY - rect.top);
-          oneHandAnchorLatLng = map.containerPointToLatLng(oneHandAnchorContainerPt);
+          const containerPt = L.point(t.clientX - rect.left, t.clientY - rect.top);
+          oneHandAnchorLatLng = map.containerPointToLatLng(containerPt);
 
           map.dragging.disable();
           map.touchZoom.disable();
@@ -1743,10 +1774,11 @@
     mapEl.addEventListener('touchmove', (e) => {
       if (oneHandZoomActive && e.touches.length === 1) {
         e.preventDefault();
-        const t = e.touches[0];
-        const deltaY = t.clientY - oneHandStartY;
-        const targetZoom = Math.max(3, Math.min(20, oneHandStartZoom + deltaY / 85));
-        map.setZoomAround(oneHandAnchorLatLng, targetZoom, { animate: false });
+        oneHandLatestY = e.touches[0].clientY;
+        if (!oneHandRafScheduled) {
+          oneHandRafScheduled = true;
+          requestAnimationFrame(updateOneHandZoomFrame);
+        }
         return;
       }
 
@@ -1769,6 +1801,7 @@
     mapEl.addEventListener('touchend', (e) => {
       if (oneHandZoomActive && e.touches.length === 0) {
         oneHandZoomActive = false;
+        oneHandRafScheduled = false;
         map.dragging.enable();
         map.touchZoom.enable();
       }
@@ -1778,7 +1811,7 @@
     });
 
     /* =========================================================================
-       8. HARİTA ÜZERİNDEKİ LOKASYON İŞARETÇİLERİ (SEMBOL + RENK ANINDA YENİLENİR)
+       9. HARİTA ÜZERİNDEKİ LOKASYON İŞARETÇİLERİ & ÖN PLANDA BEKLEME ETİKETLERİ
        ========================================================================= */
     const mapLayersRegistry = {
       userPins: {},
@@ -1801,7 +1834,7 @@
       const symKey = user.symbol || 'initials';
 
       const innerGraphic = symKey !== 'initials' && CUSTOM_SYMBOLS[symKey]
-        ? `<div style="width:17px;height:17px;color:#FFFFFF;display:flex;align-items:center;justify-content:center;">${CUSTOM_SYMBOLS[symKey].svg}</div>`
+        ? `<div style="width:18px;height:18px;color:#FFFFFF;display:flex;align-items:center;justify-content:center;">${CUSTOM_SYMBOLS[symKey].svg}</div>`
         : `<span style="font-size:11px;font-weight:800;color:#FFFFFF;line-height:1;">${escapeHtml(getInitials(user.name))}</span>`;
 
       const pulseElement = isMoving
@@ -1837,14 +1870,13 @@
       const durationStr = formatDurationMinutes(stop.durationMin);
       const pinColor = user.color || '#0284C7';
       const html = `
-        <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%); width: 154px;">
-          <div class="px-2 py-1 rounded-xl bg-white border border-slate-300 shadow-md text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
-            <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${pinColor};"></span>
-            <span class="font-mono text-[10px] font-extrabold text-slate-900">${startClock}</span>
-            <span class="text-[10px] font-bold text-slate-700">&bull; ${durationStr} bekledi</span>
+        <div class="relative flex flex-col items-start pointer-events-auto" style="transform: translate(-12%, -138%); width: 168px; z-index: 950;">
+          <div class="px-2.5 py-1 rounded-xl bg-slate-900 border-2 border-white shadow-lg text-white flex items-center gap-1.5 whitespace-nowrap">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${pinColor}; border: 1px solid #FFFFFF;"></span>
+            <span class="font-mono text-[10px] font-extrabold text-sky-300">${startClock}</span>
+            <span class="text-[10px] font-extrabold text-white">&bull; ${durationStr} bekledi</span>
           </div>
-          <div class="w-2 h-2 rotate-45 -mt-1 bg-white border-r border-b border-slate-300"></div>
-          <div class="w-3 h-3 rounded-full border-2 border-white shadow mt-0.5" style="background-color: ${pinColor};"></div>
+          <div class="w-2 h-2 rotate-45 -mt-1 ml-3 bg-slate-900 border-r border-b border-white"></div>
         </div>
       `;
       return L.divIcon({ html, className: 'dwell-pin-container', iconSize: [0, 0], iconAnchor: [0, 0] });
@@ -1855,8 +1887,10 @@
       const latLng = [user.lat, user.lng];
       const pinColor = user.color || '#0284C7';
 
-      if (forceRebuildPin && mapLayersRegistry.userPins[user.code]) {
-        map.removeLayer(mapLayersRegistry.userPins[user.code]);
+      const prevPin = mapLayersRegistry.userPins[user.code];
+      const visualSignature = `${user.name}|${pinColor}|${user.symbol || 'initials'}`;
+      if (prevPin && (forceRebuildPin || prevPin._orbisSig !== visualSignature)) {
+        map.removeLayer(prevPin);
         delete mapLayersRegistry.userPins[user.code];
       }
 
@@ -1865,6 +1899,7 @@
         mapLayersRegistry.userPins[user.code].setIcon(createTeardropPinIcon(user));
       } else {
         const marker = L.marker(latLng, { icon: createTeardropPinIcon(user), zIndexOffset: 500 }).addTo(map);
+        marker._orbisSig = visualSignature;
         marker.on('click', () => openPersonHistoryModal(user.code));
         mapLayersRegistry.userPins[user.code] = marker;
       }
@@ -1899,7 +1934,7 @@
       todayStops.forEach((stop) => {
         const stopMarker = L.marker([stop.lat, stop.lng], {
           icon: createDwellStopIcon(user, stop),
-          zIndexOffset: 300
+          zIndexOffset: 900
         }).addTo(map);
         stopMarker.on('click', () => openPersonHistoryModal(user.code));
         mapLayersRegistry.dwellMarkers[user.code].push(stopMarker);
@@ -1927,7 +1962,7 @@
     }
 
     /* =========================================================================
-       9. HATASIZ GPS İZ MOTORU VE ARKA PLAN ÇALIŞMA SÜREKLİLİĞİ
+       10. HATASIZ GPS İZ MOTORU VE ARKA PLAN ÇALIŞMA SÜREKLİLİĞİ
        ========================================================================= */
     let initialMapCentered = false;
     let activeDwellCandidate = null;
@@ -2104,7 +2139,7 @@
       if (state.backgroundTimerId) clearInterval(state.backgroundTimerId);
       state.backgroundTimerId = setInterval(async () => {
         if (!state.authenticated) return;
-        await refreshBatteryStatusNow();
+        await queryDeviceBatteryHardware();
         pollGpsOnce();
 
         const me = state.usersByCode[state.personalCode];
@@ -2123,7 +2158,7 @@
           await requestScreenWakeLockIfPossible();
           map.invalidateSize();
         }
-        await refreshBatteryStatusNow();
+        await queryDeviceBatteryHardware();
         pollGpsOnce();
         syncMyProfileToCloud();
       });
@@ -2172,7 +2207,7 @@
     }
 
     /* =========================================================================
-       10. GÜVENLİK BÖLGELERİ GİRİŞ / ÇIKIŞ VAKTİ VE BİLDİRİM
+       11. GÜVENLİK BÖLGELERİ GİRİŞ / ÇIKIŞ VAKTİ VE BİLDİRİM
        ========================================================================= */
     function renderZoneOnMap(zone) {
       const center = [zone.lat, zone.lng];
@@ -2287,7 +2322,7 @@
     }
 
     /* =========================================================================
-       11. FIREBASE FIRESTORE HESAP, ONAYLI ARKADAŞLIK & CANLI SENKRONİZASYON
+       12. FIREBASE FIRESTORE HESAP, ONAYLI ARKADAŞLIK & CANLI SENKRONİZASYON
        ========================================================================= */
     async function initFirebaseEngine() {
       try {
@@ -2425,7 +2460,8 @@
 
       const targetRef = doc(state.db, getCollectionPath('users'), targetCode);
       state.userUnsubscribers[targetCode] = onSnapshot(targetRef, (docSnap) => {
-        if (!docSnap.exists()) {
+        // Karşı taraf hesabını kalıcı olarak sildiyse veya belge kaldırıldıysa haritadan anında sil
+        if (!docSnap.exists() || docSnap.data()?.deleted === true) {
           removeTrackedPerson(targetCode);
           return;
         }
@@ -2615,17 +2651,19 @@
     function removeTrackedPerson(code) {
       state.trackedCodes = state.trackedCodes.filter((c) => c !== code);
       if (state.userUnsubscribers[code]) {
-        state.userUnsubscribers[code]();
+        try { state.userUnsubscribers[code](); } catch {}
         delete state.userUnsubscribers[code];
       }
       removeUserFromMap(code);
       delete state.usersByCode[code];
-      syncMyProfileToCloud();
-      renderAllLists();
+      if (state.authenticated) {
+        syncMyProfileToCloud();
+        renderAllLists();
+      }
     }
 
     /* =========================================================================
-       12. SÜRÜKLENEBİLİR ALT DURUM ÇUBUĞU
+       13. SÜRÜKLENEBİLİR ALT DURUM ÇUBUĞU
        ========================================================================= */
     const bottomSheet = document.getElementById('bottom-sheet');
     const dragZone = document.getElementById('sheet-drag-zone');
@@ -2711,7 +2749,7 @@
     });
 
     /* =========================================================================
-       13. LİSTELER VE DETAY MODALI
+       14. LİSTELER VE DETAY MODALI
        ========================================================================= */
     function renderAllLists() {
       renderPeopleList();
@@ -2960,7 +2998,7 @@
     }
 
     /* =========================================================================
-       14. GİRİŞ / KAYIT EKRANI & İZİNLER
+       15. GİRİŞ / KAYIT EKRANI & CİHAZ İZİNLERİ
        ========================================================================= */
     function updateAuthTabUI() {
       const tabLogin = document.getElementById('tab-login');
@@ -3121,7 +3159,7 @@
     });
 
     /* =========================================================================
-       15. İŞARETÇİ ÖZELLEŞTİRME, ŞİFRE ONAYI, ÇIKIŞ ONAYI & HESABI KALICI SİL
+       16. İŞARETÇİ ÖZELLEŞTİRME, ŞİFRE ONAYI, ÇIKIŞ ONAYI & HESABI KALICI SİL
        ========================================================================= */
     function renderProfileModalPickers() {
       const previewBadge = document.getElementById('pin-live-preview-badge');
@@ -3182,7 +3220,6 @@
       document.getElementById('modal-profile-settings').classList.add('hidden');
     });
 
-    // Harita üzerindeki lokasyon işaretçisi sembol ve rengini anında yeniler
     document.getElementById('btn-save-profile-settings').addEventListener('click', () => {
       state.userColor = state.draftPinColor;
       state.userSymbol = state.draftPinSymbol;
@@ -3205,13 +3242,19 @@
       document.getElementById('settings-display-name').value = state.userName;
       document.getElementById('settings-new-password').value = '';
       document.getElementById('settings-error-msg').classList.add('hidden');
-      updateBatteryUI();
+      queryDeviceBatteryHardware();
       document.getElementById('modal-account-settings').classList.remove('hidden');
     }
 
     document.getElementById('btn-open-settings-modal').addEventListener('click', openAccountSettingsModal);
     document.getElementById('btn-close-settings-modal').addEventListener('click', () => {
       document.getElementById('modal-account-settings').classList.add('hidden');
+    });
+
+    document.getElementById('btn-refresh-battery-perm').addEventListener('click', async () => {
+      await queryDeviceBatteryHardware();
+      syncMyProfileToCloud();
+      renderAllLists();
     });
 
     async function executeAccountSettingsSave(payload) {
@@ -3338,7 +3381,6 @@
       updateAuthTabUI();
     }
 
-    // Çıkış yapmadan önce onay penceresi
     document.getElementById('btn-logout-account').addEventListener('click', () => {
       document.getElementById('modal-confirm-logout').classList.remove('hidden');
     });
@@ -3352,7 +3394,7 @@
       cleanupSessionAndReturnToAuth();
     });
 
-    // Hesabı Kalıcı Sil (Şifre Onaylı)
+    // Hesabı Kalıcı Sil — Şifre onayıyla hem kendi kaydını hem karşı tarafın haritasındaki işaretçiyi siler
     document.getElementById('btn-open-delete-account-modal').addEventListener('click', () => {
       document.getElementById('delete-account-password').value = '';
       document.getElementById('delete-account-error').classList.add('hidden');
@@ -3383,12 +3425,21 @@
       confirmBtn.disabled = true;
       const usernameToDelete = state.username;
       const codeToDelete = state.personalCode;
+      const peersToNotify = [...state.trackedCodes];
 
       const accounts = loadAccountsMap();
       delete accounts[usernameToDelete];
       saveAccountsMap(accounts);
 
       if (state.firebaseReady && state.db && state.auth?.currentUser) {
+        // 1. Karşı taraftaki kullanıcıların takip listelerinden kendi kodumuzu çıkar
+        for (const peerCode of peersToNotify) {
+          const peerRef = doc(state.db, getCollectionPath('users'), peerCode);
+          await updateDoc(peerRef, {
+            trackedCodes: arrayRemove(codeToDelete)
+          }).catch(() => {});
+        }
+        // 2. Hesap ve kullanıcı konum belgelerini kalıcı sil
         await deleteDoc(doc(state.db, getCollectionPath('accounts'), usernameToDelete)).catch(() => {});
         await deleteDoc(doc(state.db, getCollectionPath('users'), codeToDelete)).catch(() => {});
       }
@@ -3400,7 +3451,7 @@
     });
 
     /* =========================================================================
-       16. DİĞER BUTON VE ETKİLEŞİM OLAYLARI
+       17. DİĞER BUTON VE ETKİLEŞİM OLAYLARI
        ========================================================================= */
     function showToast(message, tone = 'sky') {
       const container = document.getElementById('toast-container');
@@ -3520,7 +3571,7 @@
 
     document.getElementById('btn-toggle-battery-share').addEventListener('click', async () => {
       state.batteryShareEnabled = !state.batteryShareEnabled;
-      await refreshBatteryStatusNow();
+      await queryDeviceBatteryHardware();
       syncMyProfileToCloud();
       renderAllLists();
       showToast(
@@ -3681,7 +3732,7 @@
     });
 
     /* =========================================================================
-       17. BAŞLANGIÇ YÜKLEMESİ
+       18. BAŞLANGIÇ YÜKLEMESİ
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', async () => {
       updateAuthTabUI();
