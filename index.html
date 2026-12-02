@@ -2,18 +2,23 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0284C7" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Orbis" />
   <title>Orbis — Canlı Konum Takip Ağı</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link id="dynamic-apple-icon" rel="apple-touch-icon" href="" />
+  <link id="dynamic-favicon" rel="icon" type="image/png" href="" />
+  <link id="dynamic-manifest" rel="manifest" href="" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <!-- Leaflet.js CSS -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -48,6 +53,9 @@
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
+      user-select: none !important;
+      -webkit-user-select: none !important;
+      -webkit-touch-callout: none !important;
     }
 
     html, body {
@@ -58,16 +66,9 @@
       overflow: hidden;
       background-color: #E0F2FE;
       font-family: 'Plus Jakarta Sans', sans-serif;
-      touch-action: pan-x pan-y;
+      touch-action: manipulation;
     }
 
-    .ui-lock {
-      user-select: none;
-      -webkit-user-select: none;
-      -webkit-touch-callout: none;
-    }
-
-    /* Tam Ekran Harita */
     #map {
       position: fixed;
       inset: 0;
@@ -75,6 +76,7 @@
       height: 100dvh;
       z-index: 1;
       background: #E0F2FE;
+      touch-action: pan-x pan-y pinch-zoom;
     }
 
     .leaflet-control-zoom {
@@ -83,29 +85,27 @@
 
     .leaflet-control-attribution {
       font-size: 9px !important;
-      background: rgba(255, 255, 255, 0.78) !important;
+      background: rgba(255, 255, 255, 0.85) !important;
       backdrop-filter: blur(6px);
       border-top-left-radius: 8px;
       color: #475569 !important;
     }
 
-    /* Buzlu Cam Yüzeyler */
     .glass-surface {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border: 1px solid rgba(255, 255, 255, 0.98);
-      box-shadow: 0 10px 30px -6px rgba(15, 23, 42, 0.14), 0 4px 10px -2px rgba(2, 132, 199, 0.08);
+      box-shadow: 0 12px 32px -6px rgba(15, 23, 42, 0.16), 0 4px 12px -2px rgba(2, 132, 199, 0.1);
     }
 
     .glass-dark {
-      background: rgba(15, 23, 42, 0.92);
+      background: rgba(15, 23, 42, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
-    /* Harita İşaretçisi Nabız Halkası */
     @keyframes teardropPulse {
       0% {
         transform: scale(0.7);
@@ -126,7 +126,6 @@
       transform-origin: center;
     }
 
-    /* Sürüklenebilir Alt Durum Çubuğu Geçişleri */
     #bottom-sheet {
       transition: height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: height;
@@ -136,7 +135,14 @@
       transition: none !important;
     }
 
-    /* İnce Kaydırma Çubuğu */
+    #sheet-drag-zone {
+      touch-action: none;
+    }
+
+    .sheet-scroll {
+      touch-action: pan-y;
+    }
+
     .sheet-scroll::-webkit-scrollbar {
       width: 4px;
     }
@@ -148,7 +154,10 @@
       border-radius: 9999px;
     }
 
-    /* Yarıçap Kaydırıcı */
+    input, button {
+      touch-action: manipulation;
+    }
+
     input[type="range"] {
       -webkit-appearance: none;
       appearance: none;
@@ -172,10 +181,9 @@
       box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
     }
 
-    /* Uyarı Animasyonu */
     @keyframes fadeSlideDown {
       from {
-        transform: translateY(-18px);
+        transform: translateY(-16px);
         opacity: 0;
       }
       to {
@@ -184,7 +192,7 @@
       }
     }
     .animate-toast {
-      animation: fadeSlideDown 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      animation: fadeSlideDown 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
 
     .orbis-pin-container,
@@ -194,286 +202,346 @@
       border: none !important;
       box-shadow: none !important;
     }
+
+    .auth-logo-bg {
+      background-color: #F0F9FF;
+      background-image: radial-gradient(circle at 20% 15%, rgba(224, 242, 254, 0.95), transparent 55%),
+                        radial-gradient(circle at 85% 80%, rgba(209, 250, 229, 0.75), transparent 55%);
+    }
   </style>
 </head>
 <body class="text-slate-900">
 
-  <!-- Tam Ekran Harita Alanı -->
-  <div id="map"></div>
+  <!-- İLK GİRİŞ / KAYIT EKRANI (İZİNLERDEN ÖNCE) -->
+  <div id="auth-screen" class="fixed inset-0 z-50 auth-logo-bg flex items-center justify-center p-4 overflow-y-auto">
+    <div id="auth-bg-pattern" class="fixed inset-0 pointer-events-none overflow-hidden opacity-45"></div>
 
-  <!-- Haritadan Güvenlik Bölgesi Seçim Çubuğu -->
-  <div id="geofence-pick-banner" class="hidden fixed top-20 left-3 right-3 z-30 ui-lock animate-toast">
-    <div class="max-w-md mx-auto glass-dark text-white rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-xl">
-      <div class="flex items-center gap-2.5">
-        <span class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-            <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
-            <circle cx="12" cy="12" r="2" fill="currentColor" />
+    <div class="relative z-10 w-full max-w-md bg-white/95 backdrop-blur-xl border border-sky-100 rounded-3xl p-6 shadow-2xl space-y-5">
+      <div class="text-center space-y-2">
+        <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-600 via-sky-700 to-forestDeep-900 flex items-center justify-center shadow-lg border-2 border-white">
+          <svg class="w-10 h-10 text-white" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.35" />
+            <path d="M32 10C21.5 10 13 18.2 13 28.4C13 40.8 28.8 54.2 31.1 56.2C31.6 56.6 32.4 56.6 32.9 56.2C35.2 54.2 51 40.8 51 28.4C51 18.2 42.5 10 32 10Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.8" />
+            <circle cx="32" cy="28.5" r="7.5" stroke="currentColor" stroke-width="2.6" />
+            <circle cx="32" cy="28.5" r="3" fill="currentColor" />
           </svg>
-        </span>
+        </div>
         <div>
-          <p class="text-xs font-extrabold text-sky-300 uppercase tracking-wide">Bölge Merkezi Seçimi</p>
-          <p class="text-xs text-slate-200">Güvenli alan merkezi için haritada istediğiniz noktaya dokunun</p>
+          <h1 class="text-xl font-extrabold tracking-tight text-slate-900">Orbis</h1>
+          <p class="text-xs font-medium text-slate-500">Canlı Konum Takip Ağı &bull; ibbayhan fun</p>
         </div>
       </div>
-      <button id="btn-cancel-pick-zone" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
-        Vazgeç
-      </button>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-sky-50 p-1 rounded-2xl border border-sky-100">
+        <button id="tab-login" type="button" class="py-2 rounded-xl text-xs font-extrabold transition">Giriş Yap</button>
+        <button id="tab-register" type="button" class="py-2 rounded-xl text-xs font-extrabold transition">Kayıt Ol</button>
+      </div>
+
+      <form id="auth-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Kullanıcı Adı</label>
+          <input id="auth-username" type="text" required autocomplete="username" maxlength="24" placeholder="örnek: kerem_orbis" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/50 border border-sky-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-sky-600 focus:bg-white" />
+        </div>
+
+        <div id="auth-name-group" class="hidden">
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-bold text-slate-700">İsim</label>
+            <span class="text-[10px] font-semibold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md">İsteğe bağlı</span>
+          </div>
+          <input id="auth-display-name" type="text" autocomplete="name" maxlength="24" placeholder="Haritada görünecek isim (boş bırakılabilir)" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/50 border border-sky-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-sky-600 focus:bg-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Şifre</label>
+          <input id="auth-password" type="password" required autocomplete="current-password" minlength="4" maxlength="32" placeholder="En az 4 karakter şifre" class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50/50 border border-sky-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-sky-600 focus:bg-white" />
+        </div>
+
+        <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold tracking-wide shadow-md transition active:scale-[0.99]">
+          Devam Et
+        </button>
+      </form>
+
+      <p class="text-[11px] text-center text-slate-400 leading-relaxed">
+        Konum, pil ve bildirim izinleri giriş işleminin ardından istenir.
+      </p>
     </div>
   </div>
 
-  <!-- Anlık Yüzen Bildirim Alanı -->
-  <div id="toast-container" class="fixed top-20 left-3 right-3 z-40 pointer-events-none flex flex-col items-center gap-2 ui-lock"></div>
+  <!-- ANA UYGULAMA KAPSAYICISI -->
+  <div id="app-shell" class="hidden">
+    <div id="map"></div>
 
-  <!-- ÜST YÜZEN BİLGİ VE DURUM ÇUBUĞU -->
-  <header class="fixed top-3 left-3 right-3 z-20 ui-lock pointer-events-none">
-    <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
-      <!-- Marka Kimliği ve Canlı GPS Durumu -->
-      <div class="glass-surface rounded-2xl px-3 py-2 flex items-center gap-2.5 pointer-events-auto">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-600 to-forestDeep-900 flex items-center justify-center shadow-sm shrink-0">
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 8 12 8 12s8-6.75 8-12c0-4.42-3.58-8-8-8z" stroke="currentColor" stroke-width="2" />
-            <circle cx="12" cy="10" r="3" fill="currentColor" />
-          </svg>
-        </div>
-        <div class="leading-tight">
-          <div class="flex items-center gap-1.5">
-            <span class="font-extrabold text-sm tracking-tight text-slate-900">Orbis</span>
-            <span id="gps-signal-dot" class="w-2 h-2 rounded-full bg-amber-500 inline-block" title="GPS Bağlantı Durumu"></span>
-          </div>
-          <span id="gps-status-subtext" class="text-[10px] font-semibold text-slate-500 block">GPS aranıyor...</span>
-        </div>
-      </div>
-
-      <!-- Sağ Üst Hızlı Kontroller: Kişisel Kod, Harita Görünümü, Ses -->
-      <div class="flex items-center gap-1.5 pointer-events-auto">
-        <!-- Kişisel Takip Kodu Butonu -->
-        <button id="btn-header-code" class="glass-surface hover:bg-white rounded-2xl px-2.5 py-2 flex items-center gap-1.5 transition active:scale-95" title="Kişisel Kodunuzu Kopyalayın">
-          <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-            <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-          </svg>
-          <span id="header-personal-code" class="font-mono font-bold text-xs text-slate-900 tracking-wider">ORB-0000</span>
-        </button>
-
-        <!-- Harita Görünüm Değiştirici -->
-        <button id="btn-header-layer" class="glass-surface hover:bg-white rounded-2xl px-2.5 py-2 flex items-center gap-1.5 transition active:scale-95" title="Harita Görünümünü Değiştir">
-          <svg class="w-3.5 h-3.5 text-forestDeep-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="12 2 2 7 12 12 22 7 12 2" />
-            <polyline points="2 17 12 22 22 17" />
-            <polyline points="2 12 12 17 22 12" />
-          </svg>
-          <span id="header-layer-label" class="text-[11px] font-bold text-slate-800">Standart</span>
-        </button>
-
-        <!-- Bildirim Sesi Aç/Kapat -->
-        <button id="btn-header-sound" class="glass-surface hover:bg-white w-9 h-9 rounded-2xl flex items-center justify-center text-slate-700 transition active:scale-95" title="Uyarı Sesi">
-          <svg id="icon-sound-active" class="w-4 h-4 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
-            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
-          </svg>
-          <svg id="icon-sound-muted" class="w-4 h-4 text-slate-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
-            <line x1="23" y1="9" x2="17" y2="15" />
-            <line x1="17" y1="9" x2="23" y2="15" />
-          </svg>
-        </button>
-      </div>
-    </div>
-  </header>
-
-  <!-- SAĞ YÜZEN HARİTA ODAK BUTONLARI -->
-  <aside class="fixed right-3 top-20 z-20 flex flex-col gap-2 ui-lock">
-    <!-- Kendi Konumuma Odaklan -->
-    <button id="btn-focus-me" class="glass-surface hover:bg-white w-11 h-11 rounded-2xl flex items-center justify-center text-sky-600 transition active:scale-90" title="Konumuma Odaklan">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
-        <circle cx="12" cy="12" r="8" stroke-opacity="0.35" />
-      </svg>
-    </button>
-
-    <!-- Tüm Eklenen Kişileri Ekrana Sığdır -->
-    <button id="btn-fit-everyone" class="glass-surface hover:bg-white w-11 h-11 rounded-2xl flex items-center justify-center text-slate-800 transition active:scale-90" title="Herkesi Haritada Göster">
-      <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="15 3 21 3 21 9" />
-        <polyline points="9 21 3 21 3 15" />
-        <line x1="21" y1="3" x2="14" y2="10" />
-        <line x1="3" y1="21" x2="10" y2="14" />
-      </svg>
-    </button>
-  </aside>
-
-  <!-- SÜRÜKLENEBİLİR / AÇILIR-KAPANIR ALT DURUM ÇUBUĞU (TEK EKRANDA TOPLU KONTROL) -->
-  <section id="bottom-sheet" style="height: 44dvh;" class="fixed bottom-0 left-0 right-0 z-20 glass-surface rounded-t-3xl flex flex-col max-w-xl mx-auto shadow-2xl border-t border-white">
-
-    <!-- Dokunmatik Tutamaç (Kısa Çizgi) ve Üst Özet Satırı -->
-    <div id="sheet-drag-zone" class="pt-2.5 pb-2.5 px-4 cursor-grab active:cursor-grabbing ui-lock shrink-0 border-b border-slate-200/60">
-      <!-- Kısa Yatay Tutamaç Çizgisi -->
-      <div id="sheet-pill-handle" class="w-12 h-1.5 rounded-full bg-slate-400/70 hover:bg-sky-600 mx-auto mb-2.5 transition-colors"></div>
-
-      <!-- Özet Satırı: Kişi Sayısı + Konum Paylaşım Duraklatma Anahtarı + Genişlet/Daralt -->
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-xs shrink-0">
-            <span id="active-members-count">1</span> Kişi
+    <div id="geofence-pick-banner" class="hidden fixed top-20 left-3 right-3 z-30 animate-toast">
+      <div class="max-w-md mx-auto glass-dark text-white rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-xl">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
+              <circle cx="12" cy="12" r="2" fill="currentColor" />
+            </svg>
           </span>
-          <span id="my-telemetry-summary" class="font-mono text-xs font-bold text-slate-700 truncate">
-            0 km/s &bull; Sabit
-          </span>
-        </div>
-
-        <div class="flex items-center gap-2 shrink-0">
-          <!-- Tek Dokunuşla Konum Duraklat / Aç -->
-          <button id="btn-toggle-privacy" class="px-3 py-1.5 rounded-xl bg-forestDeep-50 hover:bg-forestDeep-100 border border-forestDeep-600/30 text-forestDeep-700 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
-            <span id="privacy-dot" class="w-2 h-2 rounded-full bg-forestDeep-600"></span>
-            <span id="privacy-text">Konum Açık</span>
-          </button>
-
-          <!-- Hızlı Aşağı/Yukarı Açma Butonu -->
-          <button id="btn-toggle-sheet-size" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition" title="Paneli Aşağı İndir / Yukarı Çek">
-            <svg id="sheet-arrow-icon" class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Kaydırılabilir Toplu Kontrol ve Kişi Alanı -->
-    <div class="flex-1 overflow-y-auto sheet-scroll px-4 py-3 space-y-4">
-
-      <!-- 1. HARİTA GÖRÜNÜMÜ SEÇİCİ (3 ÇALIŞAN KATMAN) -->
-      <div class="bg-slate-50/90 border border-slate-200/80 rounded-2xl p-2.5">
-        <div class="flex items-center justify-between mb-2 px-1">
-          <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Harita Görünümü</span>
-          <span id="active-layer-badge" class="text-[10px] font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md">Standart Sokak</span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button data-map-layer="standard" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-              <line x1="8" y1="2" x2="8" y2="18" />
-              <line x1="16" y1="6" x2="16" y2="22" />
-            </svg>
-            <span>Standart</span>
-          </button>
-          <button data-map-layer="satellite" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="12" cy="12" r="10" />
-              <line x1="2" y1="12" x2="22" y2="12" />
-              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            <span>Uydu</span>
-          </button>
-          <button data-map-layer="topo" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M8 3l4 8 5-5 5 15H2L8 3z" />
-            </svg>
-            <span>Arazi</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- 2. KİŞİ EKLEME & TOPLU ÇEMBER PAYLAŞIMI -->
-      <div class="bg-white border border-slate-200/90 rounded-2xl p-3 space-y-2.5 shadow-sm">
-        <div class="flex items-center justify-between">
           <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Senin Takip Kodun</span>
-            <div class="flex items-center gap-2">
-              <span id="sheet-personal-code" class="font-mono text-base font-extrabold text-slate-900 tracking-widest">ORB-0000</span>
-              <button id="btn-copy-my-code" class="px-2 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold transition">
-                Kopyala
+            <p class="text-xs font-extrabold text-sky-300 uppercase tracking-wide">Bölge Merkezi Seçimi</p>
+            <p class="text-xs text-slate-200">Güvenli alan merkezi için haritada istediğiniz noktaya dokunun</p>
+          </div>
+        </div>
+        <button id="btn-cancel-pick-zone" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
+          Vazgeç
+        </button>
+      </div>
+    </div>
+
+    <div id="toast-container" class="fixed top-20 left-3 right-3 z-40 pointer-events-none flex flex-col items-center gap-2"></div>
+
+    <header class="fixed top-3 left-3 right-3 z-20 pointer-events-none">
+      <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+        <div class="glass-surface rounded-2xl px-3 py-2 flex items-center gap-2.5 pointer-events-auto">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-600 to-forestDeep-900 flex items-center justify-center shadow-sm shrink-0">
+            <svg class="w-5 h-5 text-white" viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="23" stroke="currentColor" stroke-width="2.5" stroke-opacity="0.35" />
+              <path d="M32 11C22 11 14 18.8 14 28.6C14 40.5 29 53.5 31.2 55.4C31.7 55.8 32.3 55.8 32.8 55.4C35 53.5 50 40.5 50 28.6C50 18.8 42 11 32 11Z" stroke="currentColor" stroke-width="3" />
+              <circle cx="32" cy="28.5" r="5" fill="currentColor" />
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <div class="flex items-center gap-1.5">
+              <span class="font-extrabold text-sm tracking-tight text-slate-900">Orbis</span>
+              <span id="gps-signal-dot" class="w-2 h-2 rounded-full bg-amber-500 inline-block"></span>
+            </div>
+            <span id="gps-status-subtext" class="text-[10px] font-semibold text-slate-500 block">GPS aranıyor...</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 pointer-events-auto">
+          <button id="btn-header-code" type="button" class="glass-surface hover:bg-white rounded-2xl px-2.5 py-2 flex items-center gap-1.5 transition active:scale-95" title="Kişisel Kodunuzu Kopyalayın">
+            <svg class="w-3.5 h-3.5 text-sky-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span id="header-personal-code" class="font-mono font-bold text-xs text-slate-900 tracking-wider">ORB-0000</span>
+          </button>
+
+          <button id="btn-header-layer" type="button" class="glass-surface hover:bg-white rounded-2xl px-2.5 py-2 flex items-center gap-1.5 transition active:scale-95" title="Harita Görünümünü Değiştir">
+            <svg class="w-3.5 h-3.5 text-forestDeep-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2" />
+              <polyline points="2 17 12 22 22 17" />
+              <polyline points="2 12 12 17 22 12" />
+            </svg>
+            <span id="header-layer-label" class="text-[11px] font-bold text-slate-800">Orbis Açık</span>
+          </button>
+
+          <button id="btn-header-sound" type="button" class="glass-surface hover:bg-white w-9 h-9 rounded-2xl flex items-center justify-center text-slate-700 transition active:scale-95" title="Uyarı Sesi">
+            <svg id="icon-sound-active" class="w-4 h-4 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="icon-sound-muted" class="w-4 h-4 text-slate-400 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <aside class="fixed right-3 top-20 z-20 flex flex-col gap-2">
+      <button id="btn-focus-me" type="button" class="glass-surface hover:bg-white w-11 h-11 rounded-2xl flex items-center justify-center text-sky-600 transition active:scale-90" title="Konumuma Odaklan">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v3M12 19v3M2 12h3M19 12h3" />
+          <circle cx="12" cy="12" r="8" stroke-opacity="0.35" />
+        </svg>
+      </button>
+
+      <button id="btn-fit-everyone" type="button" class="glass-surface hover:bg-white w-11 h-11 rounded-2xl flex items-center justify-center text-slate-800 transition active:scale-90" title="Herkesi Haritada Göster">
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+    </aside>
+
+    <!-- ALT DURUM ÇUBUĞU (SAĞ, SOL VE ALTTAN KENAR BOŞLUKLU) -->
+    <section id="bottom-sheet" style="height: 43dvh;" class="fixed bottom-3 left-3 right-3 z-20 glass-surface rounded-3xl flex flex-col max-w-xl mx-auto shadow-2xl border border-white">
+      <div id="sheet-drag-zone" class="pt-2.5 pb-2.5 px-4 cursor-grab active:cursor-grabbing shrink-0 border-b border-slate-200/60">
+        <div id="sheet-pill-handle" class="w-12 h-1.5 rounded-full bg-slate-400/70 hover:bg-sky-600 mx-auto mb-2.5 transition-colors"></div>
+
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-700 font-extrabold text-xs shrink-0">
+              <span id="active-members-count">1</span> Kişi
+            </span>
+            <span id="my-telemetry-summary" class="font-mono text-xs font-bold text-slate-700 truncate">
+              0 km/s &bull; Sabit
+            </span>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="btn-toggle-privacy" type="button" class="px-3 py-1.5 rounded-xl bg-forestDeep-50 hover:bg-forestDeep-100 border border-forestDeep-600/30 text-forestDeep-700 font-bold text-xs flex items-center gap-1.5 transition active:scale-95">
+              <span id="privacy-dot" class="w-2 h-2 rounded-full bg-forestDeep-600"></span>
+              <span id="privacy-text">Konum Açık</span>
+            </button>
+
+            <button id="btn-toggle-sheet-size" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 transition" title="Paneli Aşağı İndir / Yukarı Çek">
+              <svg id="sheet-arrow-icon" class="w-4 h-4 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex-1 overflow-y-auto sheet-scroll px-4 py-3 space-y-4">
+        <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-2.5">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Harita Görünümü</span>
+            <span id="active-layer-badge" class="text-[10px] font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md">Orbis Sade</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            <button data-map-layer="orbis_light" type="button" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <span>Orbis Sade</span>
+            </button>
+            <button data-map-layer="standard" type="button" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+                <line x1="8" y1="2" x2="8" y2="18" />
+                <line x1="16" y1="6" x2="16" y2="22" />
+              </svg>
+              <span>Standart</span>
+            </button>
+            <button data-map-layer="satellite" type="button" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              <span>Uydu</span>
+            </button>
+            <button data-map-layer="topo" type="button" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
+              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M8 3l4 8 5-5 5 15H2L8 3z" />
+              </svg>
+              <span>Arazi</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-3 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">Senin Takip Kodun</span>
+              <div class="flex items-center gap-2">
+                <span id="sheet-personal-code" class="font-mono text-base font-extrabold text-slate-900 tracking-widest">ORB-0000</span>
+                <button id="btn-copy-my-code" type="button" class="px-2 py-0.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold transition">
+                  Kopyala
+                </button>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5">
+              <button id="btn-open-profile-modal" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+                <span>Profilim</span>
+              </button>
+              <button id="btn-logout-account" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition" title="Çıkış Yap">
+                Çıkış
               </button>
             </div>
           </div>
 
-          <!-- Profil Adı & Simge Düzenle Butonu -->
-          <button id="btn-open-profile-modal" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1.5 transition">
-            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-            <span>Profilim</span>
-          </button>
-        </div>
-
-        <!-- Kişi Kodu ile Ekleme Formu -->
-        <div class="flex gap-1.5">
-          <input id="input-friend-code" type="text" maxlength="8" placeholder="Arkadaş kodu (Örn: ORB-4829)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 font-mono uppercase text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500" />
-          <button id="btn-add-single-person" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shrink-0">
-            Kişi Ekle
-          </button>
-        </div>
-
-        <!-- Toplu Ekle / Grup Çemberi Anahtarı -->
-        <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <p class="text-xs font-bold text-slate-800">Toplu Ekle (Ortak Aile Çemberi)</p>
-            <p class="text-[10px] text-slate-500 truncate">Açıkken eklediğiniz herkes birbirinin konumunu görebilir</p>
-          </div>
-          <button id="btn-toggle-group-share" class="px-3 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition">
-            Kapalı
-          </button>
-        </div>
-      </div>
-
-      <!-- 3. TAKİP EDİLEN KİŞİLER LİSTESİ (GERÇEK GPS & MESAFE) -->
-      <div class="space-y-2">
-        <div class="flex items-center justify-between px-1">
-          <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Canlı Konum Listesi</h3>
-          <span class="text-[10px] font-semibold text-slate-400">Detay için kişiye dokunun</span>
-        </div>
-        <div id="people-list-container" class="space-y-2"></div>
-      </div>
-
-      <!-- 4. GÜVENLİK BÖLGELERİ (COĞRAFİ ÇİT) & ROTA İZİ KONTROLÜ -->
-      <div class="bg-white border border-slate-200/90 rounded-2xl p-3 space-y-2.5 shadow-sm">
-        <div class="flex items-center justify-between">
-          <div>
-            <h3 class="text-xs font-extrabold text-slate-900">Güvenlik Bölgeleri & İzler</h3>
-            <p class="text-[10px] text-slate-500">Bölge giriş/çıkış uyarısı ve rota geçmişi yönetimi</p>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <button id="btn-open-zone-modal" class="px-2.5 py-1.5 rounded-xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-[11px] font-bold transition">
-              + Bölge Ekle
+          <div class="flex gap-1.5">
+            <input id="input-friend-code" type="text" maxlength="10" placeholder="Arkadaş kodu (Örn: ORB-4829)" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 font-mono uppercase text-xs font-bold text-slate-900 focus:outline-none focus:border-sky-500" />
+            <button id="btn-add-single-person" type="button" class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition shrink-0">
+              Kişi Ekle
             </button>
-            <button id="btn-request-clear-trails" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold transition">
-              İzleri Temizle
+          </div>
+
+          <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800">Şarj Durumu Paylaşımı</p>
+              <p id="my-battery-subtext" class="text-[10px] text-slate-500 truncate">İzin verildiğinde karşı taraf pil yüzdesini görebilir</p>
+            </div>
+            <button id="btn-toggle-battery-share" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition">
+              İzinli
+            </button>
+          </div>
+
+          <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-xs font-bold text-slate-800">Toplu Ekle (Ortak Aile Çemberi)</p>
+              <p class="text-[10px] text-slate-500 truncate">Açıkken eklediğiniz herkes birbirinin konumunu görebilir</p>
+            </div>
+            <button id="btn-toggle-group-share" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-bold shrink-0 transition">
+              Kapalı
             </button>
           </div>
         </div>
 
-        <!-- Aktif Güvenlik Bölgeleri Listesi -->
-        <div id="zones-compact-list" class="space-y-1.5"></div>
-      </div>
+        <div class="space-y-2">
+          <div class="flex items-center justify-between px-1">
+            <h3 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Canlı Konum Listesi</h3>
+            <span class="text-[10px] font-semibold text-slate-400">Detay için kişiye dokunun</span>
+          </div>
+          <div id="people-list-container" class="space-y-2"></div>
+        </div>
 
-      <!-- Stüdyo Alt İmzası -->
-      <div class="pt-1 pb-2 text-center">
-        <p class="text-[11px] font-semibold text-slate-400 tracking-wide">
-          Orbis Canlı Konum Ağı &bull; <span class="text-slate-500 font-bold">ibbayhan fun</span>
-        </p>
-      </div>
-    </div>
-  </section>
+        <div class="bg-white border border-slate-200/90 rounded-2xl p-3 space-y-2.5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-xs font-extrabold text-slate-900">Güvenlik Bölgeleri & İzler</h3>
+              <p class="text-[10px] text-slate-500">Ev, iş giriş/çıkış saati ve bildirim yönetimi</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-open-zone-modal" type="button" class="px-2.5 py-1.5 rounded-xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-[11px] font-bold transition">
+                + Bölge Ekle
+              </button>
+              <button id="btn-request-clear-trails" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold transition">
+                İzleri Temizle
+              </button>
+            </div>
+          </div>
 
-  <!-- MODAL 1: KİŞİ DETAY VE KRONOLOJİK GÜN İÇİ HAREKET / BEKLEME GEÇMİŞİ -->
-  <div id="modal-person-history" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 ui-lock">
+          <div id="zones-compact-list" class="space-y-1.5"></div>
+        </div>
+
+        <div class="pt-1 pb-2 text-center">
+          <p class="text-[11px] font-semibold text-slate-400 tracking-wide">
+            Orbis Canlı Konum Ağı &bull; <span class="text-slate-500 font-bold">ibbayhan fun</span>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- MODAL 1: KİŞİ DETAY VE KRONOLOJİK BÖLGE / BEKLEME GEÇMİŞİ -->
+  <div id="modal-person-history" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md max-h-[86dvh] rounded-3xl p-5 shadow-2xl border border-slate-100 flex flex-col gap-4 animate-toast">
-      <!-- Üst Kişi Başlığı -->
       <div class="flex items-start justify-between gap-3 shrink-0">
         <div class="flex items-center gap-3">
           <div id="history-avatar-badge" class="w-12 h-12 rounded-2xl flex items-center justify-center text-white shadow-md shrink-0"></div>
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap">
               <h3 id="history-person-name" class="text-base font-extrabold text-slate-900">Kişi Adı</h3>
               <span id="history-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Durum</span>
+              <span id="history-battery-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">Şarj: --</span>
             </div>
             <p id="history-last-update" class="text-xs text-slate-500 mt-0.5">Son konum: Şimdi</p>
           </div>
         </div>
-        <button id="btn-close-history-modal" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+        <button id="btn-close-history-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
@@ -481,7 +549,6 @@
         </button>
       </div>
 
-      <!-- 3'lü Telemetri Özeti: Anlık Hız, Aradaki Mesafe, Günlük Mesafe -->
       <div class="grid grid-cols-3 gap-2 shrink-0">
         <div class="bg-sky-50 border border-sky-100 rounded-2xl p-2.5 text-center">
           <span class="text-[10px] font-bold text-slate-500 block">Anlık Hız</span>
@@ -497,29 +564,27 @@
         </div>
       </div>
 
-      <!-- Gün İçi Nerelere Gitmiş & Bekleme Süreleri Zaman Çizelgesi -->
       <div class="flex-1 overflow-y-auto sheet-scroll pr-1 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Bugünkü Hareket ve Bekleme Kayıtları</h4>
-          <span id="history-stops-count" class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">0 Durak</span>
+          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Bölge Giriş/Çıkış & Bekleme Kayıtları</h4>
+          <span id="history-stops-count" class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">0 Kayıt</span>
         </div>
         <div id="history-timeline-list" class="space-y-2"></div>
       </div>
 
-      <!-- Alt Aksiyonlar -->
       <div class="flex gap-2 shrink-0 pt-1 border-t border-slate-100">
-        <button id="btn-history-fly-to" class="flex-1 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
+        <button id="btn-history-fly-to" type="button" class="flex-1 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
           Haritada Konumuna Git
         </button>
-        <button id="btn-history-remove-friend" class="hidden px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
+        <button id="btn-history-remove-friend" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-bold transition">
           Listeden Çıkar
         </button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL 2: İZLERİ TEMİZLE ONAY PENCERESİ -->
-  <div id="modal-confirm-clear" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4 ui-lock">
+  <!-- MODAL 2: İZLERİ TEMİZLE ONAY -->
+  <div id="modal-confirm-clear" class="hidden fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
         <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -531,14 +596,14 @@
       <div class="text-center space-y-1.5">
         <h3 class="text-base font-extrabold text-slate-900">İzleri Temizlemek İstiyor musunuz?</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Tüm rota izleri ve bekleme kayıtları kalıcı olarak silinecek. Onaylıyor musunuz?
+          Tüm rota izleri, bölge geçiş vakitleri ve bekleme kayıtları kalıcı olarak silinecek. Onaylıyor musunuz?
         </p>
       </div>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button id="btn-cancel-clear-trails" class="py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
+        <button id="btn-cancel-clear-trails" type="button" class="py-2.5 px-3 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-extrabold transition">
           Vazgeç
         </button>
-        <button id="btn-confirm-clear-trails" class="py-2.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition">
+        <button id="btn-confirm-clear-trails" type="button" class="py-2.5 px-3 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-extrabold shadow-sm transition">
           Evet, Temizle
         </button>
       </div>
@@ -546,14 +611,14 @@
   </div>
 
   <!-- MODAL 3: GÜVENLİK BÖLGESİ OLUŞTURMA -->
-  <div id="modal-create-zone" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 ui-lock">
+  <div id="modal-create-zone" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Yeni Güvenlik Bölgesi</h3>
-          <p class="text-xs text-slate-500">Giriş ve çıkışlarda anında uyarı alacağınız güvenli alan</p>
+          <p class="text-xs text-slate-500">Ev, iş giriş/çıkış vakti ve bildirim alanı</p>
         </div>
-        <button id="btn-close-zone-modal" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+        <button id="btn-close-zone-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
@@ -564,11 +629,11 @@
       <div class="space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Bölge Adı</label>
-          <input id="input-zone-name" type="text" maxlength="24" placeholder="Örn: Ev, Okul, İş Yeri" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-forestDeep-600" />
+          <input id="input-zone-name" type="text" maxlength="24" placeholder="Örn: Ev, İş, Okul" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-forestDeep-600" />
           <div class="flex gap-1.5 mt-2">
             <button type="button" data-zone-preset="Ev" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-forestDeep-50 hover:text-forestDeep-700 text-xs font-bold text-slate-700 transition">Ev</button>
+            <button type="button" data-zone-preset="İş" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-forestDeep-50 hover:text-forestDeep-700 text-xs font-bold text-slate-700 transition">İş</button>
             <button type="button" data-zone-preset="Okul" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-forestDeep-50 hover:text-forestDeep-700 text-xs font-bold text-slate-700 transition">Okul</button>
-            <button type="button" data-zone-preset="İş Yeri" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-forestDeep-50 hover:text-forestDeep-700 text-xs font-bold text-slate-700 transition">İş Yeri</button>
           </div>
         </div>
 
@@ -596,21 +661,21 @@
         </div>
       </div>
 
-      <button id="btn-save-zone" class="w-full py-3 rounded-2xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
+      <button id="btn-save-zone" type="button" class="w-full py-3 rounded-2xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
         Güvenlik Bölgesini Kaydet
       </button>
     </div>
   </div>
 
-  <!-- MODAL 4: PROFİL VE ÖZEL İŞARETÇİ ÖZELLEŞTİRME -->
-  <div id="modal-profile-settings" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3 ui-lock">
+  <!-- MODAL 4: PROFİL VE İŞARETÇİ ÖZELLEŞTİRME -->
+  <div id="modal-profile-settings" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Profil ve Konum İşaretçisi</h3>
           <p class="text-xs text-slate-500">Haritada diğer kişilere nasıl görüneceğinizi belirleyin</p>
         </div>
-        <button id="btn-close-profile-modal" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+        <button id="btn-close-profile-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
@@ -620,8 +685,8 @@
 
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Görünen Adınız</label>
-          <input id="input-profile-name" type="text" maxlength="22" placeholder="Adınız veya yakınlık (Örn: Ahmet)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-sky-500" />
+          <label class="block text-xs font-bold text-slate-700 mb-1">Görünen İsim (İsteğe Bağlı)</label>
+          <input id="input-profile-name" type="text" maxlength="24" placeholder="Boş bırakılırsa kullanıcı adınız görünür" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-sky-500" />
         </div>
 
         <div>
@@ -635,34 +700,159 @@
         </div>
       </div>
 
-      <button id="btn-save-profile-settings" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
+      <button id="btn-save-profile-settings" type="button" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
         Değişiklikleri Kaydet
       </button>
     </div>
   </div>
 
-  <!-- Leaflet.js -->
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 
-  <!-- Ana Uygulama ve Firebase Gerçek Zamanlı GPS Motoru -->
+  <!-- ORBIS FIREBASE PROJE AYARLARI -->
+  <script>
+    window.__FIREBASE_CONFIG__ = {
+      apiKey: "AIzaSyCE7mAHzoE0N0sYH2J9_eje9cJgpac6sbE",
+      authDomain: "orbis-eff0b.firebaseapp.com",
+      projectId: "orbis-eff0b",
+      storageBucket: "orbis-eff0b.firebasestorage.app",
+      messagingSenderId: "654738964154",
+      appId: "1:654738964154:web:f7c4a1bd27d305bef3cc83",
+      measurementId: "G-QBVDLKQ1YP"
+    };
+    window.__FIREBASE_COLLECTION_PREFIX__ = "orbis_prod";
+  </script>
+
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
     import {
       getFirestore,
       doc,
       setDoc,
       getDoc,
-      deleteDoc,
       onSnapshot,
-      collection,
       updateDoc,
-      arrayUnion,
-      arrayRemove
+      arrayUnion
     } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+    const ACCOUNTS_KEY = 'orbis_accounts_v1';
+    const SESSION_KEY = 'orbis_active_session_v1';
+
     /* =========================================================================
-       1. ÖZEL VEKTÖR SVG SEMBOLLERİ (SIFIR EMOJİ)
+       1. UYGULAMA LOGOSU (ANA EKRAN İKONU + GİRİŞ ARKA PLAN DESENİ)
+       ========================================================================= */
+    function renderAppLogoDataUrl(size = 192) {
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, size, size);
+      grad.addColorStop(0, '#0284C7');
+      grad.addColorStop(0.55, '#0369A1');
+      grad.addColorStop(1, '#14532D');
+
+      const r = size * 0.22;
+      ctx.beginPath();
+      ctx.roundRect(0, 0, size, size, r);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(size * 0.5, size * 0.5, size * 0.36, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+      ctx.lineWidth = size * 0.032;
+      ctx.stroke();
+
+      const cx = size * 0.5;
+      const topY = size * 0.19;
+      const tipY = size * 0.82;
+      ctx.beginPath();
+      ctx.moveTo(cx, topY);
+      ctx.bezierCurveTo(size * 0.24, topY, size * 0.23, size * 0.53, cx, tipY);
+      ctx.bezierCurveTo(size * 0.77, size * 0.53, size * 0.76, topY, cx, topY);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineWidth = size * 0.045;
+      ctx.stroke();
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(cx, size * 0.43, size * 0.085, 0, Math.PI * 2);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fill();
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function setupAppIconsAndManifest() {
+      const icon192 = renderAppLogoDataUrl(192);
+      const icon512 = renderAppLogoDataUrl(512);
+
+      document.getElementById('dynamic-apple-icon').href = icon192;
+      document.getElementById('dynamic-favicon').href = icon192;
+
+      const manifestObj = {
+        name: 'Orbis — Canlı Konum Takip Ağı',
+        short_name: 'Orbis',
+        start_url: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#E0F2FE',
+        theme_color: '#0284C7',
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+
+      const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+      document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
+    }
+
+    function populateAuthBackgroundLogos() {
+      const container = document.getElementById('auth-bg-pattern');
+      if (!container) return;
+      const miniLogoSvg = `
+        <svg viewBox="0 0 64 64" class="w-10 h-10 text-sky-400/50" fill="none">
+          <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2" />
+          <path d="M32 13C23 13 16 20 16 29C16 39.5 30 50.5 31.8 52C32 52.2 32 52.2 32.2 52C34 50.5 48 39.5 48 29C48 20 41 13 32 13Z" stroke="currentColor" stroke-width="2.2" />
+          <circle cx="32" cy="29" r="4" fill="currentColor" />
+        </svg>
+      `;
+
+      let items = '';
+      for (let i = 0; i < 42; i++) {
+        const rot = (i % 2 === 0 ? 1 : -1) * ((i * 7) % 18);
+        items += `<div class="flex items-center justify-center" style="transform: rotate(${rot}deg);">${miniLogoSvg}</div>`;
+      }
+      container.innerHTML = `<div class="grid grid-cols-6 sm:grid-cols-7 gap-6 p-4 w-full h-full">${items}</div>`;
+    }
+
+    setupAppIconsAndManifest();
+    populateAuthBackgroundLogos();
+
+    /* =========================================================================
+       2. EKRAN YAKINLAŞTIRMA / BÜYÜTEÇ / METİN SEÇME KİLİTLERİ
+       ========================================================================= */
+    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', (e) => {
+      if (e.target.closest('#map')) return;
+      const now = Date.now();
+      if (now - lastTouchEnd <= 280) {
+        e.preventDefault();
+      }
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    /* =========================================================================
+       3. SEMBOL, RENK VE HESAP YÖNETİMİ
        ========================================================================= */
     const CUSTOM_SYMBOLS = {
       initials: {
@@ -700,61 +890,214 @@
       }
     };
 
-    const PIN_COLORS = [
-      '#0284C7', // Gök Mavisi
-      '#059669', // Zümrüt Yeşili
-      '#14532D', // Koyu Orman Yeşili
-      '#4F46E5', // İndigo
-      '#D97706', // Kehribar
-      '#E11D48', // Yakut Kırmızısı
-      '#0D9488', // Turkuaz
-      '#0F172A'  // Gece Grisi
-    ];
+    const PIN_COLORS = ['#0284C7', '#059669', '#14532D', '#4F46E5', '#D97706', '#E11D48', '#0D9488', '#0F172A'];
+    const DEFAULT_CENTER = { lat: 41.0082, lng: 28.9784 };
 
-    /* =========================================================================
-       2. UYGULAMA DURUMU (STATE) — SADECE GERÇEK GPS KULLANICILARI
-       ========================================================================= */
-    const DEFAULT_CENTER = { lat: 41.0082, lng: 28.9784 }; // İlk harita açılış merkezi (İstanbul)
+    function hashPassword(pwd) {
+      let h = 2166136261;
+      for (let i = 0; i < pwd.length; i++) {
+        h ^= pwd.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return 'pw_' + (h >>> 0).toString(16);
+    }
+
+    function loadAccountsMap() {
+      try {
+        const raw = localStorage.getItem(ACCOUNTS_KEY);
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveAccountsMap(mapObj) {
+      try {
+        localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(mapObj));
+      } catch {}
+    }
+
+    function loadActiveSessionUsername() {
+      try {
+        return localStorage.getItem(SESSION_KEY) || null;
+      } catch {
+        return null;
+      }
+    }
+
+    function saveActiveSessionUsername(username) {
+      try {
+        if (username) localStorage.setItem(SESSION_KEY, username);
+        else localStorage.removeItem(SESSION_KEY);
+      } catch {}
+    }
 
     function generatePersonalCode() {
-      const digits = Math.floor(1000 + Math.random() * 9000);
-      return `ORB-${digits}`;
+      return `ORB-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
     const state = {
+      authenticated: false,
+      authMode: 'login',
+      username: '',
+      passwordHash: '',
       userId: 'usr_' + Math.random().toString(36).substring(2, 10),
       personalCode: generatePersonalCode(),
-      userName: 'Ben',
+      userName: 'Kullanıcı',
       userColor: '#0284C7',
       userSymbol: 'initials',
       isPaused: false,
-      groupShareEnabled: false, // Toplu Ekle (Ortak Çember Paylaşımı)
+      batteryShareEnabled: true,
+      batteryLevel: null,
+      batteryCharging: false,
+      groupShareEnabled: false,
       soundEnabled: true,
-      activeLayer: 'standard',
-      sheetHeightPreset: 'half', // 'collapsed' | 'half' | 'expanded'
+      activeLayer: 'orbis_light',
+      sheetHeightPreset: 'half',
       hasRealGpsFix: false,
+      gpsWatchId: null,
+      backgroundTimerId: null,
+      wakeLockSentinel: null,
 
-      // Bağlantı ve Veri Havuzları
-      trackedCodes: [],         // Kullanıcının eklediği arkadaş/aile kodları
-      usersByCode: {},          // { [code]: { uid, code, name, color, symbol, lat, lng, speedKmh, totalDistanceM, accuracy, paused, updatedAt, trail: [], dwellStops: [] } }
-      geofences: {},            // { [id]: { id, name, lat, lng, radius } }
-      zonePresence: {},         // { `${code}_${zoneId}`: boolean }
+      trackedCodes: [],
+      usersByCode: {},
+      geofences: {},
+      zonePresence: {},
 
-      // Seçili Kişi Detay Modalı & Harita Seçim Modu
       selectedDetailCode: null,
       pickingZoneOnMap: false,
       pendingZoneCoords: null,
 
-      // Firebase Referansları
       firebaseReady: false,
       db: null,
       auth: null,
-      appId: 'orbis-gps-network',
+      collectionPrefix: window.__FIREBASE_COLLECTION_PREFIX__ || 'orbis_prod',
       userUnsubscribers: {}
     };
 
+    function getCollectionPath(subName) {
+      return `${state.collectionPrefix}_${subName}`;
+    }
+
+    function persistAccountState() {
+      if (!state.authenticated || !state.username) return;
+      const accounts = loadAccountsMap();
+      const existing = accounts[state.username] || {};
+      const updated = {
+        ...existing,
+        username: state.username,
+        passwordHash: state.passwordHash || existing.passwordHash || '',
+        userId: state.userId,
+        personalCode: state.personalCode,
+        userName: state.userName,
+        userColor: state.userColor,
+        userSymbol: state.userSymbol,
+        batteryShareEnabled: state.batteryShareEnabled,
+        groupShareEnabled: state.groupShareEnabled,
+        soundEnabled: state.soundEnabled,
+        activeLayer: state.activeLayer,
+        trackedCodes: state.trackedCodes,
+        geofences: state.geofences,
+        updatedAt: Date.now()
+      };
+      accounts[state.username] = updated;
+      saveAccountsMap(accounts);
+
+      if (state.firebaseReady && state.db && state.auth?.currentUser) {
+        const accRef = doc(state.db, getCollectionPath('accounts'), state.username);
+        setDoc(accRef, updated, { merge: true }).catch(() => {});
+      }
+    }
+
+    function applyAccountToState(acc) {
+      state.authenticated = true;
+      state.username = acc.username;
+      state.passwordHash = acc.passwordHash || '';
+      state.userId = acc.userId || ('usr_' + Math.random().toString(36).substring(2, 10));
+      state.personalCode = acc.personalCode || generatePersonalCode();
+      state.userName = acc.userName || acc.username;
+      state.userColor = acc.userColor || '#0284C7';
+      state.userSymbol = acc.userSymbol || 'initials';
+      state.batteryShareEnabled = acc.batteryShareEnabled !== undefined ? Boolean(acc.batteryShareEnabled) : true;
+      state.groupShareEnabled = Boolean(acc.groupShareEnabled);
+      state.soundEnabled = acc.soundEnabled !== undefined ? Boolean(acc.soundEnabled) : true;
+      state.activeLayer = acc.activeLayer || 'orbis_light';
+      state.trackedCodes = Array.isArray(acc.trackedCodes) ? acc.trackedCodes : [];
+      state.geofences = acc.geofences && typeof acc.geofences === 'object' ? acc.geofences : {};
+      state.zonePresence = {};
+      state.usersByCode = {};
+    }
+
     /* =========================================================================
-       3. WEB AUDIO API BİLDİRİM SESİ (HARİCİ SES DOSYASI YOK)
+       4. PİL / ŞARJ DURUMU OKUYUCU
+       ========================================================================= */
+    let batteryRef = null;
+
+    async function refreshBatteryStatusNow() {
+      if (!('getBattery' in navigator) || typeof navigator.getBattery !== 'function') {
+        updateBatteryUI();
+        return;
+      }
+      try {
+        if (!batteryRef) {
+          batteryRef = await navigator.getBattery();
+        }
+        state.batteryLevel = Math.round(batteryRef.level * 100);
+        state.batteryCharging = Boolean(batteryRef.charging);
+        updateBatteryUI();
+
+        if (state.authenticated) {
+          const me = state.usersByCode[state.personalCode];
+          if (me) {
+            me.batteryLevel = state.batteryShareEnabled ? state.batteryLevel : null;
+            me.batteryCharging = state.batteryShareEnabled ? state.batteryCharging : false;
+            syncMyProfileToCloud();
+            renderAllLists();
+          }
+        }
+      } catch {
+        updateBatteryUI();
+      }
+    }
+
+    async function initBatteryMonitor() {
+      await refreshBatteryStatusNow();
+      if (batteryRef) {
+        batteryRef.removeEventListener('levelchange', refreshBatteryStatusNow);
+        batteryRef.removeEventListener('chargingchange', refreshBatteryStatusNow);
+        batteryRef.addEventListener('levelchange', refreshBatteryStatusNow);
+        batteryRef.addEventListener('chargingchange', refreshBatteryStatusNow);
+      }
+    }
+
+    function formatBatteryBadgeText(user) {
+      if (!user || typeof user.batteryLevel !== 'number') return 'Şarj: İzin Yok';
+      const chargeTag = user.batteryCharging ? ' (Şarjda)' : '';
+      return `%${user.batteryLevel}${chargeTag}`;
+    }
+
+    function updateBatteryUI() {
+      const btn = document.getElementById('btn-toggle-battery-share');
+      const sub = document.getElementById('my-battery-subtext');
+      if (!btn || !sub) return;
+
+      if (state.batteryShareEnabled) {
+        btn.textContent = 'İzinli';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-forestDeep-600 text-white border border-forestDeep-700 text-xs font-bold shrink-0 transition';
+      } else {
+        btn.textContent = 'Kapalı';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold shrink-0 transition';
+      }
+
+      if (typeof state.batteryLevel === 'number') {
+        sub.textContent = `Cihaz şarjı: %${state.batteryLevel}${state.batteryCharging ? ' • Şarj oluyor' : ''}`;
+      } else {
+        sub.textContent = 'İzin verildiğinde karşı taraf pil yüzdesini görebilir';
+      }
+    }
+
+    /* =========================================================================
+       5. SES, MESAFE VE SAAT YARDIMCILARI
        ========================================================================= */
     let audioContext = null;
     function playNotificationTone(kind = 'enter') {
@@ -770,29 +1113,23 @@
         const osc = audioContext.createOscillator();
         const gain = audioContext.createGain();
         osc.type = 'sine';
-
         if (kind === 'enter') {
-          osc.frequency.setValueAtTime(620, now);
-          osc.frequency.setValueAtTime(880, now + 0.11);
+          osc.frequency.setValueAtTime(640, now);
+          osc.frequency.setValueAtTime(880, now + 0.1);
         } else {
-          osc.frequency.setValueAtTime(760, now);
-          osc.frequency.setValueAtTime(520, now + 0.12);
+          osc.frequency.setValueAtTime(780, now);
+          osc.frequency.setValueAtTime(520, now + 0.11);
         }
-
         gain.gain.setValueAtTime(0.001, now);
         gain.gain.exponentialRampToValueAtTime(0.12, now + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
-
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.36);
         osc.connect(gain);
         gain.connect(audioContext.destination);
         osc.start(now);
-        osc.stop(now + 0.4);
-      } catch (e) {}
+        osc.stop(now + 0.38);
+      } catch {}
     }
 
-    /* =========================================================================
-       4. HAVERSINE MESAFE & ZAMAN HESAPLAMA FONKSİYONLARI
-       ========================================================================= */
     function haversineMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000;
       const toRad = (deg) => (deg * Math.PI) / 180;
@@ -802,8 +1139,7 @@
         Math.sin(dLat / 2) * Math.sin(dLat / 2) +
         Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
         Math.sin(dLon / 2) * Math.sin(dLon / 2);
-      const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-      return R * c;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
     }
 
     function formatDistanceText(meters) {
@@ -821,8 +1157,7 @@
     }
 
     function formatHourMinute(timestamp) {
-      const d = new Date(timestamp || Date.now());
-      return d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+      return new Date(timestamp || Date.now()).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
     }
 
     function formatRelativeTime(timestamp) {
@@ -839,9 +1174,7 @@
     function getInitials(name) {
       const clean = (name || 'K').trim();
       const parts = clean.split(/\s+/);
-      if (parts.length >= 2) {
-        return (parts[0][0] + parts[1][0]).toUpperCase();
-      }
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
       return clean.slice(0, 2).toUpperCase();
     }
 
@@ -857,16 +1190,54 @@
     }
 
     /* =========================================================================
-       5. LEAFLET HARİTA VE 3 ÇALIŞAN GÖRÜNÜM KATMANI
+       6. HARİTA KATMANLARI + ZOOM KORUMA
        ========================================================================= */
+    function createFallbackTileSvg() {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#E0F2FE"/><path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256" stroke="#BAE6FD" stroke-width="1"/></svg>`;
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function makeSafeTileLayer(url, options = {}) {
+      const layer = L.tileLayer(url, {
+        maxZoom: 20,
+        maxNativeZoom: options.maxNativeZoom || 18,
+        minZoom: 3,
+        keepBuffer: 4,
+        ...options
+      });
+      const fallbackUrl = createFallbackTileSvg();
+      layer.on('tileerror', (e) => {
+        if (e.tile && e.tile.src !== fallbackUrl) {
+          e.tile.src = fallbackUrl;
+        }
+      });
+      return layer;
+    }
+
     const MAP_LAYERS = {
+      orbis_light: {
+        shortLabel: 'Orbis Sade',
+        fullLabel: 'Orbis Açık Tema',
+        createLayer: () =>
+          L.layerGroup([
+            makeSafeTileLayer('https://{s}.basemaps.cartocdn.com/light_nolabels/{z}/{x}/{y}{r}.png', {
+              maxNativeZoom: 19,
+              attribution: '&copy; OpenStreetMap &copy; CARTO'
+            }),
+            makeSafeTileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+              maxNativeZoom: 19,
+              pane: 'overlayPane',
+              opacity: 0.85
+            })
+          ])
+      },
       standard: {
         shortLabel: 'Standart',
         fullLabel: 'Standart Sokak',
         createLayer: () =>
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap &copy; CARTO'
+          makeSafeTileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxNativeZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
           })
       },
       satellite: {
@@ -874,12 +1245,12 @@
         fullLabel: 'Uydu Görünümü',
         createLayer: () =>
           L.layerGroup([
-            L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-              maxZoom: 19,
+            makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+              maxNativeZoom: 17,
               attribution: '&copy; Esri World Imagery'
             }),
-            L.tileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
-              maxZoom: 19,
+            makeSafeTileLayer('https://{s}.basemaps.cartocdn.com/light_only_labels/{z}/{x}/{y}{r}.png', {
+              maxNativeZoom: 18,
               pane: 'overlayPane'
             })
           ])
@@ -888,27 +1259,30 @@
         shortLabel: 'Arazi',
         fullLabel: 'Topoğrafik Arazi',
         createLayer: () =>
-          L.tileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
-            maxZoom: 17,
-            attribution: '&copy; OpenTopoMap (CC-BY-SA)'
+          makeSafeTileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
+            maxNativeZoom: 17,
+            attribution: '&copy; OpenTopoMap'
           })
       }
-    };
-
-    const instantiatedLayers = {
-      standard: MAP_LAYERS.standard.createLayer(),
-      satellite: MAP_LAYERS.satellite.createLayer(),
-      topo: MAP_LAYERS.topo.createLayer()
     };
 
     const map = L.map('map', {
       center: [DEFAULT_CENTER.lat, DEFAULT_CENTER.lng],
       zoom: 15,
+      minZoom: 3,
+      maxZoom: 20,
       zoomControl: false,
       attributionControl: true
     });
 
-    instantiatedLayers.standard.addTo(map);
+    const instantiatedLayers = {
+      orbis_light: MAP_LAYERS.orbis_light.createLayer(),
+      standard: MAP_LAYERS.standard.createLayer(),
+      satellite: MAP_LAYERS.satellite.createLayer(),
+      topo: MAP_LAYERS.topo.createLayer()
+    };
+
+    instantiatedLayers[state.activeLayer].addTo(map);
 
     function setMapLayer(layerKey) {
       if (!instantiatedLayers[layerKey]) return;
@@ -917,7 +1291,7 @@
       });
       instantiatedLayers[layerKey].addTo(map);
       state.activeLayer = layerKey;
-
+      persistAccountState();
       document.getElementById('header-layer-label').textContent = MAP_LAYERS[layerKey].shortLabel;
       document.getElementById('active-layer-badge').textContent = MAP_LAYERS[layerKey].fullLabel;
       updateMapLayerButtons();
@@ -928,18 +1302,18 @@
         const selected = btn.dataset.mapLayer === state.activeLayer;
         btn.className = selected
           ? 'map-layer-btn py-2 px-2 rounded-xl border border-sky-600 bg-sky-600 text-white text-xs font-extrabold flex items-center justify-center gap-1.5 shadow-sm transition'
-          : 'map-layer-btn py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
+          : 'map-layer-btn py-2 px-2 rounded-xl border border-sky-100 bg-white text-slate-700 hover:bg-sky-50 text-xs font-bold flex items-center justify-center gap-1.5 transition';
       });
     }
 
     /* =========================================================================
-       6. ÖZEL OVAL & AŞAĞI SİVRİ KONUM İŞARETÇİLERİ (TEARDROP PIN) + BEKLEME İŞARETLERİ
+       7. İŞARETÇİLER, ROTA İZLERİ VE BEKLEME NOKTALARI
        ========================================================================= */
     const mapLayersRegistry = {
-      userPins: {},      // { [code]: L.Marker }
-      userTrails: {},    // { [code]: L.Polyline }
-      dwellMarkers: {},  // { [code]: L.Marker[] }
-      zones: {}          // { [zoneId]: { circle, label } }
+      userPins: {},
+      userTrails: {},
+      dwellMarkers: {},
+      zones: {}
     };
 
     function createTeardropPinIcon(user) {
@@ -950,35 +1324,24 @@
         : ` &bull; ${formatDistanceText(haversineMeters(me.lat, me.lng, user.lat, user.lng))}`;
 
       const isMoving = !user.paused && (user.speedKmh || 0) >= 2.5;
-      const speedBadge = user.paused
-        ? 'Duraklatıldı'
-        : isMoving
-          ? `${Math.round(user.speedKmh)} km/s`
-          : 'Sabit';
+      const speedBadge = user.paused ? 'Duraklatıldı' : isMoving ? `${Math.round(user.speedKmh)} km/s` : 'Sabit';
+      const batTag = typeof user.batteryLevel === 'number' ? ` &bull; %${user.batteryLevel}` : '';
 
-      // Oval/Yuvarlak Üst İçerik (Baş Harf veya Özel Sembol)
-      let innerGraphic = '';
-      if (user.symbol && user.symbol !== 'initials' && CUSTOM_SYMBOLS[user.symbol]) {
-        innerGraphic = `<div class="w-4 h-4 text-white flex items-center justify-center">${CUSTOM_SYMBOLS[user.symbol].svg}</div>`;
-      } else {
-        innerGraphic = `<span class="text-[11px] font-extrabold text-white tracking-tight">${escapeHtml(getInitials(user.name))}</span>`;
-      }
+      const innerGraphic = user.symbol && user.symbol !== 'initials' && CUSTOM_SYMBOLS[user.symbol]
+        ? `<div class="w-4 h-4 text-white flex items-center justify-center">${CUSTOM_SYMBOLS[user.symbol].svg}</div>`
+        : `<span class="text-[11px] font-extrabold text-white tracking-tight">${escapeHtml(getInitials(user.name))}</span>`;
 
       const pulseElement = isMoving
         ? `<span class="pin-pulse-ring absolute bottom-0 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full" style="background-color: ${user.color};"></span>`
         : '';
 
-      // Üstte isim etiketi, altta ucu tam GPS koordinatına (bottom center) değen oval-sivri damla (teardrop) SVG
       const html = `
-        <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%); width: 130px;">
-          <!-- Üst Bilgi Etiketi -->
+        <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%); width: 148px;">
           <div class="mb-1 px-2.5 py-0.5 rounded-full bg-slate-900/92 text-white shadow-md border border-white/20 flex items-center gap-1 whitespace-nowrap">
             <span class="text-[10px] font-extrabold">${escapeHtml(user.name)}</span>
-            <span class="text-[9px] font-mono text-sky-300 font-semibold">${speedBadge}${distText}</span>
+            <span class="text-[9px] font-mono text-sky-300 font-semibold">${speedBadge}${distText}${batTag}</span>
           </div>
-
-          <!-- Oval ve Aşağı Sivri Damla İşaretçisi -->
-          <div class="relative w-11 h-13 flex items-center justify-center">
+          <div class="relative w-11 h-[54px] flex items-center justify-center">
             ${pulseElement}
             <svg viewBox="0 0 44 54" class="w-11 h-[54px] drop-shadow-md overflow-visible">
               <path d="M22 2C11.5 2 3 10.2 3 20.4C3 32.8 18.8 48.2 21.1 50.4C21.6 50.9 22.4 50.9 22.9 50.4C25.2 48.2 41 32.8 41 20.4C41 10.2 32.5 2 22 2Z"
@@ -992,20 +1355,14 @@
         </div>
       `;
 
-      return L.divIcon({
-        html,
-        className: 'orbis-pin-container',
-        iconSize: [0, 0],
-        iconAnchor: [0, 0]
-      });
+      return L.divIcon({ html, className: 'orbis-pin-container', iconSize: [0, 0], iconAnchor: [0, 0] });
     }
 
     function createDwellStopIcon(user, stop) {
       const startClock = formatHourMinute(stop.startTime);
       const durationStr = formatDurationMinutes(stop.durationMin);
-
       const html = `
-        <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%); width: 150px;">
+        <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%); width: 154px;">
           <div class="px-2 py-1 rounded-xl bg-white/95 border border-slate-300 shadow-md text-slate-900 flex items-center gap-1.5 whitespace-nowrap">
             <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${user.color};"></span>
             <span class="font-mono text-[10px] font-extrabold text-slate-900">${startClock}</span>
@@ -1015,21 +1372,13 @@
           <div class="w-3 h-3 rounded-full border-2 border-white shadow mt-0.5" style="background-color: ${user.color};"></div>
         </div>
       `;
-
-      return L.divIcon({
-        html,
-        className: 'dwell-pin-container',
-        iconSize: [0, 0],
-        iconAnchor: [0, 0]
-      });
+      return L.divIcon({ html, className: 'dwell-pin-container', iconSize: [0, 0], iconAnchor: [0, 0] });
     }
 
     function renderUserOnMap(user) {
       if (!user || typeof user.lat !== 'number' || typeof user.lng !== 'number') return;
-
       const latLng = [user.lat, user.lng];
 
-      // 1. Kişi Damla İşaretçisi
       if (mapLayersRegistry.userPins[user.code]) {
         mapLayersRegistry.userPins[user.code].setLatLng(latLng);
         mapLayersRegistry.userPins[user.code].setIcon(createTeardropPinIcon(user));
@@ -1039,7 +1388,6 @@
         mapLayersRegistry.userPins[user.code] = marker;
       }
 
-      // 2. Rota Çizgisi
       const trailCoords = Array.isArray(user.trail) ? user.trail.map((p) => [p.lat, p.lng]) : [];
       if (trailCoords.length > 1) {
         if (mapLayersRegistry.userTrails[user.code]) {
@@ -1059,7 +1407,6 @@
         delete mapLayersRegistry.userTrails[user.code];
       }
 
-      // 3. Bekleme Noktaları (Bugün belirli bir yerde duraklama işaretleri)
       if (mapLayersRegistry.dwellMarkers[user.code]) {
         mapLayersRegistry.dwellMarkers[user.code].forEach((m) => map.removeLayer(m));
       }
@@ -1092,11 +1439,16 @@
       }
     }
 
+    function clearAllMapEntities() {
+      Object.keys(mapLayersRegistry.userPins).forEach((code) => removeUserFromMap(code));
+      Object.keys(mapLayersRegistry.zones).forEach((zId) => removeZoneFromMap(zId));
+    }
+
     /* =========================================================================
-       7. GERÇEK GPS MOTORU, HASSASİYET FİLTRESİ VE BEKLEME SÜRESİ ALGILAMA
+       8. GPS MOTORU, ARKA PLAN NABZI VE WAKE LOCK
        ========================================================================= */
     let initialMapCentered = false;
-    let activeDwellCandidate = null; // { lat, lng, startTime, dateKey, committedStopId }
+    let activeDwellCandidate = null;
 
     function initSelfProfile() {
       state.usersByCode[state.personalCode] = {
@@ -1110,18 +1462,21 @@
         speedKmh: 0,
         totalDistanceM: 0,
         accuracy: null,
-        paused: false,
+        paused: state.isPaused,
+        batteryLevel: state.batteryShareEnabled ? state.batteryLevel : null,
+        batteryCharging: state.batteryShareEnabled ? state.batteryCharging : false,
         updatedAt: Date.now(),
         trail: [],
-        dwellStops: []
+        dwellStops: [],
+        zoneEvents: []
       };
     }
 
     function processRealGpsPosition(pos) {
+      if (!state.authenticated) return;
       const { latitude, longitude, accuracy, speed } = pos.coords;
       const now = Date.now();
 
-      // Doğruluk filtresi: 65 metreden daha hatalı GPS sıçramalarını reddet
       if (typeof accuracy === 'number' && accuracy > 65) {
         document.getElementById('gps-status-subtext').textContent = `Düşük GPS Sinyali (±${Math.round(accuracy)}m)`;
         return;
@@ -1129,14 +1484,15 @@
 
       state.hasRealGpsFix = true;
       document.getElementById('gps-signal-dot').className = 'w-2 h-2 rounded-full bg-forestDeep-600 inline-block';
-      document.getElementById('gps-status-subtext').textContent = `GPS Aktif (±${Math.round(accuracy || 10)}m)`;
+      document.getElementById('gps-status-subtext').textContent =
+        document.hidden ? `Arka Planda Aktif (±${Math.round(accuracy || 10)}m)` : `GPS Aktif (±${Math.round(accuracy || 10)}m)`;
 
       if (state.isPaused) return;
 
       const me = state.usersByCode[state.personalCode];
+      if (!me) return;
       const todayKey = getTodayDateKey();
 
-      // İlk geçerli GPS konumu alındıysa
       if (me.lat === null || me.lng === null) {
         me.lat = latitude;
         me.lng = longitude;
@@ -1145,13 +1501,7 @@
         me.updatedAt = now;
         me.trail.push({ lat: latitude, lng: longitude, time: now });
 
-        activeDwellCandidate = {
-          lat: latitude,
-          lng: longitude,
-          startTime: now,
-          dateKey: todayKey,
-          committedStopId: null
-        };
+        activeDwellCandidate = { lat: latitude, lng: longitude, startTime: now, dateKey: todayKey, committedStopId: null };
 
         if (!initialMapCentered) {
           map.flyTo([latitude, longitude], 16, { duration: 1.0 });
@@ -1167,7 +1517,6 @@
       const distMeters = haversineMeters(me.lat, me.lng, latitude, longitude);
       const dtSeconds = Math.max(0.5, (now - me.updatedAt) / 1000);
 
-      // Hız hesaplaması ve GPS drift (sapma) engelleme
       let computedSpeedKmh = 0;
       if (typeof speed === 'number' && !isNaN(speed) && speed >= 0) {
         computedSpeedKmh = speed * 3.6;
@@ -1175,12 +1524,8 @@
         computedSpeedKmh = (distMeters / dtSeconds) * 3.6;
       }
 
-      // Mantıksız hız sıçraması filtresi (>250 km/s)
-      if (computedSpeedKmh > 250) {
-        return;
-      }
+      if (computedSpeedKmh > 250) return;
 
-      // 5 metreden küçük sapmalarda cihazı sabit kabul et (yanlış hız göstermeyi önler)
       if (distMeters < 5) {
         me.speedKmh = 0;
         me.updatedAt = now;
@@ -1196,28 +1541,20 @@
         if (me.trail.length > 250) me.trail.shift();
       }
 
-      // Bekleme Süresi (Duraklama Noktası) Tespiti: 30m yarıçap içinde 2+ dakika kalma
       evaluateDwellStopForSelf(me, latitude, longitude, now, todayKey);
-
       updateMyTelemetryHeader();
       syncMyProfileToCloud();
       renderAllLists();
     }
 
     function evaluateDwellStopForSelf(me, lat, lng, now, todayKey) {
+      if (me.paused) return;
       if (!activeDwellCandidate || activeDwellCandidate.dateKey !== todayKey) {
-        activeDwellCandidate = {
-          lat,
-          lng,
-          startTime: now,
-          dateKey: todayKey,
-          committedStopId: null
-        };
+        activeDwellCandidate = { lat, lng, startTime: now, dateKey: todayKey, committedStopId: null };
         return;
       }
 
       const distFromAnchor = haversineMeters(activeDwellCandidate.lat, activeDwellCandidate.lng, lat, lng);
-
       if (distFromAnchor <= 30) {
         const elapsedMin = (now - activeDwellCandidate.startTime) / 60000;
         if (elapsedMin >= 2) {
@@ -1242,51 +1579,81 @@
           }
         }
       } else {
-        // Kişi 30 metreden fazla uzaklaştı, yeni konum için bekleme sayacını sıfırla
-        activeDwellCandidate = {
-          lat,
-          lng,
-          startTime: now,
-          dateKey: todayKey,
-          committedStopId: null
-        };
+        activeDwellCandidate = { lat, lng, startTime: now, dateKey: todayKey, committedStopId: null };
       }
     }
 
-    // Sabit dururken dakikada bir bekleme süresini canlı güncelle
-    setInterval(() => {
-      const me = state.usersByCode[state.personalCode];
-      if (!me || me.paused || me.lat === null || !activeDwellCandidate) return;
-      const now = Date.now();
-      const todayKey = getTodayDateKey();
-      evaluateDwellStopForSelf(me, me.lat, me.lng, now, todayKey);
-      renderUserOnMap(me);
-      if (state.selectedDetailCode === state.personalCode) {
-        renderPersonHistoryModalContent(state.personalCode);
-      }
-    }, 30000);
+    async function requestScreenWakeLockIfPossible() {
+      try {
+        if ('wakeLock' in navigator && navigator.wakeLock?.request && !document.hidden) {
+          state.wakeLockSentinel = await navigator.wakeLock.request('screen');
+        }
+      } catch {}
+    }
+
+    function pollGpsOnce() {
+      if (!state.authenticated || state.isPaused || !('geolocation' in navigator)) return;
+      navigator.geolocation.getCurrentPosition(
+        processRealGpsPosition,
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 1500, timeout: 10000 }
+      );
+    }
+
+    function startBackgroundKeepAliveLoop() {
+      if (state.backgroundTimerId) clearInterval(state.backgroundTimerId);
+      state.backgroundTimerId = setInterval(async () => {
+        if (!state.authenticated) return;
+        await refreshBatteryStatusNow();
+        pollGpsOnce();
+
+        const me = state.usersByCode[state.personalCode];
+        if (me && !me.paused && me.lat !== null && activeDwellCandidate) {
+          evaluateDwellStopForSelf(me, me.lat, me.lng, Date.now(), getTodayDateKey());
+        }
+        syncMyProfileToCloud();
+        if (state.selectedDetailCode) {
+          renderPersonHistoryModalContent(state.selectedDetailCode);
+        }
+      }, 15000);
+
+      document.addEventListener('visibilitychange', async () => {
+        if (!state.authenticated) return;
+        if (!document.hidden) {
+          await requestScreenWakeLockIfPossible();
+          map.invalidateSize();
+        }
+        await refreshBatteryStatusNow();
+        pollGpsOnce();
+        syncMyProfileToCloud();
+      });
+
+      window.addEventListener('pagehide', () => {
+        if (state.authenticated) syncMyProfileToCloud();
+      });
+    }
 
     function startRealGpsTracking() {
       initSelfProfile();
-
       if (!('geolocation' in navigator)) {
         document.getElementById('gps-status-subtext').textContent = 'Tarayıcı GPS desteklemiyor';
         return;
       }
-
-      navigator.geolocation.watchPosition(
+      if (state.gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(state.gpsWatchId);
+      }
+      state.gpsWatchId = navigator.geolocation.watchPosition(
         processRealGpsPosition,
         (err) => {
           document.getElementById('gps-signal-dot').className = 'w-2 h-2 rounded-full bg-rose-500 inline-block';
           document.getElementById('gps-status-subtext').textContent =
             err.code === 1 ? 'Konum izni bekleniyor' : 'GPS sinyali alınamadı';
         },
-        {
-          enableHighAccuracy: true,
-          maximumAge: 2000,
-          timeout: 12000
-        }
+        { enableHighAccuracy: true, maximumAge: 1500, timeout: 12000 }
       );
+      pollGpsOnce();
+      requestScreenWakeLockIfPossible();
+      startBackgroundKeepAliveLoop();
     }
 
     function updateMyTelemetryHeader() {
@@ -1301,12 +1668,11 @@
         return;
       }
       const speedVal = Math.round(me.speedKmh || 0);
-      const statusWord = speedVal >= 2 ? 'Hareket Halinde' : 'Sabit';
-      summaryEl.textContent = `${speedVal} km/s • ${statusWord}`;
+      summaryEl.textContent = `${speedVal} km/s • ${speedVal >= 2 ? 'Hareket Halinde' : 'Sabit'}`;
     }
 
     /* =========================================================================
-       8. COĞRAFİ ÇİT (GÜVENLİK BÖLGESİ) MOTORU
+       9. GÜVENLİK BÖLGELERİ GİRİŞ / ÇIKIŞ VAKTİ VE BİLDİRİM
        ========================================================================= */
     function renderZoneOnMap(zone) {
       const center = [zone.lat, zone.lng];
@@ -1352,8 +1718,25 @@
       }
     }
 
+    function triggerSystemOrToastAlert(title, body, tone = 'emerald') {
+      showToast(`${title} — ${body}`, tone);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification(title, { body, icon: renderAppLogoDataUrl(192) });
+        } catch {}
+      }
+    }
+
     function checkZonesForUser(user) {
       if (!user || user.paused || typeof user.lat !== 'number') return;
+
+      if (!Array.isArray(user.zoneEvents)) {
+        user.zoneEvents = [];
+      }
+
+      const now = Date.now();
+      const clockStr = formatHourMinute(now);
+      const todayKey = getTodayDateKey();
 
       Object.values(state.geofences).forEach((zone) => {
         const dist = haversineMeters(user.lat, user.lng, zone.lat, zone.lng);
@@ -1369,36 +1752,53 @@
         if (prev !== inside) {
           state.zonePresence[key] = inside;
           playNotificationTone(inside ? 'enter' : 'exit');
-          showToast(
-            inside
-              ? `${user.name}, "${zone.name}" güvenlik bölgesine giriş yaptı`
-              : `${user.name}, "${zone.name}" güvenlik bölgesinden ayrıldı`,
+
+          user.zoneEvents.push({
+            id: `ze_${now}_${Math.random().toString(36).slice(2, 6)}`,
+            zoneId: zone.id,
+            zoneName: zone.name,
+            type: inside ? 'enter' : 'exit',
+            timestamp: now,
+            clockStr,
+            dateKey: todayKey,
+            lat: zone.lat,
+            lng: zone.lng
+          });
+
+          if (user.zoneEvents.length > 60) {
+            user.zoneEvents = user.zoneEvents.slice(-60);
+          }
+
+          const msg = inside
+            ? `${user.name}, "${zone.name}" konumuna saat ${clockStr} itibarıyla geldi`
+            : `${user.name}, "${zone.name}" konumundan saat ${clockStr} itibarıyla ayrıldı`;
+
+          triggerSystemOrToastAlert(
+            inside ? `${zone.name} Giriş` : `${zone.name} Ayrılış`,
+            msg,
             inside ? 'emerald' : 'amber'
           );
+
+          if (state.selectedDetailCode === user.code) {
+            renderPersonHistoryModalContent(user.code);
+          }
         }
       });
     }
 
     /* =========================================================================
-       9. FIREBASE FIRESTORE KOD İLE KİŞİ EKLEME & TOPLU ÇEMBER PAYLAŞIMI
+       10. FIREBASE FIRESTORE HESAP & CANLI TELEMETRİ SENKRONİZASYONU
        ========================================================================= */
     async function initFirebaseEngine() {
       try {
-        if (typeof window.__firebase_config === 'undefined' || !window.__firebase_config) {
-          return;
-        }
-        const config = JSON.parse(window.__firebase_config);
-        state.appId = typeof window.__app_id !== 'undefined' ? window.__app_id : 'orbis-gps-network';
+        const cfg = window.__FIREBASE_CONFIG__;
+        if (!cfg || !cfg.apiKey || cfg.apiKey.startsWith('BURAYA_')) return;
 
-        const app = initializeApp(config);
+        const app = initializeApp(cfg);
         state.auth = getAuth(app);
         state.db = getFirestore(app);
 
-        if (typeof window.__initial_auth_token !== 'undefined' && window.__initial_auth_token) {
-          await signInWithCustomToken(state.auth, window.__initial_auth_token);
-        } else {
-          await signInAnonymously(state.auth);
-        }
+        await signInAnonymously(state.auth);
 
         if (state.auth.currentUser?.uid) {
           state.userId = state.auth.currentUser.uid;
@@ -1407,24 +1807,51 @@
         }
 
         state.firebaseReady = true;
-        syncMyProfileToCloud();
-        listenToMyConnectionsDoc();
-      } catch (err) {
+        if (state.authenticated) {
+          persistAccountState();
+          syncMyProfileToCloud();
+          listenToMyConnectionsDoc();
+          state.trackedCodes.forEach((code) => subscribeToTrackedPerson(code));
+        }
+      } catch {
         state.firebaseReady = false;
       }
+    }
+
+    async function fetchCloudAccount(username) {
+      if (!state.firebaseReady || !state.db || !state.auth?.currentUser) return null;
+      try {
+        const accRef = doc(state.db, getCollectionPath('accounts'), username);
+        const snap = await getDoc(accRef);
+        return snap.exists() ? snap.data() : null;
+      } catch {
+        return null;
+      }
+    }
+
+    async function saveCloudAccount(accObj) {
+      if (!state.firebaseReady || !state.db || !state.auth?.currentUser) return;
+      try {
+        const accRef = doc(state.db, getCollectionPath('accounts'), accObj.username);
+        await setDoc(accRef, accObj, { merge: true });
+      } catch {}
     }
 
     function syncMyProfileToCloud() {
       const me = state.usersByCode[state.personalCode];
       if (!me) return;
 
+      me.batteryLevel = state.batteryShareEnabled ? state.batteryLevel : null;
+      me.batteryCharging = state.batteryShareEnabled ? state.batteryCharging : false;
+
       renderUserOnMap(me);
       checkZonesForUser(me);
+      persistAccountState();
 
       if (!state.firebaseReady || !state.db || !state.auth?.currentUser) return;
 
-      const userDocRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'orbis_users', state.personalCode);
-      const payload = {
+      const userDocRef = doc(state.db, getCollectionPath('users'), state.personalCode);
+      setDoc(userDocRef, {
         uid: state.userId,
         code: state.personalCode,
         name: me.name,
@@ -1436,84 +1863,77 @@
         totalDistanceM: me.totalDistanceM,
         accuracy: me.accuracy,
         paused: me.paused,
+        batteryLevel: me.batteryLevel,
+        batteryCharging: me.batteryCharging,
         groupShareEnabled: state.groupShareEnabled,
         trackedCodes: state.trackedCodes,
         updatedAt: Date.now(),
         trail: me.trail.slice(-120),
-        dwellStops: me.dwellStops.slice(-30)
-      };
-
-      setDoc(userDocRef, payload, { merge: true }).catch(() => {});
+        dwellStops: me.dwellStops.slice(-30),
+        zoneEvents: (me.zoneEvents || []).slice(-40)
+      }, { merge: true }).catch(() => {});
     }
 
-    // Toplu Ekle (Ortak Aile Çemberi) aktifse diğer kişilerin seni otomatik görmesi için dinleyici
     function listenToMyConnectionsDoc() {
       if (!state.firebaseReady || !state.db || !state.auth?.currentUser) return;
 
-      const myDocRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'orbis_users', state.personalCode);
-      onSnapshot(
-        myDocRef,
-        (snap) => {
-          if (!snap.exists()) return;
-          const data = snap.data();
-          if (Array.isArray(data.trackedCodes)) {
-            data.trackedCodes.forEach((c) => {
-              if (c !== state.personalCode && !state.trackedCodes.includes(c)) {
-                state.trackedCodes.push(c);
-                subscribeToTrackedPerson(c);
-              }
-            });
+      const myDocRef = doc(state.db, getCollectionPath('users'), state.personalCode);
+      onSnapshot(myDocRef, (snap) => {
+        if (!snap.exists()) return;
+        const data = snap.data();
+        if (Array.isArray(data.trackedCodes)) {
+          let changed = false;
+          data.trackedCodes.forEach((c) => {
+            if (c !== state.personalCode && !state.trackedCodes.includes(c)) {
+              state.trackedCodes.push(c);
+              subscribeToTrackedPerson(c);
+              changed = true;
+            }
+          });
+          if (changed) {
+            persistAccountState();
+            renderAllLists();
           }
-        },
-        () => {}
-      );
+        }
+      }, () => {});
     }
 
     function subscribeToTrackedPerson(targetCode) {
-      if (!targetCode || targetCode === state.personalCode) return;
-      if (state.userUnsubscribers[targetCode]) return;
+      if (!targetCode || targetCode === state.personalCode || state.userUnsubscribers[targetCode]) return;
+      if (!state.firebaseReady || !state.db || !state.auth?.currentUser) return;
 
-      if (!state.firebaseReady || !state.db || !state.auth?.currentUser) {
-        return;
-      }
+      const targetRef = doc(state.db, getCollectionPath('users'), targetCode);
+      state.userUnsubscribers[targetCode] = onSnapshot(targetRef, (docSnap) => {
+        if (!docSnap.exists()) return;
+        const remote = docSnap.data();
+        state.usersByCode[targetCode] = {
+          ...remote,
+          code: targetCode,
+          trail: Array.isArray(remote.trail) ? remote.trail : [],
+          dwellStops: Array.isArray(remote.dwellStops) ? remote.dwellStops : [],
+          zoneEvents: Array.isArray(remote.zoneEvents) ? remote.zoneEvents : []
+        };
 
-      const targetRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'orbis_users', targetCode);
-      const unsub = onSnapshot(
-        targetRef,
-        (docSnap) => {
-          if (!docSnap.exists()) {
-            return;
-          }
-          const remote = docSnap.data();
-          state.usersByCode[targetCode] = {
-            ...remote,
-            code: targetCode,
-            trail: Array.isArray(remote.trail) ? remote.trail : [],
-            dwellStops: Array.isArray(remote.dwellStops) ? remote.dwellStops : []
-          };
+        if (state.groupShareEnabled && Array.isArray(remote.trackedCodes)) {
+          let changed = false;
+          remote.trackedCodes.forEach((peerCode) => {
+            if (peerCode !== state.personalCode && !state.trackedCodes.includes(peerCode)) {
+              state.trackedCodes.push(peerCode);
+              subscribeToTrackedPerson(peerCode);
+              changed = true;
+            }
+          });
+          if (changed) persistAccountState();
+        }
 
-          // Eğer Toplu Ekle (Ortak Çember) açıksa, karşı tarafın ekli kişilerini de çembere dahil et
-          if (state.groupShareEnabled && Array.isArray(remote.trackedCodes)) {
-            remote.trackedCodes.forEach((peerCode) => {
-              if (peerCode !== state.personalCode && !state.trackedCodes.includes(peerCode)) {
-                state.trackedCodes.push(peerCode);
-                subscribeToTrackedPerson(peerCode);
-              }
-            });
-          }
+        renderUserOnMap(state.usersByCode[targetCode]);
+        checkZonesForUser(state.usersByCode[targetCode]);
+        renderAllLists();
 
-          renderUserOnMap(state.usersByCode[targetCode]);
-          checkZonesForUser(state.usersByCode[targetCode]);
-          renderAllLists();
-
-          if (state.selectedDetailCode === targetCode) {
-            renderPersonHistoryModalContent(targetCode);
-          }
-        },
-        () => {}
-      );
-
-      state.userUnsubscribers[targetCode] = unsub;
+        if (state.selectedDetailCode === targetCode) {
+          renderPersonHistoryModalContent(targetCode);
+        }
+      }, () => {});
     }
 
     async function addPersonByCode(rawInput) {
@@ -1538,12 +1958,12 @@
       }
 
       if (!state.firebaseReady || !state.db || !state.auth?.currentUser) {
-        showToast('Bulut bağlantısı aktif olmadığından uzak kod eklenemiyor', 'amber');
+        showToast('Firebase bağlantısı kurulamadı; ayarları kontrol edin', 'amber');
         return;
       }
 
       try {
-        const targetRef = doc(state.db, 'artifacts', state.appId, 'public', 'data', 'orbis_users', formattedCode);
+        const targetRef = doc(state.db, getCollectionPath('users'), formattedCode);
         const snap = await getDoc(targetRef);
 
         if (!snap.exists()) {
@@ -1554,18 +1974,15 @@
         state.trackedCodes.push(formattedCode);
         subscribeToTrackedPerson(formattedCode);
 
-        // Toplu Ekle aktifse karşı tarafın listesine de kendi kodumuzu ve mevcut çemberi ekle
         if (state.groupShareEnabled) {
           const mutualList = Array.from(new Set([state.personalCode, ...state.trackedCodes]));
-          await updateDoc(targetRef, {
-            trackedCodes: arrayUnion(...mutualList)
-          }).catch(() => {});
+          await updateDoc(targetRef, { trackedCodes: arrayUnion(...mutualList) }).catch(() => {});
         }
 
         syncMyProfileToCloud();
         renderAllLists();
         showToast(`${snap.data().name || formattedCode} takip listenize eklendi`, 'emerald');
-      } catch (e) {
+      } catch {
         showToast('Kişi eklenirken bağlantı hatası oluştu', 'amber');
       }
     }
@@ -1583,7 +2000,7 @@
     }
 
     /* =========================================================================
-       10. SÜRÜKLENEBİLİR ALT DURUM ÇUBUĞU (DRAG & TAP PILL HANDLE)
+       11. SÜRÜKLENEBİLİR ALT DURUM ÇUBUĞU
        ========================================================================= */
     const bottomSheet = document.getElementById('bottom-sheet');
     const dragZone = document.getElementById('sheet-drag-zone');
@@ -1596,10 +2013,10 @@
         bottomSheet.style.height = '68px';
         sheetArrow.style.transform = 'rotate(180deg)';
       } else if (preset === 'half') {
-        bottomSheet.style.height = '44dvh';
+        bottomSheet.style.height = '43dvh';
         sheetArrow.style.transform = 'rotate(0deg)';
       } else {
-        bottomSheet.style.height = '82dvh';
+        bottomSheet.style.height = '80dvh';
         sheetArrow.style.transform = 'rotate(0deg)';
       }
     }
@@ -1621,11 +2038,9 @@
       if (!isDraggingSheet) return;
       const deltaY = dragStartY - clientY;
       if (Math.abs(deltaY) > 5) dragMoved = true;
-
       const minH = 68;
-      const maxH = window.innerHeight * 0.85;
-      const nextH = Math.min(maxH, Math.max(minH, dragStartHeight + deltaY));
-      bottomSheet.style.height = `${nextH}px`;
+      const maxH = window.innerHeight * 0.82;
+      bottomSheet.style.height = `${Math.min(maxH, Math.max(minH, dragStartHeight + deltaY))}px`;
     }
 
     function onSheetPointerUp() {
@@ -1634,21 +2049,15 @@
       bottomSheet.classList.remove('dragging');
 
       if (!dragMoved) {
-        // Kısa çizgiye dokunulduysa aşağı indir / yukarı al geçişi yap
-        const nextPreset = state.sheetHeightPreset === 'collapsed' ? 'half' : 'collapsed';
-        applySheetPreset(nextPreset);
+        applySheetPreset(state.sheetHeightPreset === 'collapsed' ? 'half' : 'collapsed');
         return;
       }
 
       const currentH = bottomSheet.getBoundingClientRect().height;
       const vh = window.innerHeight;
-      if (currentH < vh * 0.22) {
-        applySheetPreset('collapsed');
-      } else if (currentH < vh * 0.62) {
-        applySheetPreset('half');
-      } else {
-        applySheetPreset('expanded');
-      }
+      if (currentH < vh * 0.22) applySheetPreset('collapsed');
+      else if (currentH < vh * 0.62) applySheetPreset('half');
+      else applySheetPreset('expanded');
     }
 
     dragZone.addEventListener('touchstart', (e) => {
@@ -1661,16 +2070,13 @@
     }, { passive: true });
 
     window.addEventListener('touchend', onSheetPointerUp);
-
     dragZone.addEventListener('mousedown', (e) => {
       if (e.target.closest('button')) return;
       onSheetPointerDown(e.clientY);
     });
-
     window.addEventListener('mousemove', (e) => {
       if (isDraggingSheet) onSheetPointerMove(e.clientY);
     });
-
     window.addEventListener('mouseup', onSheetPointerUp);
 
     document.getElementById('btn-toggle-sheet-size').addEventListener('click', (e) => {
@@ -1680,7 +2086,7 @@
     });
 
     /* =========================================================================
-       11. ARAYÜZ LİSTELERİNİ OLUŞTURMA (KİŞİLER, GÜVENLİK BÖLGELERİ, PROFİL)
+       12. LİSTELER VE DETAY MODALI
        ========================================================================= */
     function renderAllLists() {
       renderPeopleList();
@@ -1691,7 +2097,6 @@
       const container = document.getElementById('people-list-container');
       const me = state.usersByCode[state.personalCode];
       const allUsers = Object.values(state.usersByCode);
-
       document.getElementById('active-members-count').textContent = allUsers.length;
 
       allUsers.sort((a, b) => {
@@ -1700,74 +2105,69 @@
         return (b.updatedAt || 0) - (a.updatedAt || 0);
       });
 
-      container.innerHTML = allUsers
-        .map((u) => {
-          const isMe = u.code === state.personalCode;
-          const hasCoords = typeof u.lat === 'number' && typeof u.lng === 'number';
-          const distApart = !isMe && hasCoords && me && typeof me.lat === 'number'
-            ? formatDistanceText(haversineMeters(me.lat, me.lng, u.lat, u.lng)) + ' uzakta'
-            : isMe
-              ? `Kat edilen: ${formatDistanceText(u.totalDistanceM || 0)}`
-              : 'Konum bekleniyor';
+      container.innerHTML = allUsers.map((u) => {
+        const isMe = u.code === state.personalCode;
+        const hasCoords = typeof u.lat === 'number' && typeof u.lng === 'number';
+        const distApart = !isMe && hasCoords && me && typeof me.lat === 'number'
+          ? `${formatDistanceText(haversineMeters(me.lat, me.lng, u.lat, u.lng))} uzakta`
+          : isMe
+            ? `Kat edilen: ${formatDistanceText(u.totalDistanceM || 0)}`
+            : 'Konum bekleniyor';
 
-          let badgeVisual = '';
-          if (u.symbol && u.symbol !== 'initials' && CUSTOM_SYMBOLS[u.symbol]) {
-            badgeVisual = `<div class="w-5 h-5 text-white">${CUSTOM_SYMBOLS[u.symbol].svg}</div>`;
-          } else {
-            badgeVisual = `<span class="text-xs font-extrabold text-white">${escapeHtml(getInitials(u.name))}</span>`;
-          }
+        const badgeVisual = u.symbol && u.symbol !== 'initials' && CUSTOM_SYMBOLS[u.symbol]
+          ? `<div class="w-5 h-5 text-white">${CUSTOM_SYMBOLS[u.symbol].svg}</div>`
+          : `<span class="text-xs font-extrabold text-white">${escapeHtml(getInitials(u.name))}</span>`;
 
-          let statusLabel = 'Sabit';
-          let statusClass = 'bg-slate-100 text-slate-600';
-          if (!hasCoords) {
-            statusLabel = 'GPS Bekleniyor';
-            statusClass = 'bg-amber-50 text-amber-700';
-          } else if (u.paused) {
-            statusLabel = 'Duraklatıldı';
-            statusClass = 'bg-amber-100 text-amber-800';
-          } else if ((u.speedKmh || 0) >= 2) {
-            statusLabel = 'Hareket Halinde';
-            statusClass = 'bg-forestDeep-100 text-forestDeep-700';
-          }
+        let statusLabel = 'Sabit';
+        let statusClass = 'bg-slate-100 text-slate-600';
+        if (!hasCoords) {
+          statusLabel = 'GPS Bekleniyor';
+          statusClass = 'bg-amber-50 text-amber-700';
+        } else if (u.paused) {
+          statusLabel = 'Duraklatıldı';
+          statusClass = 'bg-amber-100 text-amber-800';
+        } else if ((u.speedKmh || 0) >= 2) {
+          statusLabel = 'Hareket Halinde';
+          statusClass = 'bg-forestDeep-100 text-forestDeep-700';
+        }
 
-          const todayStopsCount = (u.dwellStops || []).filter((s) => s.dateKey === getTodayDateKey() && s.durationMin >= 2).length;
+        const batteryBadge = typeof u.batteryLevel === 'number'
+          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">%${u.batteryLevel}${u.batteryCharging ? ' Şarj' : ''}</span>`
+          : '';
 
-          return `
-            <div data-person-code="${u.code}" class="person-row-card bg-white hover:bg-sky-50/60 border border-slate-200/90 rounded-2xl p-3 flex items-center justify-between gap-3 cursor-pointer transition active:scale-[0.99] shadow-sm">
-              <div class="flex items-center gap-3 min-w-0">
-                <div class="w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm shrink-0" style="background-color: ${u.color};">
-                  ${badgeVisual}
-                </div>
-                <div class="min-w-0">
-                  <div class="flex items-center gap-1.5">
-                    <h4 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(u.name)}</h4>
-                    ${isMe ? '<span class="px-1.5 py-0.5 rounded-md bg-sky-100 text-sky-700 text-[9px] font-extrabold uppercase">Siz</span>' : ''}
-                  </div>
-                  <div class="flex items-center gap-1.5 mt-1 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusClass}">${statusLabel}</span>
-                    <span class="text-[11px] font-semibold text-sky-700">${distApart}</span>
-                  </div>
-                </div>
+        return `
+          <div data-person-code="${u.code}" class="person-row-card bg-white hover:bg-sky-50/60 border border-slate-200/90 rounded-2xl p-3 flex items-center justify-between gap-3 cursor-pointer transition active:scale-[0.99] shadow-sm">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-11 h-11 rounded-2xl flex items-center justify-center shadow-sm shrink-0" style="background-color: ${u.color};">
+                ${badgeVisual}
               </div>
-
-              <div class="text-right shrink-0">
-                <div class="font-mono text-xs font-extrabold text-slate-900">
-                  ${!hasCoords || u.paused ? '--' : `${Math.round(u.speedKmh || 0)} km/s`}
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <h4 class="text-sm font-extrabold text-slate-900 truncate">${escapeHtml(u.name)}</h4>
+                  ${isMe ? '<span class="px-1.5 py-0.5 rounded-md bg-sky-100 text-sky-700 text-[9px] font-extrabold uppercase">Siz</span>' : ''}
                 </div>
-                <div class="text-[10px] font-semibold text-slate-400 mt-0.5">
-                  ${todayStopsCount > 0 ? `${todayStopsCount} bekleme` : formatRelativeTime(u.updatedAt)}
+                <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${statusClass}">${statusLabel}</span>
+                  ${batteryBadge}
+                  <span class="text-[11px] font-semibold text-sky-700">${distApart}</span>
                 </div>
               </div>
             </div>
-          `;
-        })
-        .join('');
+
+            <div class="text-right shrink-0">
+              <div class="font-mono text-xs font-extrabold text-slate-900">
+                ${!hasCoords || u.paused ? '--' : `${Math.round(u.speedKmh || 0)} km/s`}
+              </div>
+              <div class="text-[10px] font-semibold text-slate-400 mt-0.5">
+                ${formatRelativeTime(u.updatedAt)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
 
       container.querySelectorAll('.person-row-card').forEach((card) => {
-        card.addEventListener('click', () => {
-          const code = card.dataset.personCode;
-          openPersonHistoryModal(code);
-        });
+        card.addEventListener('click', () => openPersonHistoryModal(card.dataset.personCode));
       });
     }
 
@@ -1778,28 +2178,24 @@
       if (zones.length === 0) {
         container.innerHTML = `
           <p class="text-[11px] text-slate-400 text-center py-2">
-            Henüz güvenlik bölgesi eklenmedi. "+ Bölge Ekle" ile Ev veya Okul alanı oluşturabilirsiniz.
+            Henüz güvenlik bölgesi eklenmedi. "+ Bölge Ekle" ile Ev veya İş alanı oluşturabilirsiniz.
           </p>
         `;
         return;
       }
 
-      container.innerHTML = zones
-        .map(
-          (z) => `
-          <div class="bg-slate-50 border border-slate-200/70 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <span class="text-xs font-extrabold text-slate-800 block truncate">${escapeHtml(z.name)}</span>
-              <span class="font-mono text-[10px] text-slate-500">Yarıçap: ${z.radius}m</span>
-            </div>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <button data-fly-zone="${z.id}" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-sky-700 text-[10px] font-bold">Odakla</button>
-              <button data-del-zone="${z.id}" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold">Sil</button>
-            </div>
+      container.innerHTML = zones.map((z) => `
+        <div class="bg-sky-50/60 border border-sky-100 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-xs font-extrabold text-slate-800 block truncate">${escapeHtml(z.name)}</span>
+            <span class="font-mono text-[10px] text-slate-500">Yarıçap: ${z.radius}m</span>
           </div>
-        `
-        )
-        .join('');
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button data-fly-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-sky-700 text-[10px] font-bold">Odakla</button>
+            <button data-del-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold">Sil</button>
+          </div>
+        </div>
+      `).join('');
 
       container.querySelectorAll('[data-fly-zone]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -1813,14 +2209,12 @@
           const id = btn.dataset.delZone;
           removeZoneFromMap(id);
           delete state.geofences[id];
+          persistAccountState();
           renderZonesCompactList();
         });
       });
     }
 
-    /* =========================================================================
-       12. KİŞİ DETAY VE KRONOLOJİK GEÇMİŞ MODALI (NERELERE GİTMİŞ, NE KADAR DURMUŞ)
-       ========================================================================= */
     function openPersonHistoryModal(code) {
       state.selectedDetailCode = code;
       renderPersonHistoryModalContent(code);
@@ -1844,6 +2238,7 @@
       }
 
       document.getElementById('history-person-name').textContent = user.name;
+      document.getElementById('history-battery-pill').textContent = formatBatteryBadgeText(user);
       document.getElementById('history-last-update').textContent = hasCoords
         ? `Son güncelleme: ${formatRelativeTime(user.updatedAt)} (${user.lat.toFixed(5)}, ${user.lng.toFixed(5)})`
         : 'Henüz geçerli GPS konumu alınmadı';
@@ -1860,91 +2255,261 @@
         pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
       }
 
-      document.getElementById('history-speed').textContent =
-        !hasCoords || user.paused ? '--' : `${Math.round(user.speedKmh || 0)} km/s`;
-
-      const distApartText = isMe
+      document.getElementById('history-speed').textContent = !hasCoords || user.paused ? '--' : `${Math.round(user.speedKmh || 0)} km/s`;
+      document.getElementById('history-distance-apart').textContent = isMe
         ? 'Siz'
         : hasCoords && me && typeof me.lat === 'number'
           ? formatDistanceText(haversineMeters(me.lat, me.lng, user.lat, user.lng))
           : '--';
-      document.getElementById('history-distance-apart').textContent = distApartText;
       document.getElementById('history-total-walked').textContent = formatDistanceText(user.totalDistanceM || 0);
+      document.getElementById('btn-history-remove-friend').classList.toggle('hidden', isMe);
 
-      // Listeden çıkar butonu sadece eklenen diğer kişilerde görünür
-      const removeBtn = document.getElementById('btn-history-remove-friend');
-      removeBtn.classList.toggle('hidden', isMe);
-
-      // Bugünkü Bekleme Noktaları & Hareket Zaman Çizelgesi
       const todayKey = getTodayDateKey();
-      const todayStops = (user.dwellStops || []).filter((s) => s.dateKey === todayKey && s.durationMin >= 2);
-      document.getElementById('history-stops-count').textContent = `${todayStops.length} Bekleme Noktası`;
+      const zoneEvs = (user.zoneEvents || []).filter((e) => e.dateKey === todayKey).map((e) => ({
+        kind: 'zone',
+        sortTime: e.timestamp,
+        lat: e.lat,
+        lng: e.lng,
+        title: `"${e.zoneName}" ${e.type === 'enter' ? 'Konumuna Geldi' : 'Konumundan Ayrıldı'}`,
+        sub: `Saat ${e.clockStr || formatHourMinute(e.timestamp)}`,
+        badge: e.clockStr || formatHourMinute(e.timestamp),
+        badgeTone: e.type === 'enter' ? 'bg-forestDeep-100 text-forestDeep-800' : 'bg-amber-100 text-amber-900'
+      }));
+
+      const stopEvs = (user.dwellStops || []).filter((s) => s.dateKey === todayKey && s.durationMin >= 2).map((s, idx) => ({
+        kind: 'stop',
+        sortTime: s.endTime || s.startTime,
+        lat: s.lat,
+        lng: s.lng,
+        title: `Bekleme Noktası #${idx + 1}`,
+        sub: `Saat ${formatHourMinute(s.startTime)} - ${formatHourMinute(s.endTime)}`,
+        badge: `${formatDurationMinutes(s.durationMin)} durdu`,
+        badgeTone: 'bg-sky-100 text-sky-800'
+      }));
+
+      const combined = [...zoneEvs, ...stopEvs].sort((a, b) => b.sortTime - a.sortTime);
+      document.getElementById('history-stops-count').textContent = `${combined.length} Kayıt`;
 
       const timelineContainer = document.getElementById('history-timeline-list');
-      if (todayStops.length === 0) {
+      if (combined.length === 0) {
         timelineContainer.innerHTML = `
           <div class="bg-slate-50 border border-dashed border-slate-200 rounded-2xl p-4 text-center">
-            <p class="text-xs font-bold text-slate-600">Bugün henüz 2 dakikayı aşan bekleme kaydı oluşmadı</p>
-            <p class="text-[11px] text-slate-400 mt-1">Kişi bir noktada belirli bir süre kaldığında saat ve bekleme süresi otomatik kaydedilir.</p>
+            <p class="text-xs font-bold text-slate-600">Bugün henüz bölge giriş/çıkış veya bekleme kaydı oluşmadı</p>
+            <p class="text-[11px] text-slate-400 mt-1">Ev veya İş gibi bölgelere giriş/çıkış vakitleri burada saat bilgisiyle görünür.</p>
           </div>
         `;
       } else {
-        // En yeniden eskiye sırala
-        const sortedStops = [...todayStops].sort((a, b) => b.startTime - a.startTime);
-        timelineContainer.innerHTML = sortedStops
-          .map((stop, idx) => {
-            const startClock = formatHourMinute(stop.startTime);
-            const endClock = formatHourMinute(stop.endTime);
-            const durText = formatDurationMinutes(stop.durationMin);
-
-            // Eğer kayıtlı bir güvenlik bölgesi içindeyse bölge adını göster
-            let matchedZoneName = null;
-            Object.values(state.geofences).forEach((z) => {
-              if (haversineMeters(stop.lat, stop.lng, z.lat, z.lng) <= z.radius) {
-                matchedZoneName = z.name;
-              }
-            });
-
-            const placeTitle = matchedZoneName
-              ? `${matchedZoneName} Bölgesi`
-              : `Konum Noktası #${sortedStops.length - idx}`;
-
-            return `
-              <div data-stop-lat="${stop.lat}" data-stop-lng="${stop.lng}" class="timeline-stop-item bg-slate-50 hover:bg-sky-50 border border-slate-200/80 rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer transition">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-sky-600 shrink-0">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-                      <circle cx="12" cy="12" r="9" />
-                      <polyline points="12 7 12 12 15 14" />
-                    </svg>
-                  </div>
-                  <div class="min-w-0">
-                    <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(placeTitle)}</p>
-                    <p class="font-mono text-[10px] text-slate-500 mt-0.5">Saat ${startClock} - ${endClock} &bull; ${stop.lat.toFixed(4)}, ${stop.lng.toFixed(4)}</p>
-                  </div>
-                </div>
-                <span class="px-2.5 py-1 rounded-xl bg-sky-100 text-sky-800 font-mono text-[11px] font-extrabold shrink-0">
-                  ${durText}
-                </span>
+        timelineContainer.innerHTML = combined.map((item) => `
+          <div data-stop-lat="${item.lat}" data-stop-lng="${item.lng}" class="timeline-stop-item bg-slate-50 hover:bg-sky-50 border border-slate-200/80 rounded-2xl p-3 flex items-center justify-between gap-2.5 cursor-pointer transition">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-8 h-8 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-sky-600 shrink-0">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15 14" />
+                </svg>
               </div>
-            `;
-          })
-          .join('');
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(item.title)}</p>
+                <p class="font-mono text-[10px] text-slate-500 mt-0.5">${escapeHtml(item.sub)}</p>
+              </div>
+            </div>
+            <span class="px-2.5 py-1 rounded-xl font-mono text-[11px] font-extrabold shrink-0 ${item.badgeTone}">
+              ${escapeHtml(item.badge)}
+            </span>
+          </div>
+        `).join('');
 
         timelineContainer.querySelectorAll('.timeline-stop-item').forEach((row) => {
           row.addEventListener('click', () => {
             const sLat = parseFloat(row.dataset.stopLat);
             const sLng = parseFloat(row.dataset.stopLng);
-            document.getElementById('modal-person-history').classList.add('hidden');
-            state.selectedDetailCode = null;
-            map.flyTo([sLat, sLng], 17, { duration: 0.85 });
+            if (!isNaN(sLat) && !isNaN(sLng)) {
+              document.getElementById('modal-person-history').classList.add('hidden');
+              state.selectedDetailCode = null;
+              map.flyTo([sLat, sLng], 17, { duration: 0.85 });
+            }
           });
         });
       }
     }
 
     /* =========================================================================
-       13. YÜZEN BİLDİRİM & PANO KOPYALAMA YARDIMCILARI
+       13. GİRİŞ / KAYIT EKRANI (BULUT + YEREL KASALI)
+       ========================================================================= */
+    function updateAuthTabUI() {
+      const tabLogin = document.getElementById('tab-login');
+      const tabRegister = document.getElementById('tab-register');
+      const nameGroup = document.getElementById('auth-name-group');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const errEl = document.getElementById('auth-error-msg');
+      errEl.classList.add('hidden');
+
+      if (state.authMode === 'login') {
+        tabLogin.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-sky-700 shadow-sm transition';
+        tabRegister.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+        nameGroup.classList.add('hidden');
+        submitBtn.textContent = 'Giriş Yap';
+      } else {
+        tabRegister.className = 'py-2 rounded-xl text-xs font-extrabold bg-white text-sky-700 shadow-sm transition';
+        tabLogin.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+        nameGroup.classList.remove('hidden');
+        submitBtn.textContent = 'Kayıt Ol ve Başla';
+      }
+    }
+
+    async function requestPermissionsAfterAuth() {
+      if ('Notification' in window && Notification.permission === 'default') {
+        try {
+          await Notification.requestPermission();
+        } catch {}
+      }
+      await initBatteryMonitor();
+      startRealGpsTracking();
+    }
+
+    function enterMainAppAfterAuth() {
+      document.getElementById('auth-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('header-personal-code').textContent = state.personalCode;
+      document.getElementById('sheet-personal-code').textContent = state.personalCode;
+      document.getElementById('header-layer-label').textContent = MAP_LAYERS[state.activeLayer].shortLabel;
+      document.getElementById('active-layer-badge').textContent = MAP_LAYERS[state.activeLayer].fullLabel;
+      document.getElementById('icon-sound-active').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('icon-sound-muted').classList.toggle('hidden', state.soundEnabled);
+
+      setMapLayer(state.activeLayer);
+      updateGroupShareButtonUI();
+      updateBatteryUI();
+
+      Object.values(state.geofences).forEach((z) => renderZoneOnMap(z));
+      renderAllLists();
+
+      setTimeout(() => map.invalidateSize(), 120);
+
+      requestPermissionsAfterAuth().then(() => {
+        syncMyProfileToCloud();
+        listenToMyConnectionsDoc();
+        state.trackedCodes.forEach((c) => subscribeToTrackedPerson(c));
+      });
+    }
+
+    document.getElementById('tab-login').addEventListener('click', () => {
+      state.authMode = 'login';
+      updateAuthTabUI();
+    });
+
+    document.getElementById('tab-register').addEventListener('click', () => {
+      state.authMode = 'register';
+      updateAuthTabUI();
+    });
+
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const rawUsername = document.getElementById('auth-username').value.trim().toLowerCase();
+      const rawDisplayName = document.getElementById('auth-display-name').value.trim();
+      const rawPassword = document.getElementById('auth-password').value;
+      const errEl = document.getElementById('auth-error-msg');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (rawUsername.length < 3) {
+        errEl.textContent = 'Kullanıcı adı en az 3 karakter olmalıdır.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (rawPassword.length < 4) {
+        errEl.textContent = 'Şifre en az 4 karakter olmalıdır.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const accounts = loadAccountsMap();
+      const pwdHash = hashPassword(rawPassword);
+      const cloudAcc = await fetchCloudAccount(rawUsername);
+      const existing = cloudAcc || accounts[rawUsername];
+      submitBtn.disabled = false;
+
+      if (state.authMode === 'login') {
+        if (!existing) {
+          errEl.textContent = 'Bu kullanıcı adı ile kayıtlı hesap bulunamadı. Kayıt Ol sekmesinden hesap açabilirsiniz.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (existing.passwordHash !== pwdHash) {
+          errEl.textContent = 'Şifre hatalı. Lütfen tekrar deneyin.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        accounts[rawUsername] = existing;
+        saveAccountsMap(accounts);
+        applyAccountToState(existing);
+        saveActiveSessionUsername(existing.username);
+        errEl.classList.add('hidden');
+        enterMainAppAfterAuth();
+      } else {
+        if (existing) {
+          errEl.textContent = 'Bu kullanıcı adı zaten kayıtlı. Giriş Yap sekmesini kullanın.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        const newAcc = {
+          username: rawUsername,
+          passwordHash: pwdHash,
+          userId: 'usr_' + Math.random().toString(36).substring(2, 10),
+          personalCode: generatePersonalCode(),
+          userName: rawDisplayName || rawUsername,
+          userColor: '#0284C7',
+          userSymbol: 'initials',
+          batteryShareEnabled: true,
+          groupShareEnabled: false,
+          soundEnabled: true,
+          activeLayer: 'orbis_light',
+          trackedCodes: [],
+          geofences: {},
+          updatedAt: Date.now()
+        };
+        accounts[rawUsername] = newAcc;
+        saveAccountsMap(accounts);
+        await saveCloudAccount(newAcc);
+        saveActiveSessionUsername(rawUsername);
+        applyAccountToState(newAcc);
+        errEl.classList.add('hidden');
+        enterMainAppAfterAuth();
+      }
+    });
+
+    document.getElementById('btn-logout-account').addEventListener('click', () => {
+      Object.values(state.userUnsubscribers).forEach((unsub) => {
+        try { unsub(); } catch {}
+      });
+      state.userUnsubscribers = {};
+      if (state.gpsWatchId !== null) {
+        navigator.geolocation.clearWatch(state.gpsWatchId);
+        state.gpsWatchId = null;
+      }
+      if (state.backgroundTimerId) {
+        clearInterval(state.backgroundTimerId);
+        state.backgroundTimerId = null;
+      }
+      if (state.wakeLockSentinel) {
+        state.wakeLockSentinel.release().catch(() => {});
+        state.wakeLockSentinel = null;
+      }
+      clearAllMapEntities();
+      state.authenticated = false;
+      state.usersByCode = {};
+      saveActiveSessionUsername(null);
+
+      document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('auth-screen').classList.remove('hidden');
+      document.getElementById('auth-password').value = '';
+      state.authMode = 'login';
+      updateAuthTabUI();
+    });
+
+    /* =========================================================================
+       14. DİĞER BUTON VE ETKİLEŞİM OLAYLARI
        ========================================================================= */
     function showToast(message, tone = 'sky') {
       const container = document.getElementById('toast-container');
@@ -1968,7 +2533,15 @@
       }, 3600);
     }
 
-    function copyToClipboardSafe(text) {
+    async function copyToClipboardSafe(text) {
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+          showToast(`Takip kodunuz kopyalandı: ${text}`, 'sky');
+          return;
+        }
+      } catch {}
+
       const temp = document.createElement('input');
       temp.value = text;
       document.body.appendChild(temp);
@@ -1976,15 +2549,12 @@
       try {
         document.execCommand('copy');
         showToast(`Takip kodunuz kopyalandı: ${text}`, 'sky');
-      } catch (e) {
+      } catch {
         showToast(`Kodunuz: ${text}`, 'sky');
       }
       document.body.removeChild(temp);
     }
 
-    /* =========================================================================
-       14. PROFİL ÖZELLEŞTİRME MODALI KURULUMU
-       ========================================================================= */
     function renderProfileModalPickers() {
       document.getElementById('input-profile-name').value = state.userName;
 
@@ -2006,17 +2576,15 @@
       });
 
       const symbolBox = document.getElementById('profile-symbol-options');
-      symbolBox.innerHTML = Object.entries(CUSTOM_SYMBOLS)
-        .map(([key, item]) => {
-          const active = key === state.userSymbol;
-          return `
-            <button type="button" data-symbol="${key}" class="p-2 rounded-xl border flex flex-col items-center gap-1 transition ${active ? 'border-sky-600 bg-sky-50 text-sky-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}">
-              ${item.svg}
-              <span class="text-[10px] font-bold">${item.label}</span>
-            </button>
-          `;
-        })
-        .join('');
+      symbolBox.innerHTML = Object.entries(CUSTOM_SYMBOLS).map(([key, item]) => {
+        const active = key === state.userSymbol;
+        return `
+          <button type="button" data-symbol="${key}" class="p-2 rounded-xl border flex flex-col items-center gap-1 transition ${active ? 'border-sky-600 bg-sky-50 text-sky-700' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'}">
+            ${item.svg}
+            <span class="text-[10px] font-bold">${item.label}</span>
+          </button>
+        `;
+      }).join('');
 
       symbolBox.querySelectorAll('[data-symbol]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2026,32 +2594,26 @@
       });
     }
 
-    /* =========================================================================
-       15. TÜM BUTON VE ETKİLEŞİM OLAYLARI
-       ========================================================================= */
-    // Harita Görünüm Butonları (Alt Panel & Üst Kısayol)
     document.querySelectorAll('.map-layer-btn').forEach((btn) => {
       btn.addEventListener('click', () => setMapLayer(btn.dataset.mapLayer));
     });
 
     document.getElementById('btn-header-layer').addEventListener('click', () => {
-      const cycle = { standard: 'satellite', satellite: 'topo', topo: 'standard' };
+      const cycle = { orbis_light: 'standard', standard: 'satellite', satellite: 'topo', topo: 'orbis_light' };
       setMapLayer(cycle[state.activeLayer]);
     });
 
-    // Kişisel Kod Kopyalama
     document.getElementById('btn-header-code').addEventListener('click', () => copyToClipboardSafe(state.personalCode));
     document.getElementById('btn-copy-my-code').addEventListener('click', () => copyToClipboardSafe(state.personalCode));
 
-    // Ses Aç/Kapat
     document.getElementById('btn-header-sound').addEventListener('click', () => {
       state.soundEnabled = !state.soundEnabled;
+      persistAccountState();
       document.getElementById('icon-sound-active').classList.toggle('hidden', !state.soundEnabled);
       document.getElementById('icon-sound-muted').classList.toggle('hidden', state.soundEnabled);
       if (state.soundEnabled) playNotificationTone('enter');
     });
 
-    // Konumuma Odaklan & Herkesi Göster
     document.getElementById('btn-focus-me').addEventListener('click', () => {
       const me = state.usersByCode[state.personalCode];
       if (me && typeof me.lat === 'number') {
@@ -2073,10 +2635,10 @@
       }
     });
 
-    // Tek Dokunuşla Gizlilik / Konum Duraklatma
     document.getElementById('btn-toggle-privacy').addEventListener('click', (e) => {
       e.stopPropagation();
       state.isPaused = !state.isPaused;
+      if (state.isPaused) activeDwellCandidate = null;
 
       const btn = document.getElementById('btn-toggle-privacy');
       const dot = document.getElementById('privacy-dot');
@@ -2104,7 +2666,17 @@
       }
     });
 
-    // Kod ile Kişi Ekleme ve Toplu Ekle (Ortak Aile Çemberi) Anahtarı
+    document.getElementById('btn-toggle-battery-share').addEventListener('click', () => {
+      state.batteryShareEnabled = !state.batteryShareEnabled;
+      updateBatteryUI();
+      syncMyProfileToCloud();
+      renderAllLists();
+      showToast(
+        state.batteryShareEnabled ? 'Şarj durumu paylaşımı açıldı' : 'Şarj durumu paylaşımı kapatıldı',
+        state.batteryShareEnabled ? 'emerald' : 'sky'
+      );
+    });
+
     document.getElementById('btn-add-single-person').addEventListener('click', () => {
       const input = document.getElementById('input-friend-code');
       addPersonByCode(input.value);
@@ -2134,7 +2706,6 @@
       );
     });
 
-    // İzleri Temizle -> Önce Onay Modalı Açılır, Onaylanmadan Temizlenmez!
     document.getElementById('btn-request-clear-trails').addEventListener('click', () => {
       document.getElementById('modal-confirm-clear').classList.remove('hidden');
     });
@@ -2147,6 +2718,7 @@
       Object.values(state.usersByCode).forEach((u) => {
         u.trail = typeof u.lat === 'number' ? [{ lat: u.lat, lng: u.lng, time: Date.now() }] : [];
         u.dwellStops = [];
+        u.zoneEvents = [];
         u.totalDistanceM = 0;
         renderUserOnMap(u);
       });
@@ -2154,10 +2726,9 @@
       syncMyProfileToCloud();
       renderAllLists();
       document.getElementById('modal-confirm-clear').classList.add('hidden');
-      showToast('Tüm rota izleri ve bekleme kayıtları temizlendi', 'sky');
+      showToast('Tüm rota izleri ve bölge/bekleme kayıtları temizlendi', 'sky');
     });
 
-    // Kişi Detay Modalı Butonları
     document.getElementById('btn-close-history-modal').addEventListener('click', () => {
       document.getElementById('modal-person-history').classList.add('hidden');
       state.selectedDetailCode = null;
@@ -2182,7 +2753,6 @@
       showToast('Kişi takip listenizden çıkarıldı', 'sky');
     });
 
-    // Güvenlik Bölgesi Modalı
     function openCreateZoneModal() {
       const me = state.usersByCode[state.personalCode];
       const baseCoords = me && typeof me.lat === 'number' ? { lat: me.lat, lng: me.lng } : map.getCenter();
@@ -2243,6 +2813,7 @@
       const zoneObj = { id, name, lat: coords.lat, lng: coords.lng, radius };
       state.geofences[id] = zoneObj;
       renderZoneOnMap(zoneObj);
+      persistAccountState();
 
       Object.values(state.usersByCode).forEach((u) => {
         if (typeof u.lat === 'number') {
@@ -2257,7 +2828,6 @@
       showToast(`"${name}" (${radius}m) güvenlik bölgesi eklendi`, 'emerald');
     });
 
-    // Profil Özelleştirme Modalı
     document.getElementById('btn-open-profile-modal').addEventListener('click', () => {
       renderProfileModalPickers();
       document.getElementById('modal-profile-settings').classList.remove('hidden');
@@ -2269,7 +2839,7 @@
 
     document.getElementById('btn-save-profile-settings').addEventListener('click', () => {
       const val = document.getElementById('input-profile-name').value.trim();
-      if (val) state.userName = val;
+      state.userName = val || state.username || 'Kullanıcı';
 
       const me = state.usersByCode[state.personalCode];
       if (me) {
@@ -2278,6 +2848,8 @@
         me.symbol = state.userSymbol;
         syncMyProfileToCloud();
         renderAllLists();
+      } else {
+        persistAccountState();
       }
 
       document.getElementById('modal-profile-settings').classList.add('hidden');
@@ -2285,17 +2857,23 @@
     });
 
     /* =========================================================================
-       16. BAŞLANGIÇ YÜKLEMESİ
+       15. BAŞLANGIÇ YÜKLEMESİ
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', async () => {
-      document.getElementById('header-personal-code').textContent = state.personalCode;
-      document.getElementById('sheet-personal-code').textContent = state.personalCode;
-
-      updateMapLayerButtons();
-      updateGroupShareButtonUI();
-      startRealGpsTracking();
-      renderAllLists();
+      updateAuthTabUI();
       await initFirebaseEngine();
+
+      const activeUsername = loadActiveSessionUsername();
+      const accounts = loadAccountsMap();
+      const cloudActive = activeUsername ? await fetchCloudAccount(activeUsername) : null;
+      const activeAcc = cloudActive || (activeUsername && accounts[activeUsername]);
+
+      if (activeAcc) {
+        accounts[activeAcc.username] = activeAcc;
+        saveAccountsMap(accounts);
+        applyAccountToState(activeAcc);
+        enterMainAppAfterAuth();
+      }
     });
   </script>
 </body>
