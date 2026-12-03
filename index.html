@@ -321,7 +321,7 @@
       </form>
 
       <p class="text-[11px] text-center text-slate-400 leading-relaxed">
-        Uygulamadan çıksanız bile son konumunuz aktif kalır; yalnızca "Çıkış" ile oturum kapatıldığında durdurulur.
+        Uygulamadan çıksanız bile son konumunuz ve arka plan bildirimleri aktif kalır.
       </p>
     </div>
   </div>
@@ -471,13 +471,13 @@
       </div>
 
       <div class="flex-1 overflow-y-auto sheet-scroll px-4 py-3 space-y-4">
-        <!-- HARİTA GÖRÜNÜMÜ SEÇİCİ -->
+        <!-- HARİTA GÖRÜNÜMÜ SEÇİCİ (ORBİS SADE, STANDART, UYDU — ARAZİ KALDIRILDI) -->
         <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-2.5">
           <div class="flex items-center justify-between mb-2 px-1">
             <span class="text-[11px] font-extrabold text-slate-700 uppercase tracking-wider">Harita Görünümü</span>
             <span id="active-layer-badge" class="text-[10px] font-bold text-sky-700 bg-sky-100 px-2 py-0.5 rounded-md">Orbis Sade</span>
           </div>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+          <div class="grid grid-cols-3 gap-1.5">
             <button data-map-layer="orbis_light" type="button" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
               <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                 <circle cx="12" cy="12" r="4" />
@@ -501,32 +501,21 @@
               </svg>
               <span>Uydu</span>
             </button>
-            <button data-map-layer="topo" type="button" class="map-layer-btn py-2 px-2 rounded-xl border text-xs font-bold flex items-center justify-center gap-1.5 transition">
-              <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M8 3l4 8 5-5 5 15H2L8 3z" />
-              </svg>
-              <span>Arazi</span>
-            </button>
           </div>
           <p class="text-[10px] text-slate-500 mt-1.5 px-1">
             Çift dokunup yukarı/aşağı sürükleyerek yakınlaştırın; iki parmakla çevirin veya eğip yandan bakın.
           </p>
         </div>
 
-        <!-- ANA EKRANA UYGULAMA OLARAK EKLEME VE SİSTEM BİLDİRİM İZNİ ÇUBUĞU -->
-        <div id="pwa-notif-banner" class="bg-gradient-to-r from-sky-600 to-forestDeep-700 text-white rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2.5">
+        <!-- ANA EKRANA UYGULAMA KURULUM ÇUBUĞU (UYGULAMA KURULUNCA KAYBOLUR; BİLDİRİM AYARLARA TAŞINDI) -->
+        <div id="pwa-install-banner" class="bg-gradient-to-r from-sky-600 to-forestDeep-700 text-white rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <p class="text-xs font-extrabold">Uygulama & Sistem Bildirimleri</p>
-            <p id="pwa-notif-subtext" class="text-[10px] text-sky-100 truncate">Uygulama dışındayken bile bildirim çubuğundan uyarı alın</p>
+            <p class="text-xs font-extrabold">Orbis'i Uygulama Olarak Kur</p>
+            <p class="text-[10px] text-sky-100 truncate">Ana ekrana eklendiğinde uygulamalarım listesinde tam ekran açılır</p>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button id="btn-enable-system-notifs" type="button" class="px-2.5 py-1.5 rounded-xl bg-white text-sky-800 hover:bg-sky-50 text-[11px] font-extrabold transition">
-              Bildirimi Aç
-            </button>
-            <button id="btn-install-pwa-app" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-900/40 hover:bg-slate-900/60 border border-white/30 text-white text-[11px] font-extrabold transition">
-              Uygulama Kur
-            </button>
-          </div>
+          <button id="btn-install-pwa-app" type="button" class="px-3 py-1.5 rounded-xl bg-white text-sky-900 hover:bg-sky-50 text-[11px] font-extrabold transition shrink-0">
+            Uygulamayı Kur
+          </button>
         </div>
 
         <!-- GELEN TAKİP İSTEKLERİ KUTUSU -->
@@ -582,7 +571,7 @@
             <p class="text-[10px] text-slate-400 mt-1 px-0.5">Buradan eklediğiniz kişiler yalnızca sizin haritanızda görünür; aşağıdaki çemberlere seçim yaparak dahil edebilirsiniz.</p>
           </div>
 
-          <!-- ANLIK CİHAZ ŞARJ DURUMU -->
+          <!-- OTOMATİK ANLIK CİHAZ ŞARJ DURUMU -->
           <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-800">Anlık Cihaz Şarjı</p>
@@ -593,7 +582,7 @@
                 Okunuyor...
               </span>
               <button id="btn-quick-battery-settings" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-                Pil Ayarı
+                Pil İzni
               </button>
             </div>
           </div>
@@ -646,12 +635,12 @@
           <div id="people-list-container" class="space-y-2"></div>
         </div>
 
-        <!-- KAYITLI KONUMLAR & İZLER -->
+        <!-- KAYITLI KONUMLAR & İZLER (KİŞİYE ÖZEL EV, İŞ, OKUL ATAMASI) -->
         <div class="bg-white border border-slate-200/90 rounded-2xl p-3 space-y-2.5 shadow-sm">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-xs font-extrabold text-slate-900">Kayıtlı Konumlar & İzler</h3>
-              <p class="text-[10px] text-slate-500">Ev, İş, Okul ayrılış/giriş bildirimi ve seçili kişinin izini temizleme</p>
+              <h3 class="text-xs font-extrabold text-slate-900">Kişiye Özel Konumlar & İzler</h3>
+              <p class="text-[10px] text-slate-500">Seçtiğiniz kişi için Ev, İş, Okul belirleyin; o kişinin ayrılış/varış bildirimini anında alın</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button id="btn-open-zone-modal" type="button" class="px-2.5 py-1.5 rounded-xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-[11px] font-bold transition">
@@ -776,6 +765,9 @@
         <button id="btn-history-fly-to" type="button" class="flex-1 py-2.5 px-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">
           Konumuna Git
         </button>
+        <button id="btn-history-assign-zone" type="button" class="px-3 py-2.5 rounded-2xl bg-forestDeep-50 hover:bg-forestDeep-100 text-forestDeep-800 border border-forestDeep-200 text-xs font-bold transition">
+          + Yer Belirle
+        </button>
         <button id="btn-history-clear-this-person" type="button" class="px-3 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition">
           İzlerini Temizle
         </button>
@@ -822,13 +814,13 @@
     </div>
   </div>
 
-  <!-- MODAL 3: KONUM İŞARETLEME -->
+  <!-- MODAL 3: KİŞİYE GÖRE KONUM İŞARETLEME (EV, İŞ, OKUL) -->
   <div id="modal-create-zone" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Konum İşaretle</h3>
-          <p class="text-xs text-slate-500">Haritada yeşil konum işareti ve ayrılış/giriş bildirimi oluşturun</p>
+          <h3 class="text-base font-extrabold text-slate-900">Kişiye Özel Konum İşaretle</h3>
+          <p class="text-xs text-slate-500">Seçtiğiniz kişi bu konumdan ayrılınca/ulaşınca bildirim gider</p>
         </div>
         <button id="btn-close-zone-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -839,8 +831,15 @@
       </div>
 
       <div class="space-y-3">
+        <!-- KONUMUN AİT OLDUĞU KİŞİ SEÇİMİ -->
+        <div class="bg-sky-50/80 border border-sky-200 rounded-2xl p-3 space-y-1.5">
+          <label for="select-zone-owner-person" class="block text-xs font-extrabold text-sky-950">Bu Konum Kime Ait?</label>
+          <select id="select-zone-owner-person" class="w-full px-3 py-2 rounded-xl bg-white border border-sky-300 text-xs font-extrabold text-slate-900 focus:outline-none focus:border-sky-600"></select>
+          <p class="text-[10px] text-sky-800">Seçili kişi bu noktadan ayrıldığında veya ulaştığında anında bildirim gönderilir.</p>
+        </div>
+
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Konum Adı (Haritada Görünecek Etiket)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Konum Adı (Ev, İş, Okul...)</label>
           <input id="input-zone-name" type="text" maxlength="24" placeholder="Ev, İş, Okul..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-forestDeep-600" />
           <div class="flex gap-1.5 mt-2 flex-wrap">
             <button type="button" data-zone-preset="Ev" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-forestDeep-50 hover:bg-forestDeep-100 text-xs font-bold text-forestDeep-700 transition">Ev</button>
@@ -853,11 +852,11 @@
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-xs font-bold text-slate-700">İşaretlenecek Nokta</span>
-            <span id="zone-coords-status" class="font-mono text-[11px] font-semibold text-forestDeep-700">Mevcut Konumunuz</span>
+            <span id="zone-coords-status" class="font-mono text-[11px] font-semibold text-forestDeep-700">Seçili Kişinin Konumu</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" id="btn-zone-my-gps" class="py-2 px-2.5 rounded-xl bg-white border border-sky-300 text-sky-700 text-xs font-bold transition">
-              Konumumu Kullan
+            <button type="button" id="btn-zone-person-gps" class="py-2 px-2.5 rounded-xl bg-white border border-sky-300 text-sky-700 text-xs font-bold transition">
+              Kişinin Konumu
             </button>
             <button type="button" id="btn-zone-pick-on-map" class="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition">
               Haritadan Seç
@@ -867,7 +866,7 @@
       </div>
 
       <button id="btn-save-zone" type="button" class="w-full py-3 rounded-2xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
-        Yeşil İşareti Haritaya Ekle
+        Konumu Kişiye Ata ve İşaretle
       </button>
     </div>
   </div>
@@ -914,13 +913,13 @@
     </div>
   </div>
 
-  <!-- MODAL 5: HESAP, BİLDİRİM SESİ VE CİHAZ PİL AYARLARI -->
+  <!-- MODAL 5: AYARLAR (SİSTEM BİLDİRİM ÇUBUĞU, ÖZEL SES, OTOMATİK ŞARJ İZNİ VE HESAP) -->
   <div id="modal-account-settings" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md max-h-[90dvh] overflow-y-auto sheet-scroll rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Ayarlar</h3>
-          <p class="text-xs text-slate-500">Sistem bildirimleri, özel uyarı sesi, cihaz pil durumu ve hesap</p>
+          <p class="text-xs text-slate-500">Arka plan bildirimleri, özel uyarı sesi, cihaz pil izni ve hesap</p>
         </div>
         <button id="btn-close-settings-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -930,12 +929,12 @@
         </button>
       </div>
 
-      <!-- BÖLÜM A: DETAYLI BİLDİRİM & ÖZEL BİLDİRİM SESİ AYARLARI -->
+      <!-- BÖLÜM A: SİSTEM BİLDİRİMİ & ÖZEL BİLDİRİM SESİ AYARLARI -->
       <div class="bg-sky-50/75 border border-sky-200/80 rounded-2xl p-3.5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h4 class="text-xs font-extrabold text-slate-900">Bildirim & Özel Ses Ayarları</h4>
-            <p class="text-[10px] text-slate-500">Uygulama arka plandayken bile bildirim çubuğundan uyarı alırsınız</p>
+            <p class="text-[10px] text-slate-500">Uygulamada değilken bile bildirim çubuğundan anında uyarı gelir</p>
           </div>
           <button id="btn-toggle-notif-master" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition">
             Tümü Açık
@@ -943,12 +942,12 @@
         </div>
 
         <div id="notif-sub-controls" class="space-y-2 pt-2 border-t border-sky-200/60">
-          <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2 border border-sky-100">
+          <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2.5 border border-sky-100">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-800">Sistem Bildirim Çubuğu İzni</p>
-              <p id="settings-os-notif-status" class="text-[10px] text-slate-500">Uygulama dışındayken bildirim çubuğuna düşer</p>
+              <p class="text-xs font-bold text-slate-800">Sistem Bildirim Çubuğu (Arka Plan)</p>
+              <p id="settings-os-notif-status" class="text-[10px] text-slate-500">Uygulamadan çıktığınızda dahi bildirim gelir</p>
             </div>
-            <button id="btn-request-os-notif-in-settings" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold shrink-0 transition">
+            <button id="btn-request-os-notif-in-settings" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold shrink-0 transition">
               İzin Ver
             </button>
           </div>
@@ -956,7 +955,7 @@
           <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2 border border-sky-100">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-800">Bana Bildirim Gelsin</p>
-              <p class="text-[10px] text-slate-500">Konumdan ayrıldığınızda size detaylı bildirim gelir</p>
+              <p class="text-[10px] text-slate-500">Birisi konumdan ayrılınca veya siz ayrılınca bildirim gelir</p>
             </div>
             <button id="btn-toggle-notif-self" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 transition">
               Açık
@@ -966,7 +965,7 @@
           <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2 border border-sky-100">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-800">Karşı Tarafa Bildirim Gitsin</p>
-              <p class="text-[10px] text-slate-500">Ayrıldığınız konum adresi ve saati karşı tarafa bildirilir</p>
+              <p class="text-[10px] text-slate-500">Konumdan ayrıldığınızda karşı tarafa anında bildirim gönderilir</p>
             </div>
             <button id="btn-toggle-notif-peer" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 transition">
               Açık
@@ -990,13 +989,13 @@
         </div>
       </div>
 
-      <!-- BÖLÜM B: CİHAZ PİL KULLANIM İZNİ VE OTOMATİK / YEDEK ŞARJ DESTEĞİ -->
+      <!-- BÖLÜM B: OTOMATİK CİHAZ PİL OKUMA İZNİ (ELLE GİRİŞ YOKTUR) -->
       <div class="bg-forestDeep-50/75 border border-forestDeep-600/25 rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <h4 class="text-xs font-extrabold text-forestDeep-900">Cihaz Pil Durumu Desteği</h4>
+            <h4 class="text-xs font-extrabold text-forestDeep-900">Otomatik Cihaz Şarj Okuma</h4>
             <p id="settings-battery-source-note" class="text-[10px] text-forestDeep-700 mt-0.5">
-              Cihazınızın şarj yüzdesi ve şarj olma durumu okunur
+              Cihazınızın gerçek şarj yüzdesi otomatik olarak okunur
             </p>
           </div>
           <button id="btn-toggle-battery-permission" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold shrink-0 transition">
@@ -1004,22 +1003,9 @@
           </button>
         </div>
 
-        <div id="settings-battery-live-box" class="bg-white border border-forestDeep-600/20 rounded-xl p-2.5 flex items-center justify-between">
-          <span class="text-[11px] font-bold text-slate-700">Anlık Şarj Durumu</span>
+        <div class="bg-white border border-forestDeep-600/20 rounded-xl p-2.5 flex items-center justify-between">
+          <span class="text-[11px] font-bold text-slate-700">Anlık Cihaz Şarjı</span>
           <span id="settings-auto-battery-badge" class="font-mono text-xs font-extrabold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-lg border border-sky-200 inline-flex items-center gap-1">Okunuyor...</span>
-        </div>
-
-        <!-- iOS/Safari gibi tarayıcı donanım pil API'sini gizlediğinde devreye giren tam uyumlu şarj senkronizasyon kontrolü -->
-        <div id="ios-battery-fallback-controls" class="hidden bg-white border border-sky-200 rounded-xl p-2.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-slate-700">Cihaz Şarj Yüzdesi (iOS / Safari Uyumlu)</span>
-            <span id="ios-battery-slider-val" class="font-mono text-xs font-extrabold text-sky-700">%85</span>
-          </div>
-          <input id="ios-battery-range" type="range" min="1" max="100" value="85" class="w-full accent-sky-600 cursor-pointer" />
-          <label class="flex items-center justify-between pt-1 cursor-pointer">
-            <span class="text-[11px] font-bold text-slate-700">Şu an şarja takılı (Şarj oluyor)</span>
-            <input id="ios-battery-charging-chk" type="checkbox" class="w-4 h-4 accent-amber-500 rounded cursor-pointer" />
-          </label>
         </div>
       </div>
 
@@ -1087,7 +1073,7 @@
       <div class="text-center space-y-1.5">
         <h3 class="text-base font-extrabold text-slate-900">Cihaz Pil Kullanım İzni</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Orbis'in cihazınızın anlık şarj yüzdesini ve şarj olma durumunu okuyup haritada göstermesine izin veriyor musunuz?
+          Orbis'in cihazınızın anlık gerçek şarj yüzdesini okuyup haritada otomatik göstermesine izin veriyor musunuz?
         </p>
       </div>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -1202,7 +1188,7 @@
     </div>
   </div>
 
-  <!-- MODAL 10: ANA EKRANA UYGULAMA OLARAK EKLEME REHBERİ (iOS / ANDROID / DESKTOP) -->
+  <!-- MODAL 10: ANA EKRANA UYGULAMA OLARAK EKLEME REHBERİ -->
   <div id="modal-install-pwa-guide" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-sky-200 space-y-4 animate-toast">
       <div class="flex items-center justify-between">
@@ -1215,7 +1201,7 @@
           </div>
           <div>
             <h3 class="text-sm font-extrabold text-slate-900">Ana Ekrana Uygulama Kur</h3>
-            <p class="text-[11px] text-slate-500">Uygulamalarım listesinde tam ekran görünür</p>
+            <p class="text-[11px] text-slate-500">Kurulduktan sonra kurulum bannerı gizlenir</p>
           </div>
         </div>
         <button id="btn-close-pwa-guide" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
@@ -1229,11 +1215,11 @@
       <div class="space-y-2.5 text-xs text-slate-700 leading-relaxed">
         <div class="bg-sky-50 border border-sky-100 rounded-2xl p-3">
           <p class="font-extrabold text-sky-900 mb-1">iPhone / iPad (Safari):</p>
-          <p>Alt menüdeki <strong>Paylaş</strong> simgesine dokunun ve <strong>"Ana Ekrana Ekle"</strong> seçeneğine basın. Orbis tam ekran uygulama olarak ana ekranınıza eklenecektir.</p>
+          <p>Alt menüdeki <strong>Paylaş</strong> simgesine dokunun ve <strong>"Ana Ekrana Ekle"</strong> seçeneğine basın. Ana ekrandan açtığınızda uygulama olarak çalışır.</p>
         </div>
         <div class="bg-forestDeep-50 border border-forestDeep-100 rounded-2xl p-3">
           <p class="font-extrabold text-forestDeep-900 mb-1">Android (Chrome / Edge):</p>
-          <p>Sağ üst köşedeki <strong>Üç Nokta (&vellip;)</strong> menüsünden <strong>"Uygulamayı Yükle"</strong> veya <strong>"Ana Ekrana Ekle"</strong> seçeneğine dokunun. Telefonunuzun Uygulamalarım menüsüne gerçek uygulama olarak kurulur.</p>
+          <p>Sağ üst köşedeki <strong>Üç Nokta (&vellip;)</strong> menüsünden <strong>"Uygulamayı Yükle"</strong> veya <strong>"Ana Ekrana Ekle"</strong> seçeneğine dokunun. Telefonunuzun Uygulamalarım listesine kurulur.</p>
         </div>
       </div>
 
@@ -1275,12 +1261,39 @@
     const ACCOUNTS_KEY = 'orbis_accounts_v2';
     const SESSION_KEY = 'orbis_active_session_v2';
     const LAST_KNOWN_GPS_KEY = 'orbis_last_known_gps_v2';
+    const PWA_INSTALLED_KEY = 'orbis_pwa_installed_v1';
 
     /* =========================================================================
-       1. PWA UYGULAMA LOGOSU, MANİFEST VE SERVICE WORKER (ANA EKRANDA UYGULAMA + BİLDİRİM ÇUBUĞU)
+       1. PWA UYGULAMA LOGOSU, MANİFEST VE ARKA PLAN BİLDİRİM SERVICE WORKER
        ========================================================================= */
     let swRegistrationRef = null;
     let deferredInstallPrompt = null;
+
+    function isRunningAsInstalledApp() {
+      return (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches ||
+        window.navigator.standalone === true ||
+        localStorage.getItem(PWA_INSTALLED_KEY) === '1'
+      );
+    }
+
+    function updatePwaInstallBannerVisibility() {
+      const banner = document.getElementById('pwa-install-banner');
+      if (!banner) return;
+      if (isRunningAsInstalledApp()) {
+        banner.classList.add('hidden');
+      } else {
+        banner.classList.remove('hidden');
+      }
+    }
+
+    window.addEventListener('appinstalled', () => {
+      try { localStorage.setItem(PWA_INSTALLED_KEY, '1'); } catch {}
+      deferredInstallPrompt = null;
+      updatePwaInstallBannerVisibility();
+      showToast('Orbis ana ekranınıza uygulama olarak eklendi', 'emerald');
+    });
 
     function renderAppLogoDataUrl(size = 192) {
       const canvas = document.createElement('canvas');
@@ -1355,15 +1368,130 @@
 
       if ('serviceWorker' in navigator) {
         const swCode = `
-          self.addEventListener('install', (event) => {
-            self.skipWaiting();
+          let bgConfig = null;
+          let bgCode = null;
+          let bgTracked = [];
+          let bgZones = {};
+          let bgZonePresence = {};
+          let bgSeenAlerts = {};
+          let bgIcon = '';
+          let bgTimer = null;
+
+          function haversineM(lat1, lon1, lat2, lon2) {
+            const R = 6371000;
+            const toRad = (d) => (d * Math.PI) / 180;
+            const dLat = toRad(lat2 - lat1);
+            const dLon = toRad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                      Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) *
+                      Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+          }
+
+          function decodeFsVal(v) {
+            if (!v) return null;
+            if ('stringValue' in v) return v.stringValue;
+            if ('doubleValue' in v) return Number(v.doubleValue);
+            if ('integerValue' in v) return Number(v.integerValue);
+            if ('booleanValue' in v) return Boolean(v.booleanValue);
+            if ('mapValue' in v && v.mapValue.fields) {
+              const out = {};
+              for (const [k, val] of Object.entries(v.mapValue.fields)) out[k] = decodeFsVal(val);
+              return out;
+            }
+            if ('arrayValue' in v && Array.isArray(v.arrayValue.values)) {
+              return v.arrayValue.values.map(decodeFsVal);
+            }
+            return null;
+          }
+
+          async function pollCloudInBackground() {
+            if (!bgConfig || !bgCode || !bgConfig.projectId || !bgConfig.apiKey) return;
+            const codesToCheck = Array.from(new Set([bgCode, ...(bgTracked || [])])).filter(Boolean);
+            for (const c of codesToCheck) {
+              try {
+                const url = \`https://firestore.googleapis.com/v1/projects/\${bgConfig.projectId}/databases/(default)/documents/orbis_prod_users/\${c}?key=\${bgConfig.apiKey}\`;
+                const res = await fetch(url);
+                if (!res.ok) continue;
+                const docJson = await res.json();
+                const fields = docJson.fields || {};
+                const u = {};
+                for (const [k, v] of Object.entries(fields)) u[k] = decodeFsVal(v);
+
+                if (u.latestZoneAlert && u.latestZoneAlert.alertId && !bgSeenAlerts[u.latestZoneAlert.alertId]) {
+                  bgSeenAlerts[u.latestZoneAlert.alertId] = true;
+                  const al = u.latestZoneAlert;
+                  if (Date.now() - (al.timestamp || 0) < 300000 && c !== bgCode) {
+                    const isEnter = al.type === 'enter';
+                    const title = isEnter ? \`Orbis • \${al.userName || c} (\${al.zoneName} Giriş)\` : \`Orbis • \${al.userName || c} (\${al.zoneName} Ayrılış)\`;
+                    const body = isEnter
+                      ? \`\${al.userName || c}, saat \${al.clockStr} itibarıyla "\${al.zoneName}" (\${al.addressText || al.zoneName}) konumuna ulaştı.\`
+                      : \`\${al.userName || c}, saat \${al.clockStr} itibarıyla "\${al.zoneName}" (\${al.addressText || al.zoneName}) konumundan ayrıldı.\`;
+                    await self.registration.showNotification(title, {
+                      body,
+                      icon: bgIcon,
+                      badge: bgIcon,
+                      tag: al.alertId,
+                      renotify: true,
+                      requireInteraction: true,
+                      vibrate: [220, 100, 220]
+                    });
+                  }
+                }
+
+                if (typeof u.lat === 'number' && typeof u.lng === 'number' && !u.paused && !u.signedOut) {
+                  for (const z of Object.values(bgZones || {})) {
+                    if (z.targetCode && z.targetCode !== c) continue;
+                    const inside = haversineM(u.lat, u.lng, z.lat, z.lng) <= (z.radius || 80);
+                    const key = \`\${c}_\${z.id}\`;
+                    const prev = bgZonePresence[key];
+                    if (prev === undefined) {
+                      bgZonePresence[key] = inside;
+                    } else if (prev !== inside) {
+                      bgZonePresence[key] = inside;
+                      const clock = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+                      const who = c === bgCode ? 'Siz' : (u.name || c);
+                      const title = inside ? \`Orbis • \${who} (\${z.name} Giriş)\` : \`Orbis • \${who} (\${z.name} Ayrılış)\`;
+                      const body = c === bgCode
+                        ? (inside
+                            ? \`Saat \${clock} • "\${z.name}" konumuna ulaştınız. Karşı tarafa ulaştığınıza dair bildirim gönderildi.\`
+                            : \`Saat \${clock} • "\${z.name}" konumundan ayrıldınız. Karşı tarafa ayrıldığınıza dair bildirim gönderildi.\`)
+                        : (inside
+                            ? \`\${who}, saat \${clock} itibarıyla "\${z.name}" konumuna ulaştı.\`
+                            : \`\${who}, saat \${clock} itibarıyla "\${z.name}" konumundan ayrıldı.\`);
+                      await self.registration.showNotification(title, {
+                        body,
+                        icon: bgIcon,
+                        badge: bgIcon,
+                        tag: \`bg_\${key}_\${Date.now()}\`,
+                        renotify: true,
+                        requireInteraction: true,
+                        vibrate: [220, 100, 220]
+                      });
+                    }
+                  }
+                }
+              } catch {}
+            }
+          }
+
+          self.addEventListener('message', (event) => {
+            const d = event.data || {};
+            if (d.type === 'SYNC_BG_WATCHER') {
+              bgConfig = d.config;
+              bgCode = d.personalCode;
+              bgTracked = d.trackedCodes || [];
+              bgZones = d.geofences || {};
+              bgIcon = d.icon || '';
+              if (!bgTimer) {
+                bgTimer = setInterval(pollCloudInBackground, 4500);
+              }
+            }
           });
-          self.addEventListener('activate', (event) => {
-            event.waitUntil(self.clients.claim());
-          });
-          self.addEventListener('fetch', (event) => {
-            // PWA kurulum kriteri için aktif fetch dinleyicisi
-          });
+
+          self.addEventListener('install', () => self.skipWaiting());
+          self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
+          self.addEventListener('fetch', () => {});
           self.addEventListener('notificationclick', (event) => {
             event.notification.close();
             event.waitUntil(
@@ -1381,16 +1509,31 @@
           const swUrl = URL.createObjectURL(swBlob);
           navigator.serviceWorker.register(swUrl).then((reg) => {
             swRegistrationRef = reg;
+            syncStateToServiceWorker();
           }).catch(() => {});
         } catch {}
       }
     }
 
+    function syncStateToServiceWorker() {
+      const targetSw = swRegistrationRef?.active || navigator.serviceWorker?.controller;
+      if (!targetSw || !state.authenticated) return;
+      try {
+        targetSw.postMessage({
+          type: 'SYNC_BG_WATCHER',
+          config: window.__FIREBASE_CONFIG__,
+          personalCode: state.personalCode,
+          trackedCodes: getAllVisibleCodes(),
+          geofences: state.geofences,
+          icon: renderAppLogoDataUrl(192)
+        });
+      } catch {}
+    }
+
     window.addEventListener('beforeinstallprompt', (e) => {
       e.preventDefault();
       deferredInstallPrompt = e;
-      const installBtn = document.getElementById('btn-install-pwa-app');
-      if (installBtn) installBtn.textContent = 'Uygulamayı Kur';
+      updatePwaInstallBannerVisibility();
     });
 
     function populateAuthBackgroundLogos() {
@@ -1413,6 +1556,7 @@
 
     setupPwaManifestAndServiceWorker();
     populateAuthBackgroundLogos();
+    updatePwaInstallBannerVisibility();
 
     /* =========================================================================
        2. ŞİFRE KURALLARI VE ŞİFREYİ GÖR KONTROLÜ
@@ -1582,13 +1726,10 @@
       userSymbol: 'initials',
       isPaused: false,
 
-      // Cihaz Pil Desteği (Donanım API + iOS/Safari Yedek Senkronizasyon)
+      // Tam Otomatik Cihaz Şarj Okuma (Elle giriş yoktur)
       batteryPermissionGranted: true,
-      batteryHardwareSupported: null,
       batteryLevel: null,
       batteryCharging: false,
-      manualFallbackBatteryLevel: 85,
-      manualFallbackBatteryCharging: false,
       batteryStatusText: 'Cihaz şarjı okunuyor...',
 
       // Detaylı Bildirim & Özel Bildirim Sesi Ayarları
@@ -1678,8 +1819,6 @@
         userColor: state.userColor,
         userSymbol: state.userSymbol,
         batteryPermissionGranted: state.batteryPermissionGranted,
-        manualFallbackBatteryLevel: state.manualFallbackBatteryLevel,
-        manualFallbackBatteryCharging: state.manualFallbackBatteryCharging,
         notifMasterEnabled: state.notifMasterEnabled,
         notifToSelfEnabled: state.notifToSelfEnabled,
         notifToPeerEnabled: state.notifToPeerEnabled,
@@ -1695,6 +1834,7 @@
       };
       accounts[state.username] = updated;
       saveAccountsMap(accounts);
+      syncStateToServiceWorker();
 
       if (state.firebaseReady && state.db && state.auth?.currentUser) {
         const accRef = doc(state.db, getCollectionPath('accounts'), state.username);
@@ -1712,8 +1852,6 @@
       state.userColor = acc.userColor || '#0284C7';
       state.userSymbol = acc.userSymbol || 'initials';
       state.batteryPermissionGranted = acc.batteryPermissionGranted !== undefined ? Boolean(acc.batteryPermissionGranted) : true;
-      state.manualFallbackBatteryLevel = typeof acc.manualFallbackBatteryLevel === 'number' ? acc.manualFallbackBatteryLevel : 85;
-      state.manualFallbackBatteryCharging = Boolean(acc.manualFallbackBatteryCharging);
       state.notifMasterEnabled = acc.notifMasterEnabled !== undefined ? Boolean(acc.notifMasterEnabled) : true;
       state.notifToSelfEnabled = acc.notifToSelfEnabled !== undefined ? Boolean(acc.notifToSelfEnabled) : true;
       state.notifToPeerEnabled = acc.notifToPeerEnabled !== undefined ? Boolean(acc.notifToPeerEnabled) : true;
@@ -1751,7 +1889,7 @@
     }
 
     /* =========================================================================
-       5. TAM UYUMLU CİHAZ ŞARJ DESTEĞİ (DONANIM BATTERY API + iOS/SAFARI DESTEĞİ)
+       5. OTOMATİK CİHAZ ŞARJ OKUMA (ELLE GİRİŞ YOKTUR, HATASIZ DONANIM OKUMASI)
        ========================================================================= */
     let batteryManagerRef = null;
 
@@ -1765,7 +1903,6 @@
       const exactCharging = Boolean(bm.charging);
       const changed = state.batteryLevel !== exactPercent || state.batteryCharging !== exactCharging;
 
-      state.batteryHardwareSupported = true;
       state.batteryLevel = exactPercent;
       state.batteryCharging = exactCharging;
 
@@ -1774,16 +1911,6 @@
         : `Cihazdan anlık okundu: %${exactPercent}`;
       updateBatteryUI();
       return changed;
-    }
-
-    function applyFallbackBatteryState() {
-      state.batteryHardwareSupported = false;
-      state.batteryLevel = state.manualFallbackBatteryLevel;
-      state.batteryCharging = state.manualFallbackBatteryCharging;
-      state.batteryStatusText = state.batteryCharging
-        ? `Cihaz pil profili: %${state.batteryLevel} • Şarj oluyor`
-        : `Cihaz pil profili: %${state.batteryLevel}`;
-      updateBatteryUI();
     }
 
     async function queryDeviceBatteryHardware() {
@@ -1823,16 +1950,11 @@
         }
       } catch {}
 
-      // Safari / iOS gibi cihaz pil API'sini gizleyen tarayıcılarda "Desteklenmiyor" yerine aktif pil profilini kullanır
-      applyFallbackBatteryState();
-      if (state.authenticated) {
-        const me = state.usersByCode[state.personalCode];
-        if (me) {
-          me.batteryLevel = state.batteryLevel;
-          me.batteryCharging = state.batteryCharging;
-        }
-      }
-      return true;
+      state.batteryLevel = null;
+      state.batteryCharging = false;
+      state.batteryStatusText = 'Cihaz pil sensörüne erişim bekleniyor';
+      updateBatteryUI();
+      return false;
     }
 
     async function initBatteryMonitor() {
@@ -1862,7 +1984,7 @@
     }
 
     function formatBatteryBadgeHtml(user) {
-      if (!user || typeof user.batteryLevel !== 'number') return 'Şarj: Gizli';
+      if (!user || typeof user.batteryLevel !== 'number') return 'Şarj: Bekleniyor';
       if (user.batteryCharging) {
         return `${getChargingLightningSvg('w-3.5 h-3.5', 'text-amber-500')} <span>Şarj: %${user.batteryLevel} • Şarj oluyor</span>`;
       }
@@ -1878,10 +2000,6 @@
       const settingsPermBtn = document.getElementById('btn-toggle-battery-permission');
       const settingsBadge = document.getElementById('settings-auto-battery-badge');
       const settingsNote = document.getElementById('settings-battery-source-note');
-      const iosFallbackBox = document.getElementById('ios-battery-fallback-controls');
-      const iosRange = document.getElementById('ios-battery-range');
-      const iosRangeVal = document.getElementById('ios-battery-slider-val');
-      const iosChk = document.getElementById('ios-battery-charging-chk');
 
       const hasValidLvl = state.batteryPermissionGranted && typeof state.batteryLevel === 'number';
       const lvl = hasValidLvl ? state.batteryLevel : null;
@@ -1894,14 +2012,6 @@
           settingsPermBtn.textContent = 'İzin Ver';
           settingsPermBtn.className = 'px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-extrabold shrink-0 transition';
         }
-      }
-
-      if (iosFallbackBox) {
-        const showFallback = state.batteryPermissionGranted && state.batteryHardwareSupported === false;
-        iosFallbackBox.classList.toggle('hidden', !showFallback);
-        if (iosRange) iosRange.value = state.manualFallbackBatteryLevel;
-        if (iosRangeVal) iosRangeVal.textContent = `%${state.manualFallbackBatteryLevel}`;
-        if (iosChk) iosChk.checked = state.manualFallbackBatteryCharging;
       }
 
       if (!state.batteryPermissionGranted) {
@@ -1917,7 +2027,7 @@
         return;
       }
 
-      if (quickBtn) quickBtn.textContent = state.batteryHardwareSupported === false ? 'Şarj Ayarla' : 'İzin Açık';
+      if (quickBtn) quickBtn.textContent = 'İzin Açık';
       if (settingsNote) settingsNote.textContent = state.batteryStatusText;
 
       if (!hasValidLvl) {
@@ -1964,7 +2074,7 @@
     }
 
     /* =========================================================================
-       6. BİLDİRİM AYARLARI UI, SİSTEM BİLDİRİM ÇUBUĞU VE ADRES ÇÖZÜMLEME
+       6. AYARLAR İÇİ SİSTEM BİLDİRİM İZNİ & ARKA PLAN BİLDİRİM MOTORU
        ========================================================================= */
     function updateNotificationSettingsUI() {
       const masterBtn = document.getElementById('btn-toggle-notif-master');
@@ -1973,24 +2083,26 @@
       const peerBtn = document.getElementById('btn-toggle-notif-peer');
       const osStatusEl = document.getElementById('settings-os-notif-status');
       const osReqBtn = document.getElementById('btn-request-os-notif-in-settings');
-      const bannerNotifBtn = document.getElementById('btn-enable-system-notifs');
-      const bannerSubtext = document.getElementById('pwa-notif-subtext');
 
       if ('Notification' in window) {
         if (Notification.permission === 'granted') {
-          if (osStatusEl) osStatusEl.textContent = 'İzin verildi • Uygulama dışındayken bildirim çubuğuna gelir';
+          if (osStatusEl) osStatusEl.textContent = 'Bildirim Aktif • Uygulama dışındayken bildirim çubuğuna gelir';
           if (osReqBtn) {
-            osReqBtn.textContent = 'Aktif';
-            osReqBtn.className = 'px-2.5 py-1 rounded-lg bg-forestDeep-600 text-white text-[11px] font-extrabold shrink-0';
+            osReqBtn.textContent = 'Bildirim Aktif';
+            osReqBtn.className = 'px-2.5 py-1.5 rounded-lg bg-forestDeep-600 text-white text-[11px] font-extrabold shrink-0';
           }
-          if (bannerNotifBtn) {
-            bannerNotifBtn.textContent = 'Bildirim Aktif';
-            bannerNotifBtn.className = 'px-2.5 py-1.5 rounded-xl bg-emerald-400/25 border border-emerald-200/50 text-white text-[11px] font-extrabold';
-          }
-          if (bannerSubtext) bannerSubtext.textContent = 'Sistem bildirim çubuğu ve özel ses aktif';
         } else if (Notification.permission === 'denied') {
-          if (osStatusEl) osStatusEl.textContent = 'Tarayıcı ayarlarından bildirim iznini açmalısınız';
-          if (osReqBtn) osReqBtn.textContent = 'Engelli';
+          if (osStatusEl) osStatusEl.textContent = 'Tarayıcı/cihaz ayarlarından bildirim iznini açmalısınız';
+          if (osReqBtn) {
+            osReqBtn.textContent = 'İzin Engelli';
+            osReqBtn.className = 'px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-[11px] font-extrabold shrink-0';
+          }
+        } else {
+          if (osStatusEl) osStatusEl.textContent = 'Uygulamada değilken bildirim almak için izin verin';
+          if (osReqBtn) {
+            osReqBtn.textContent = 'Bildirimi Aç';
+            osReqBtn.className = 'px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] font-extrabold shrink-0';
+          }
         }
       }
 
@@ -2031,18 +2143,18 @@
       }
       if (Notification.permission === 'granted') {
         updateNotificationSettingsUI();
-        playNotificationTone('enter');
-        showToast('Sistem bildirim çubuğu zaten aktif', 'emerald');
+        playNotificationTone('enter', true);
+        showToast('Sistem bildirim çubuğu aktif', 'emerald');
         return true;
       }
       try {
         const res = await Notification.requestPermission();
         updateNotificationSettingsUI();
         if (res === 'granted') {
-          playNotificationTone('enter');
+          playNotificationTone('enter', true);
           triggerSystemOrToastAlert(
             'Orbis Bildirimleri Aktif',
-            'Uygulamada olmasanız bile konum ayrılış ve giriş uyarıları bildirim çubuğuna düşecek.',
+            'Uygulamadan çıksanız bile konum ayrılış ve varış uyarıları anında bildirim çubuğuna düşecek.',
             'emerald'
           );
           return true;
@@ -2077,7 +2189,7 @@
     }
 
     /* =========================================================================
-       7. ÖZEL BİLDİRİM SESİ MOTORU (WEB AUDIO ÖZEL MELODİLER + TİTREŞİM)
+       7. ÖZEL BİLDİRİM SESİ MOTORU
        ========================================================================= */
     let audioContext = null;
 
@@ -2098,7 +2210,7 @@
       if (!forcePreview && (!state.soundEnabled || !state.notifMasterEnabled)) return;
       try {
         if (navigator.vibrate) {
-          navigator.vibrate(kind === 'exit' ? [180, 80, 180] : [120, 60, 140]);
+          navigator.vibrate(kind === 'exit' ? [200, 80, 200] : [130, 60, 150]);
         }
       } catch {}
 
@@ -2140,7 +2252,6 @@
             playNote(622.25, 0.22, 0.34, 'triangle', 0.20);
           }
         } else {
-          // Varsayılan Özel Orbis 3 Notalı İmza Melodisi
           if (kind === 'enter') {
             playNote(587.33, 0.00, 0.20, 'sine', 0.16);
             playNote(739.99, 0.11, 0.22, 'sine', 0.17);
@@ -2214,7 +2325,7 @@
     }
 
     /* =========================================================================
-       8. MAPLIBRE GL JS HARİTA MOTORU (ORBİS SADE ÖZEL KOYU/AÇIK NET HARİTA + STANDART + UYDU + ARAZİ)
+       8. MAPLIBRE GL JS HARİTA MOTORU (ORBİS SADE + STANDART + API KEY GEREKTİRMEYEN YÜKSEK ZOOM UYDU)
        ========================================================================= */
     const MAP_LAYERS = {
       orbis_light: {
@@ -2296,7 +2407,7 @@
               type: 'raster',
               tiles: ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],
               tileSize: 256,
-              maxzoom: 19,
+              maxzoom: 18,
               attribution: '&copy; Esri World Imagery'
             },
             carto_labels: {
@@ -2318,60 +2429,12 @@
               source: 'esri_sat',
               minzoom: 0,
               maxzoom: 22,
-              paint: { 'raster-resampling': 'nearest' }
+              paint: { 'raster-resampling': 'linear' }
             },
             {
               id: 'carto_labels_layer',
               type: 'raster',
               source: 'carto_labels',
-              minzoom: 0,
-              maxzoom: 22,
-              paint: { 'raster-resampling': 'nearest' }
-            }
-          ]
-        }
-      },
-      topo: {
-        shortLabel: 'Arazi',
-        fullLabel: 'Arazi + Net Yer İsimleri',
-        style: {
-          version: 8,
-          sources: {
-            open_topo: {
-              type: 'raster',
-              tiles: [
-                'https://a.tile.opentopomap.org/{z}/{x}/{y}.png',
-                'https://b.tile.opentopomap.org/{z}/{x}/{y}.png',
-                'https://c.tile.opentopomap.org/{z}/{x}/{y}.png'
-              ],
-              tileSize: 256,
-              maxzoom: 17,
-              attribution: '&copy; OpenTopoMap'
-            },
-            carto_labels_topo: {
-              type: 'raster',
-              tiles: [
-                'https://a.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png',
-                'https://b.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}@2x.png'
-              ],
-              tileSize: 256,
-              maxzoom: 19
-            }
-          },
-          layers: [
-            { id: 'bg', type: 'background', paint: { 'background-color': '#ECFDF5' } },
-            {
-              id: 'open_topo_layer',
-              type: 'raster',
-              source: 'open_topo',
-              minzoom: 0,
-              maxzoom: 22,
-              paint: { 'raster-resampling': 'nearest' }
-            },
-            {
-              id: 'carto_labels_topo_layer',
-              type: 'raster',
-              source: 'carto_labels_topo',
               minzoom: 0,
               maxzoom: 22,
               paint: { 'raster-resampling': 'nearest' }
@@ -2502,7 +2565,7 @@
     });
 
     function setMapLayer(layerKey) {
-      if (!MAP_LAYERS[layerKey]) return;
+      if (!MAP_LAYERS[layerKey]) layerKey = 'orbis_light';
       state.activeLayer = layerKey;
       persistAccountState();
       map.setStyle(MAP_LAYERS[layerKey].style);
@@ -2521,7 +2584,7 @@
     }
 
     /* =========================================================================
-       9. HARİTA ÜZERİNDEKİ LOKASYON İŞARETÇİLERİ, SOKAK HİZASI İZLER VE YEŞİL KONUMLAR
+       9. HARİTA ÜZERİNDEKİ LOKASYON İŞARETÇİLERİ, İZLER VE KİŞİYE ÖZEL KONUMLAR
        ========================================================================= */
     const mapMarkersRegistry = {
       userPins: {},
@@ -2969,6 +3032,7 @@
       me.updatedAt = Date.now();
       saveLastKnownGps(me.lat, me.lng, me.trail, me.totalDistanceM);
       syncMyProfileToCloud();
+      syncStateToServiceWorker();
 
       const cfg = window.__FIREBASE_CONFIG__;
       if (cfg && cfg.projectId && cfg.apiKey) {
@@ -3105,7 +3169,7 @@
     }
 
     /* =========================================================================
-       11. KAYITLI KONUMLAR & UYGULAMA DIŞINDA BİLE BİLDİRİM ÇUBUĞUNDAN DETAYLI BİLDİRİM
+       11. KİŞİYE ÖZEL KAYITLI KONUMLAR & UYGULAMA DIŞINDA BİLDİRİM ÇUBUĞU
        ========================================================================= */
     const ZONE_TRIGGER_RADIUS_M = 80;
 
@@ -3133,20 +3197,30 @@
       return wrapper;
     }
 
+    function getZoneOwnerDisplayName(zone) {
+      if (!zone || !zone.targetCode || zone.targetCode === state.personalCode) {
+        return state.userName || 'Siz';
+      }
+      return state.usersByCode[zone.targetCode]?.name || zone.targetName || zone.targetCode;
+    }
+
     function renderZoneOnMap(zone) {
       const lngLat = [zone.lng, zone.lat];
+      const ownerLabel = zone.targetCode && zone.targetCode !== state.personalCode
+        ? `${getZoneOwnerDisplayName(zone)}: ${zone.name}`
+        : zone.name;
+
       if (mapMarkersRegistry.zones[zone.id]) {
-        mapMarkersRegistry.zones[zone.id].setLngLat(lngLat);
-        return;
+        mapMarkersRegistry.zones[zone.id].remove();
       }
 
-      const el = buildGreenZoneElement(zone.name, () => {
-        const me = state.usersByCode[state.personalCode];
-        const distInfo = me && typeof me.lat === 'number'
-          ? ` (${formatDistanceText(haversineMeters(me.lat, me.lng, zone.lat, zone.lng))} mesafede)`
+      const el = buildGreenZoneElement(ownerLabel, () => {
+        const targetUser = state.usersByCode[zone.targetCode || state.personalCode];
+        const distInfo = targetUser && typeof targetUser.lat === 'number'
+          ? ` (${formatDistanceText(haversineMeters(targetUser.lat, targetUser.lng, zone.lat, zone.lng))} mesafede)`
           : '';
         map.flyTo({ center: lngLat, zoom: 17, duration: 750 });
-        showToast(`${zone.name} kayıtlı konumu${distInfo}`, 'emerald');
+        showToast(`${ownerLabel} kayıtlı konumu${distInfo}`, 'emerald');
       });
 
       const marker = new maplibregl.Marker({ element: el, anchor: 'center' })
@@ -3198,8 +3272,8 @@
       }
     }
 
-    // Uygulamada olmasa bile cihazın sistem bildirim çubuğuna detaylı bildirim gönderir ve özel bildirim sesini çalar
-    function triggerSystemOrToastAlert(title, body, tone = 'emerald', soundKind = 'enter') {
+    // Uygulamada değilken bile sistem bildirim çubuğundan anında bildirim gönderir
+    function triggerSystemOrToastAlert(title, body, tone = 'emerald') {
       if (!state.notifMasterEnabled) return;
       showToast(`${title} — ${body}`, tone);
 
@@ -3211,7 +3285,7 @@
         tag: 'orbis-alert-' + Date.now(),
         renotify: true,
         requireInteraction: true,
-        vibrate: [200, 100, 200]
+        vibrate: [220, 100, 220]
       };
 
       if ('Notification' in window && Notification.permission === 'granted') {
@@ -3240,6 +3314,10 @@
       const todayKey = getTodayDateKey();
 
       for (const zone of Object.values(state.geofences)) {
+        // Kişiye göre belirlenen konum filtresi: Yalnızca o konuma atanmış kişi için kontrol edilir
+        const assignedCode = zone.targetCode || state.personalCode;
+        if (assignedCode !== user.code) continue;
+
         const triggerRadius = zone.radius || ZONE_TRIGGER_RADIUS_M;
         const dist = haversineMeters(user.lat, user.lng, zone.lat, zone.lng);
         const inside = dist <= triggerRadius;
@@ -3298,25 +3376,23 @@
             if (state.notifMasterEnabled && state.notifToSelfEnabled) {
               playNotificationTone(eventType);
               const selfMsg = inside
-                ? `Saat ${clockStr} • "${zone.name}" (${addressText}) konumuna giriş yaptınız. Karşı tarafa detaylı konum bildirimi iletildi.`
-                : `Saat ${clockStr} • "${zone.name}" (${addressText}) konumundan ayrıldınız. Karşı tarafa detaylı konum bildirimi iletildi.`;
+                ? `Saat ${clockStr} • "${zone.name}" (${addressText}) konumuna ulaştınız. Karşı tarafa ulaştığınıza dair bildirim gönderildi.`
+                : `Saat ${clockStr} • "${zone.name}" (${addressText}) konumundan ayrıldınız. Karşı tarafa ayrıldığınıza dair bildirim gönderildi.`;
               triggerSystemOrToastAlert(
-                inside ? `Orbis • ${zone.name} Giriş Bildirimi` : `Orbis • ${zone.name} Ayrılış Bildirimi`,
+                inside ? `Orbis • ${zone.name} Konumuna Ulaşıldı` : `Orbis • ${zone.name} Konumundan Ayrılındı`,
                 selfMsg,
-                inside ? 'emerald' : 'amber',
-                eventType
+                inside ? 'emerald' : 'amber'
               );
             }
           } else if (state.notifMasterEnabled && state.notifToSelfEnabled) {
             playNotificationTone(eventType);
             const peerMsg = inside
-              ? `${user.name}, saat ${clockStr} itibarıyla "${zone.name}" (${addressText}) adresine ulaştı.`
-              : `${user.name}, saat ${clockStr} itibarıyla "${zone.name}" (${addressText}) adresinden ayrıldı.`;
+              ? `${user.name}, saat ${clockStr} itibarıyla "${zone.name}" (${addressText}) konumuna ulaştı.`
+              : `${user.name}, saat ${clockStr} itibarıyla "${zone.name}" (${addressText}) konumundan ayrıldı.`;
             triggerSystemOrToastAlert(
               inside ? `Orbis • ${user.name} (${zone.name} Giriş)` : `Orbis • ${user.name} (${zone.name} Ayrılış)`,
               peerMsg,
-              inside ? 'emerald' : 'amber',
-              eventType
+              inside ? 'emerald' : 'amber'
             );
           }
 
@@ -3351,8 +3427,7 @@
       triggerSystemOrToastAlert(
         isEnter ? `Orbis • ${senderName} (${alertObj.zoneName} Giriş)` : `Orbis • ${senderName} (${alertObj.zoneName} Ayrılış)`,
         msg,
-        isEnter ? 'emerald' : 'amber',
-        isEnter ? 'enter' : 'exit'
+        isEnter ? 'emerald' : 'amber'
       );
     }
 
@@ -3433,6 +3508,13 @@
 
       if (!state.firebaseReady || !state.db || !state.auth?.currentUser) return;
 
+      const myOwnZones = {};
+      Object.values(state.geofences).forEach((z) => {
+        if (!z.targetCode || z.targetCode === state.personalCode) {
+          myOwnZones[z.id] = z;
+        }
+      });
+
       const userDocRef = doc(state.db, getCollectionPath('users'), state.personalCode);
       const payload = {
         uid: state.userId,
@@ -3450,7 +3532,7 @@
         batteryCharging: me.batteryCharging,
         trackedCodes: state.trackedCodes,
         familyCircleCodes: state.familyCircleCodes,
-        sharedGeofences: state.geofences,
+        sharedGeofences: myOwnZones,
         latestZoneAlert: state.notifMasterEnabled && state.notifToPeerEnabled ? state.latestZoneAlert : null,
         updatedAt: Date.now(),
         trail: me.paused ? [] : me.trail.slice(-160),
@@ -3530,8 +3612,7 @@
           triggerSystemOrToastAlert(
             'Orbis • Yeni Takip İsteği',
             `${newest.fromName || newest.fromCode} ${typeLabel}`,
-            'sky',
-            'enter'
+            'sky'
           );
         }
         renderIncomingRequestsList();
@@ -4202,27 +4283,33 @@
       if (zones.length === 0) {
         container.innerHTML = `
           <p class="text-[11px] text-slate-400 text-center py-2">
-            Henüz işaretli konum yok. "+ Konum İşaretle" ile Ev, İş veya Okul noktanızı ekleyebilirsiniz.
+            Henüz kişiye özel konum yok. "+ Konum İşaretle" ile seçili kişi için Ev, İş veya Okul noktasını belirleyin.
           </p>
         `;
         return;
       }
 
-      container.innerHTML = zones.map((z) => `
-        <div class="bg-forestDeep-50/70 border border-forestDeep-100 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-forestDeep-600 shrink-0"></span>
-            <div class="min-w-0">
-              <span class="text-xs font-extrabold text-slate-800 block truncate">${escapeHtml(z.name)}</span>
-              <span class="text-[10px] text-slate-500 block truncate">${escapeHtml(z.address || `${z.lat.toFixed(4)}, ${z.lng.toFixed(4)}`)}</span>
+      container.innerHTML = zones.map((z) => {
+        const ownerName = getZoneOwnerDisplayName(z);
+        return `
+          <div class="bg-forestDeep-50/70 border border-forestDeep-100 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-forestDeep-600 shrink-0"></span>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(z.name)}</span>
+                  <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[9px] font-extrabold">${escapeHtml(ownerName)}</span>
+                </div>
+                <span class="text-[10px] text-slate-500 block truncate">${escapeHtml(z.address || `${z.lat.toFixed(4)}, ${z.lng.toFixed(4)}`)}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button data-fly-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-forestDeep-700 text-[10px] font-bold">Odakla</button>
+              <button data-del-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold">Sil</button>
             </div>
           </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button data-fly-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-forestDeep-700 text-[10px] font-bold">Odakla</button>
-            <button data-del-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold">Sil</button>
-          </div>
-        </div>
-      `).join('');
+        `;
+      }).join('');
 
       container.querySelectorAll('[data-fly-zone]').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -4273,453 +4360,247 @@
         ? 'px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-amber-50 text-amber-800 border border-amber-300 inline-flex items-center gap-1'
         : 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200 inline-flex items-center gap-1';
 
-      document.getElementById('history-last-update').textContent = hasCoords
-        ? `Son güncelleme: ${formatRelativeTime(user.updatedAt)} (${user.lat.toFixed(5)}, ${user.lng.toFixed(5)})`
-        : user.paused
-          ? 'Konum paylaşımı durdurulduğu için haritadaki konumu gizli'
-          : 'Henüz geçerli konum alınmadı';
+      document.getElementById('history-last-update').textContent = `Son güncelleme: ${formatRelativeTime(user.updatedAt)} (${user.code})`;
 
-      const pill = document.getElementById('history-status-pill');
+      const statusPill = document.getElementById('history-status-pill');
       if (user.signedOut) {
-        pill.textContent = 'Hesaptan Çıktı';
-        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800';
+        statusPill.textContent = 'Hesaptan Çıktı';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-rose-700';
       } else if (user.paused) {
-        pill.textContent = 'Duraklatıldı';
-        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
+        statusPill.textContent = 'Duraklatıldı';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
+      } else if (!hasCoords) {
+        statusPill.textContent = 'Konum Bekleniyor';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700';
       } else if ((user.speedKmh || 0) >= 2) {
-        pill.textContent = 'Hareket Halinde';
-        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-forestDeep-100 text-forestDeep-700';
+        statusPill.textContent = 'Hareket Halinde';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-forestDeep-100 text-forestDeep-700';
       } else {
-        pill.textContent = 'Sabit';
-        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+        statusPill.textContent = 'Sabit';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700';
       }
 
       document.getElementById('history-speed').textContent = !hasCoords ? '--' : `${Math.round(user.speedKmh || 0)} km/s`;
-      document.getElementById('history-distance-apart').textContent = isMe
-        ? 'Siz'
-        : hasCoords && me && !me.paused && typeof me.lat === 'number'
-          ? formatDistanceText(haversineMeters(me.lat, me.lng, user.lat, user.lng))
-          : '--';
       document.getElementById('history-total-walked').textContent = formatDistanceText(user.totalDistanceM || 0);
 
-      const toggleFamilyBtn = document.getElementById('btn-history-toggle-family');
-      toggleFamilyBtn.classList.toggle('hidden', isMe);
-      toggleFamilyBtn.textContent = inCircle ? 'Aile Çemberinden Çıkar' : 'Aile Çemberine Ekle';
-      document.getElementById('btn-history-remove-friend').classList.toggle('hidden', isMe);
+      if (isMe) {
+        document.getElementById('history-distance-apart').textContent = 'Siz';
+      } else if (hasCoords && me && !me.paused && typeof me.lat === 'number') {
+        document.getElementById('history-distance-apart').textContent = formatDistanceText(
+          haversineMeters(me.lat, me.lng, user.lat, user.lng)
+        );
+      } else {
+        document.getElementById('history-distance-apart').textContent = '--';
+      }
 
       const todayKey = getTodayDateKey();
-      const zoneEvs = (user.zoneEvents || []).filter((e) => e.dateKey === todayKey).map((e) => ({
-        kind: 'zone',
-        sortTime: e.timestamp,
-        lat: e.lat,
-        lng: e.lng,
-        title: `"${e.zoneName}" ${e.type === 'enter' ? 'Adresine Geldi' : 'Adresinden Ayrıldı'}`,
-        sub: `${e.addressText ? e.addressText + ' • ' : ''}Saat ${e.clockStr || formatHourMinute(e.timestamp)}`,
-        badge: e.clockStr || formatHourMinute(e.timestamp),
-        badgeTone: e.type === 'enter' ? 'bg-forestDeep-100 text-forestDeep-800' : 'bg-amber-100 text-amber-900'
-      }));
+      const todayZoneEvents = (user.zoneEvents || []).filter((e) => e.dateKey === todayKey);
+      const todayStops = (user.dwellStops || []).filter((s) => s.dateKey === todayKey && s.durationMin >= 2);
+      const totalRecordsCount = todayZoneEvents.length + todayStops.length;
 
-      const stopEvs = (user.dwellStops || []).filter((s) => s.dateKey === todayKey && s.durationMin >= 2).map((s, idx) => ({
-        kind: 'stop',
-        sortTime: s.endTime || s.startTime,
-        lat: s.lat,
-        lng: s.lng,
-        title: `Bekleme Noktası #${idx + 1}`,
-        sub: `Saat ${formatHourMinute(s.startTime)} - ${formatHourMinute(s.endTime)}`,
-        badge: `${formatDurationMinutes(s.durationMin)} durdu`,
-        badgeTone: 'bg-sky-100 text-sky-800'
-      }));
+      document.getElementById('history-stops-count').textContent = `${totalRecordsCount} Kayıt`;
 
-      const combined = [...zoneEvs, ...stopEvs].sort((a, b) => b.sortTime - a.sortTime);
-      document.getElementById('history-stops-count').textContent = `${combined.length} Kayıt`;
-
-      const timelineEl = document.getElementById('history-timeline-list');
-      if (combined.length === 0) {
-        timelineEl.innerHTML = `
-          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center">
-            <p class="text-xs font-bold text-slate-600">Bugün için henüz konum giriş/çıkış veya bekleme kaydı yok</p>
-            <p class="text-[11px] text-slate-400 mt-1">Kişi bir konumdan ayrıldığında/ulaştığında veya 2 dakikadan fazla durduğunda vaktiyle görünür.</p>
+      const timelineList = document.getElementById('history-timeline-list');
+      if (totalRecordsCount === 0) {
+        timelineList.innerHTML = `
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 text-center space-y-1">
+            <p class="text-xs font-bold text-slate-700">Bugün için henüz konum geçişi veya bekleme kaydı yok</p>
+            <p class="text-[11px] text-slate-500">Kayıtlı konumlardan ayrılış/varış saatleri ve bekleme süreleri burada kronolojik listelenir.</p>
           </div>
         `;
       } else {
-        timelineEl.innerHTML = combined.map((item) => `
-          <div data-stop-lat="${item.lat}" data-stop-lng="${item.lng}" class="history-stop-card bg-sky-50/70 hover:bg-sky-100/70 border border-sky-200/80 rounded-2xl p-3 flex items-center justify-between gap-2 cursor-pointer transition">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="w-2 h-2 rounded-full ${item.kind === 'zone' ? 'bg-forestDeep-600' : 'bg-sky-600'} shrink-0"></span>
-                <span class="text-xs font-extrabold text-slate-900">${escapeHtml(item.title)}</span>
-              </div>
-              <p class="font-mono text-[11px] font-semibold text-slate-600 mt-0.5 truncate">
-                ${escapeHtml(item.sub)}
-              </p>
-            </div>
-            <span class="px-2.5 py-1 rounded-xl ${item.badgeTone} font-mono text-xs font-extrabold shrink-0">
-              ${escapeHtml(item.badge)}
-            </span>
-          </div>
-        `).join('');
+        const mergedChronological = [
+          ...todayZoneEvents.map((ev) => ({
+            kind: 'zone',
+            sortTime: ev.timestamp,
+            ev
+          })),
+          ...todayStops.map((st) => ({
+            kind: 'stop',
+            sortTime: st.startTime,
+            st
+          }))
+        ].sort((a, b) => b.sortTime - a.sortTime);
 
-        timelineEl.querySelectorAll('.history-stop-card').forEach((el) => {
-          el.addEventListener('click', () => {
-            const lat = parseFloat(el.dataset.stopLat);
-            const lng = parseFloat(el.dataset.stopLng);
-            if (!isNaN(lat) && !isNaN(lng)) {
-              document.getElementById('modal-person-history').classList.add('hidden');
-              state.selectedDetailCode = null;
-              map.flyTo({ center: [lng, lat], zoom: 17, duration: 800 });
-            }
+        timelineList.innerHTML = mergedChronological.map((item) => {
+          if (item.kind === 'zone') {
+            const ev = item.ev;
+            const isEnter = ev.type === 'enter';
+            const badgeColor = isEnter
+              ? 'bg-forestDeep-100 text-forestDeep-800 border-forestDeep-200'
+              : 'bg-amber-100 text-amber-900 border-amber-200';
+            const titleAction = isEnter
+              ? `"${escapeHtml(ev.zoneName)}" konumuna ulaştı`
+              : `"${escapeHtml(ev.zoneName)}" konumundan ayrıldı`;
+            const addrLine = ev.addressText && ev.addressText !== ev.zoneName
+              ? `<p class="text-[11px] font-semibold text-slate-600 mt-0.5">${escapeHtml(ev.addressText)}</p>`
+              : '';
+            return `
+              <div class="bg-white border border-slate-200 rounded-2xl p-3 flex items-center justify-between gap-2.5 shadow-sm">
+                <div class="flex items-start gap-2.5 min-w-0">
+                  <span class="w-2.5 h-2.5 rounded-full mt-1.5 shrink-0 ${isEnter ? 'bg-forestDeep-600' : 'bg-amber-500'}"></span>
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="font-mono text-xs font-extrabold text-slate-900">${escapeHtml(ev.clockStr || formatHourMinute(ev.timestamp))}</span>
+                      <span class="px-2 py-0.5 rounded-lg border text-[11px] font-extrabold ${badgeColor}">${isEnter ? 'Konuma Giriş' : 'Konumdan Ayrılış'}</span>
+                    </div>
+                    <p class="text-xs font-extrabold text-slate-900 mt-1">${titleAction}</p>
+                    ${addrLine}
+                  </div>
+                </div>
+                <button data-jump-stop="${ev.lat},${ev.lng}" type="button" class="px-2.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 text-[11px] font-bold shrink-0">
+                  Haritada Gör
+                </button>
+              </div>
+            `;
+          } else {
+            const stop = item.st;
+            const startStr = formatHourMinute(stop.startTime);
+            const endStr = formatHourMinute(stop.endTime);
+            const durStr = formatDurationMinutes(stop.durationMin);
+            return `
+              <div class="bg-sky-50/60 border border-sky-100 rounded-2xl p-3 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${user.color || '#0284C7'};"></span>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span class="font-mono text-xs font-extrabold text-slate-900">${startStr} - ${endStr}</span>
+                      <span class="px-2 py-0.5 rounded-lg bg-white border border-sky-200 text-sky-700 text-[11px] font-extrabold">${durStr} bekledi</span>
+                    </div>
+                    <span class="font-mono text-[10px] text-slate-500 block mt-0.5">${stop.lat.toFixed(5)}, ${stop.lng.toFixed(5)}</span>
+                  </div>
+                </div>
+                <button data-jump-stop="${stop.lat},${stop.lng}" type="button" class="px-2.5 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-[11px] font-bold">
+                  Noktaya Git
+                </button>
+              </div>
+            `;
+          }
+        }).join('');
+
+        timelineList.querySelectorAll('[data-jump-stop]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const [lat, lng] = btn.dataset.jumpStop.split(',').map(Number);
+            document.getElementById('modal-person-history').classList.add('hidden');
+            map.flyTo({ center: [lng, lat], zoom: 18, duration: 850 });
           });
         });
       }
-    }
 
-    /* =========================================================================
-       15. BİLDİRİM TOAST SİSTEMİ
-       ========================================================================= */
-    function showToast(message, tone = 'sky') {
-      const container = document.getElementById('toast-container');
-      const toneStyles = {
-        sky: 'bg-slate-900/95 text-white border-sky-400/50',
-        emerald: 'bg-forestDeep-900/95 text-white border-emerald-400/50',
-        amber: 'bg-amber-950/95 text-amber-100 border-amber-400/50'
+      const famToggleBtn = document.getElementById('btn-history-toggle-family');
+      const removeBtn = document.getElementById('btn-history-remove-friend');
+
+      if (isMe) {
+        famToggleBtn.classList.add('hidden');
+        removeBtn.classList.add('hidden');
+      } else {
+        famToggleBtn.classList.remove('hidden');
+        removeBtn.classList.remove('hidden');
+        famToggleBtn.textContent = inCircle ? 'Aile Çemberinden Çıkar' : 'Aile Çemberine Ekle';
+        famToggleBtn.onclick = () => togglePersonInFamilyCircle(code);
+        removeBtn.onclick = () => {
+          removeTrackedPerson(code);
+          document.getElementById('modal-person-history').classList.add('hidden');
+        };
+      }
+
+      document.getElementById('btn-history-assign-zone').onclick = () => {
+        document.getElementById('modal-person-history').classList.add('hidden');
+        openZoneModalForPerson(code);
       };
-      const dotStyles = {
-        sky: 'bg-sky-400',
-        emerald: 'bg-emerald-400',
-        amber: 'bg-amber-400'
+
+      document.getElementById('btn-history-clear-this-person').onclick = () => {
+        document.getElementById('modal-person-history').classList.add('hidden');
+        openClearTrailsModalWithTarget(code);
       };
-
-      const toast = document.createElement('div');
-      toast.className = `animate-toast max-w-md w-full px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md flex items-center gap-2.5 pointer-events-auto ${toneStyles[tone] || toneStyles.sky}`;
-      toast.innerHTML = `
-        <span class="w-2.5 h-2.5 rounded-full shrink-0 ${dotStyles[tone] || dotStyles.sky}"></span>
-        <span class="text-xs font-bold leading-snug">${escapeHtml(message)}</span>
-      `;
-      container.appendChild(toast);
-
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transform = 'translateY(-10px)';
-        toast.style.transition = 'all 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 4200);
     }
 
-    /* =========================================================================
-       16. KULLANICI ETKİLEŞİMLERİ, SEÇİLİ KİŞİ İZ TEMİZLEME VE AYAR MODALLARI
-       ========================================================================= */
-    function updateSoundButtonsUI() {
-      document.getElementById('icon-sound-active').classList.toggle('hidden', !state.soundEnabled);
-      document.getElementById('icon-sound-muted').classList.toggle('hidden', state.soundEnabled);
-    }
-
-    document.getElementById('btn-header-sound').addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      updateSoundButtonsUI();
-      persistAccountState();
-      if (state.soundEnabled) playNotificationTone('enter', true);
-      showToast(state.soundEnabled ? 'Özel bildirim sesi açıldı' : 'Bildirim sesi kapatıldı', 'sky');
-    });
-
-    document.getElementById('btn-enable-system-notifs').addEventListener('click', () => {
-      requestSystemNotificationPermission();
-    });
-
-    document.getElementById('btn-install-pwa-app').addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            showToast('Orbis ana ekranınıza uygulama olarak kuruldu', 'emerald');
-          }
-          deferredInstallPrompt = null;
-          return;
-        } catch {}
-      }
-      document.getElementById('modal-install-pwa-guide').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-pwa-guide').addEventListener('click', () => {
-      document.getElementById('modal-install-pwa-guide').classList.add('hidden');
-    });
-    document.getElementById('btn-ok-pwa-guide').addEventListener('click', () => {
-      document.getElementById('modal-install-pwa-guide').classList.add('hidden');
-    });
-
-    function copyPersonalCode() {
-      navigator.clipboard?.writeText(state.personalCode).catch(() => {});
-      showToast(`Takip kodunuz kopyalandı: ${state.personalCode}`, 'sky');
-    }
-    document.getElementById('btn-header-code').addEventListener('click', copyPersonalCode);
-    document.getElementById('btn-copy-my-code').addEventListener('click', copyPersonalCode);
-
-    document.getElementById('btn-header-layer').addEventListener('click', () => {
-      const order = ['orbis_light', 'standard', 'satellite', 'topo'];
-      const next = order[(order.indexOf(state.activeLayer) + 1) % order.length];
-      setMapLayer(next);
-    });
-    document.querySelectorAll('.map-layer-btn').forEach((btn) => {
-      btn.addEventListener('click', () => setMapLayer(btn.dataset.mapLayer));
-    });
-
-    document.getElementById('btn-focus-me').addEventListener('click', () => {
-      if (state.isPaused) {
-        showToast('Konum paylaşımınız durdurulmuş durumda', 'amber');
-        return;
-      }
-      const me = state.usersByCode[state.personalCode];
-      if (me && typeof me.lat === 'number' && typeof me.lng === 'number') {
-        map.flyTo({ center: [me.lng, me.lat], zoom: 17, duration: 850 });
-      } else {
-        showToast('Gerçek GPS konumu bekleniyor...', 'amber');
-      }
-    });
-
-    document.getElementById('btn-fit-everyone').addEventListener('click', () => {
-      const validPoints = Object.values(state.usersByCode).filter(
-        (u) => !u.paused && !u.signedOut && typeof u.lat === 'number' && typeof u.lng === 'number'
-      );
-      if (validPoints.length === 0) {
-        showToast('Haritada görüntülenecek aktif konum bulunamadı', 'amber');
-        return;
-      }
-      if (validPoints.length === 1) {
-        map.flyTo({ center: [validPoints[0].lng, validPoints[0].lat], zoom: 16, duration: 850 });
-        return;
-      }
-      const bounds = new maplibregl.LngLatBounds();
-      validPoints.forEach((p) => bounds.extend([p.lng, p.lat]));
-      map.fitBounds(bounds, { padding: { top: 95, bottom: 260, left: 45, right: 45 }, maxZoom: 16, duration: 900 });
-    });
-
-    document.getElementById('btn-toggle-privacy').addEventListener('click', () => {
-      state.isPaused = !state.isPaused;
-      const btn = document.getElementById('btn-toggle-privacy');
-      const dot = document.getElementById('privacy-dot');
-      const text = document.getElementById('privacy-text');
-
-      if (state.isPaused) {
-        btn.className = 'px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
-        dot.className = 'w-2 h-2 rounded-full bg-amber-600';
-        text.textContent = 'Konum Gizli';
-        removeUserFromMap(state.personalCode);
-        showToast('Konum paylaşımı durduruldu; işaretiniz haritadan kaldırıldı', 'amber');
-      } else {
-        btn.className = 'px-3 py-1.5 rounded-xl bg-forestDeep-50 hover:bg-forestDeep-100 border border-forestDeep-600/30 text-forestDeep-700 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
-        dot.className = 'w-2 h-2 rounded-full bg-forestDeep-600';
-        text.textContent = 'Konum Açık';
-        pollGpsOnce();
-        showToast('Canlı konum paylaşımı yeniden başlatıldı', 'emerald');
-      }
-
-      updateMyTelemetryHeader();
-      syncMyProfileToCloud();
-      renderAllLists();
-    });
-
-    document.getElementById('btn-add-single-person').addEventListener('click', () => {
-      const input = document.getElementById('input-friend-code');
-      addPersonByCode(input.value);
-      input.value = '';
-    });
-
-    document.getElementById('btn-quick-battery-settings').addEventListener('click', () => {
-      if (!state.batteryPermissionGranted) {
-        document.getElementById('modal-battery-permission').classList.remove('hidden');
-      } else {
-        openAccountSettingsModal();
-      }
-    });
-
-    document.getElementById('btn-approve-battery-perm').addEventListener('click', async () => {
-      state.batteryPermissionGranted = true;
-      document.getElementById('modal-battery-permission').classList.add('hidden');
-      await initBatteryMonitor();
-      syncMyProfileToCloud();
-      renderAllLists();
-      showToast('Cihaz pil kullanım izni verildi', 'emerald');
-    });
-
-    document.getElementById('btn-deny-battery-perm').addEventListener('click', () => {
-      document.getElementById('modal-battery-permission').classList.add('hidden');
-    });
-
-    // Kişi Detay Modalı Kontrolü
-    document.getElementById('btn-close-history-modal').addEventListener('click', () => {
-      document.getElementById('modal-person-history').classList.add('hidden');
-      state.selectedDetailCode = null;
-    });
-
-    document.getElementById('btn-history-fly-to').addEventListener('click', () => {
-      const u = state.usersByCode[state.selectedDetailCode];
-      document.getElementById('modal-person-history').classList.add('hidden');
-      state.selectedDetailCode = null;
-      if (u && !u.paused && typeof u.lat === 'number') {
-        map.flyTo({ center: [u.lng, u.lat], zoom: 17, duration: 850 });
-      }
-    });
-
-    // Kişi detay kartından doğrudan o seçili kişinin izlerini temizleme onay penceresini açar
-    document.getElementById('btn-history-clear-this-person').addEventListener('click', () => {
-      const targetCode = state.selectedDetailCode || state.personalCode;
-      document.getElementById('modal-person-history').classList.add('hidden');
-      state.selectedDetailCode = null;
-      openClearTrailsConfirmationModal(targetCode);
-    });
-
-    document.getElementById('btn-history-toggle-family').addEventListener('click', () => {
-      if (!state.selectedDetailCode || state.selectedDetailCode === state.personalCode) return;
-      togglePersonInFamilyCircle(state.selectedDetailCode);
-    });
-
-    document.getElementById('btn-history-remove-friend').addEventListener('click', () => {
-      if (!state.selectedDetailCode || state.selectedDetailCode === state.personalCode) return;
-      const removedCode = state.selectedDetailCode;
-      removeTrackedPerson(removedCode);
-      document.getElementById('modal-person-history').classList.add('hidden');
-      state.selectedDetailCode = null;
-      showToast('Kişi listenizden çıkarıldı', 'sky');
-    });
-
-    // İZLERİ TEMİZLE: SADECE SEÇİLİ KİŞİNİN İZLERİ + MUTLAKA ONAY SORUSU
-    function openClearTrailsConfirmationModal(preselectedCode = null) {
-      const selectEl = document.getElementById('select-clear-trail-person');
-      const allPeople = Object.values(state.usersByCode);
-      selectEl.innerHTML = allPeople.map((u) => {
-        const label = u.code === state.personalCode ? `${u.name} (Ben - ${u.code})` : `${u.name} (${u.code})`;
+    function openClearTrailsModalWithTarget(defaultCode) {
+      const sel = document.getElementById('select-clear-trail-person');
+      const allUsers = Object.values(state.usersByCode);
+      sel.innerHTML = allUsers.map((u) => {
+        const label = u.code === state.personalCode ? `${u.name} (Siz)` : `${u.name} (${u.code})`;
         return `<option value="${escapeHtml(u.code)}">${escapeHtml(label)}</option>`;
       }).join('');
-
-      if (preselectedCode && state.usersByCode[preselectedCode]) {
-        selectEl.value = preselectedCode;
-      } else if (state.selectedDetailCode && state.usersByCode[state.selectedDetailCode]) {
-        selectEl.value = state.selectedDetailCode;
+      if (defaultCode && state.usersByCode[defaultCode]) {
+        sel.value = defaultCode;
       } else {
-        selectEl.value = state.personalCode;
+        sel.value = state.personalCode;
       }
-
       document.getElementById('modal-confirm-clear').classList.remove('hidden');
     }
 
-    document.getElementById('btn-request-clear-trails').addEventListener('click', () => {
-      openClearTrailsConfirmationModal();
-    });
+    function clearSelectedPersonTrailAndStops(targetCode) {
+      const user = state.usersByCode[targetCode];
+      if (!user) return;
 
-    document.getElementById('btn-cancel-clear-trails').addEventListener('click', () => {
-      document.getElementById('modal-confirm-clear').classList.add('hidden');
-    });
+      user.trail = [];
+      user.dwellStops = [];
+      user.zoneEvents = [];
+      user.totalDistanceM = 0;
 
-    document.getElementById('btn-confirm-clear-trails').addEventListener('click', () => {
-      const selectEl = document.getElementById('select-clear-trail-person');
-      const chosenCode = selectEl.value;
-      const targetUser = state.usersByCode[chosenCode];
-
-      if (targetUser) {
-        const hasCurrentCoords = typeof targetUser.lat === 'number' && typeof targetUser.lng === 'number';
-        targetUser.trail = hasCurrentCoords ? [{ lat: targetUser.lat, lng: targetUser.lng, time: Date.now() }] : [];
-        targetUser.dwellStops = [];
-        targetUser.zoneEvents = [];
-        targetUser.totalDistanceM = 0;
-
-        if (chosenCode === state.personalCode) {
-          activeDwellCandidate = null;
-          if (hasCurrentCoords) saveLastKnownGps(targetUser.lat, targetUser.lng, targetUser.trail, 0);
-          syncMyProfileToCloud();
+      if (targetCode === state.personalCode) {
+        activeDwellCandidate = null;
+        if (typeof user.lat === 'number' && typeof user.lng === 'number') {
+          saveLastKnownGps(user.lat, user.lng, [], 0);
         }
-        renderUserOnMap(targetUser, true);
-        refreshAllTrailPolylinesOnMap();
-        renderAllLists();
-        showToast(`Yalnızca "${targetUser.name}" adlı kişinin izleri ve bekleme kayıtları temizlendi`, 'sky');
+        syncMyProfileToCloud();
+      } else if (state.firebaseReady && state.db && state.auth?.currentUser) {
+        const remoteRef = doc(state.db, getCollectionPath('users'), targetCode);
+        updateDoc(remoteRef, {
+          trail: [],
+          dwellStops: [],
+          zoneEvents: [],
+          totalDistanceM: 0
+        }).catch(() => {});
       }
 
-      document.getElementById('modal-confirm-clear').classList.add('hidden');
-    });
+      renderUserOnMap(user, true);
+      refreshAllTrailPolylinesOnMap();
+      renderAllLists();
+      if (state.selectedDetailCode === targetCode) {
+        renderPersonHistoryModalContent(targetCode);
+      }
+      showToast(`${user.name} kişisinin rota izi ve geçmiş kayıtları temizlendi`, 'emerald');
+    }
 
-    // Konum İşaretleme (Yeşil Konum İşareti)
-    document.getElementById('btn-open-zone-modal').addEventListener('click', () => {
+    /* =========================================================================
+       15. KİŞİYE ÖZEL KONUM SEÇME (EV, İŞ, OKUL)
+       ========================================================================= */
+    function populateZoneOwnerSelect(selectedCode) {
+      const sel = document.getElementById('select-zone-owner-person');
+      const allUsers = Object.values(state.usersByCode);
+      sel.innerHTML = allUsers.map((u) => {
+        const label = u.code === state.personalCode ? `${u.name} (Siz)` : `${u.name} (${u.code})`;
+        return `<option value="${escapeHtml(u.code)}">${escapeHtml(label)}</option>`;
+      }).join('');
+      if (selectedCode && state.usersByCode[selectedCode]) {
+        sel.value = selectedCode;
+      } else {
+        sel.value = state.personalCode;
+      }
+    }
+
+    function openZoneModalForPerson(targetCode) {
+      populateZoneOwnerSelect(targetCode || state.personalCode);
       state.pendingZoneCoords = null;
+      const targetUser = state.usersByCode[document.getElementById('select-zone-owner-person').value];
+      document.getElementById('zone-coords-status').textContent = targetUser
+        ? `${targetUser.name} kişisinin konumu`
+        : 'Kişinin Konumu';
       document.getElementById('input-zone-name').value = '';
-      document.getElementById('zone-coords-status').textContent = 'Mevcut Konumunuz';
       document.getElementById('modal-create-zone').classList.remove('hidden');
-    });
+    }
 
-    document.getElementById('btn-close-zone-modal').addEventListener('click', () => {
-      document.getElementById('modal-create-zone').classList.add('hidden');
-    });
+    function openPinCustomizationModal() {
+      state.draftPinColor = state.userColor;
+      state.draftPinSymbol = state.userSymbol || 'initials';
+      renderPinCustomizationOptions();
+      updatePinLivePreview();
+      document.getElementById('modal-profile-settings').classList.remove('hidden');
+    }
 
-    document.querySelectorAll('.zone-preset-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.getElementById('input-zone-name').value = btn.dataset.zonePreset;
-      });
-    });
-
-    document.getElementById('btn-zone-my-gps').addEventListener('click', () => {
-      state.pendingZoneCoords = null;
-      document.getElementById('zone-coords-status').textContent = 'Mevcut Konumunuz';
-    });
-
-    document.getElementById('btn-zone-pick-on-map').addEventListener('click', () => {
-      document.getElementById('modal-create-zone').classList.add('hidden');
-      state.pickingZoneOnMap = true;
-      document.getElementById('geofence-pick-banner').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-cancel-pick-zone').addEventListener('click', () => {
-      state.pickingZoneOnMap = false;
-      document.getElementById('geofence-pick-banner').classList.add('hidden');
-      document.getElementById('modal-create-zone').classList.remove('hidden');
-    });
-
-    map.on('click', (e) => {
-      if (!state.pickingZoneOnMap) return;
-      state.pickingZoneOnMap = false;
-      state.pendingZoneCoords = { lat: e.lngLat.lat, lng: e.lngLat.lng };
-      document.getElementById('geofence-pick-banner').classList.add('hidden');
-      document.getElementById('zone-coords-status').textContent = `${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)}`;
-      document.getElementById('modal-create-zone').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-save-zone').addEventListener('click', async () => {
-      const nameInput = document.getElementById('input-zone-name');
-      const zoneName = nameInput.value.trim() || 'Kayıtlı Konum';
-
-      const me = state.usersByCode[state.personalCode];
-      const fallbackCenter = map.getCenter();
-      const targetCoords = state.pendingZoneCoords || (
-        me && typeof me.lat === 'number'
-          ? { lat: me.lat, lng: me.lng }
-          : { lat: fallbackCenter.lat, lng: fallbackCenter.lng }
-      );
-
-      const zoneId = 'zone_' + Date.now();
-      const resolvedAddr = await resolveReadableAddress(targetCoords.lat, targetCoords.lng, zoneName);
-      state.cachedAddressByZoneId[zoneId] = resolvedAddr;
-
-      const newZone = {
-        id: zoneId,
-        name: zoneName,
-        address: resolvedAddr,
-        lat: targetCoords.lat,
-        lng: targetCoords.lng,
-        radius: ZONE_TRIGGER_RADIUS_M
-      };
-
-      state.geofences[zoneId] = newZone;
-      if (me && typeof me.lat === 'number') {
-        state.zonePresence[`${state.personalCode}_${zoneId}`] =
-          haversineMeters(me.lat, me.lng, newZone.lat, newZone.lng) <= ZONE_TRIGGER_RADIUS_M;
-      }
-
-      renderZoneOnMap(newZone);
-      syncMyProfileToCloud();
-      renderZonesCompactList();
-      document.getElementById('modal-create-zone').classList.add('hidden');
-      showToast(`"${zoneName}" konumu haritada işaretlendi; ayrılış ve girişte detaylı bildirim gönderilecek`, 'emerald');
-    });
-
-    // İşaretçi Özelleştirme Modalı
-    function updatePinPreviewUI() {
+    function updatePinLivePreview() {
       const badge = document.getElementById('pin-live-preview-badge');
       const nameEl = document.getElementById('pin-live-preview-name');
       badge.style.backgroundColor = state.draftPinColor;
@@ -4728,337 +4609,104 @@
       if (state.draftPinSymbol !== 'initials' && CUSTOM_SYMBOLS[state.draftPinSymbol]) {
         badge.innerHTML = `<div class="w-6 h-6 text-white flex items-center justify-center">${CUSTOM_SYMBOLS[state.draftPinSymbol].svg}</div>`;
       } else {
-        badge.innerHTML = `<span class="text-sm font-extrabold text-white">${escapeHtml(getInitials(state.userName))}</span>`;
+        badge.innerHTML = `<span class="text-base font-extrabold text-white">${escapeHtml(getInitials(state.userName))}</span>`;
       }
-
-      document.querySelectorAll('.profile-color-btn').forEach((btn) => {
-        const active = btn.dataset.colorHex === state.draftPinColor;
-        btn.style.transform = active ? 'scale(1.14)' : 'scale(1)';
-        btn.style.boxShadow = active ? '0 0 0 2px #FFFFFF, 0 0 0 4px #0F172A' : 'none';
-      });
-
-      document.querySelectorAll('.profile-symbol-btn').forEach((btn) => {
-        const active = btn.dataset.symbolKey === state.draftPinSymbol;
-        btn.className = active
-          ? 'profile-symbol-btn py-2 px-2 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-900 flex flex-col items-center gap-1 text-[10px] font-extrabold transition'
-          : 'profile-symbol-btn py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex flex-col items-center gap-1 text-[10px] font-bold transition';
-      });
     }
 
-    document.getElementById('btn-open-profile-modal').addEventListener('click', () => {
-      state.draftPinColor = state.userColor;
-      state.draftPinSymbol = state.userSymbol;
-
+    function renderPinCustomizationOptions() {
       const colorContainer = document.getElementById('profile-color-options');
-      colorContainer.innerHTML = PIN_COLORS.map((hex) => `
-        <button type="button" data-color-hex="${hex}" class="profile-color-btn w-8 h-8 rounded-full transition" style="background-color: ${hex};"></button>
-      `).join('');
+      colorContainer.innerHTML = PIN_COLORS.map((hex) => {
+        const active = hex === state.draftPinColor;
+        return `
+          <button type="button" data-pick-color="${hex}" class="w-8 h-8 rounded-full border-2 transition ${active ? 'border-slate-900 scale-110 shadow-md' : 'border-white shadow-sm'}" style="background-color: ${hex};"></button>
+        `;
+      }).join('');
 
-      colorContainer.querySelectorAll('.profile-color-btn').forEach((btn) => {
+      colorContainer.querySelectorAll('[data-pick-color]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.draftPinColor = btn.dataset.colorHex;
-          updatePinPreviewUI();
+          state.draftPinColor = btn.dataset.pickColor;
+          renderPinCustomizationOptions();
+          updatePinLivePreview();
         });
       });
 
       const symContainer = document.getElementById('profile-symbol-options');
-      symContainer.innerHTML = Object.entries(CUSTOM_SYMBOLS).map(([key, info]) => `
-        <button type="button" data-symbol-key="${key}" class="profile-symbol-btn">
-          <div class="w-4 h-4 flex items-center justify-center">${info.svg}</div>
-          <span>${info.label}</span>
-        </button>
-      `).join('');
+      symContainer.innerHTML = Object.entries(CUSTOM_SYMBOLS).map(([key, item]) => {
+        const active = key === state.draftPinSymbol;
+        return `
+          <button type="button" data-pick-symbol="${key}" class="py-2 px-1.5 rounded-xl border text-[11px] font-bold flex flex-col items-center justify-center gap-1 transition ${
+            active
+              ? 'bg-sky-600 text-white border-sky-600 shadow-sm'
+              : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50'
+          }">
+            ${item.svg}
+            <span>${item.label}</span>
+          </button>
+        `;
+      }).join('');
 
-      symContainer.querySelectorAll('.profile-symbol-btn').forEach((btn) => {
+      symContainer.querySelectorAll('[data-pick-symbol]').forEach((btn) => {
         btn.addEventListener('click', () => {
-          state.draftPinSymbol = btn.dataset.symbolKey;
-          updatePinPreviewUI();
+          state.draftPinSymbol = btn.dataset.pickSymbol;
+          renderPinCustomizationOptions();
+          updatePinLivePreview();
         });
       });
-
-      updatePinPreviewUI();
-      document.getElementById('modal-profile-settings').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-profile-modal').addEventListener('click', () => {
-      document.getElementById('modal-profile-settings').classList.add('hidden');
-    });
-
-    document.getElementById('btn-save-profile-settings').addEventListener('click', () => {
-      state.userColor = state.draftPinColor;
-      state.userSymbol = state.draftPinSymbol;
-
-      const me = state.usersByCode[state.personalCode];
-      if (me) {
-        me.color = state.userColor;
-        me.symbol = state.userSymbol;
-        renderUserOnMap(me, true);
-      }
-
-      syncMyProfileToCloud();
-      renderAllLists();
-      document.getElementById('modal-profile-settings').classList.add('hidden');
-      showToast('Konum işaretçisi rengi ve sembolü güncellendi', 'sky');
-    });
-
-    // Hesap, Bildirim Sesi ve Pil Ayarları Modalı
-    function openAccountSettingsModal() {
-      document.getElementById('settings-username').value = state.username;
-      document.getElementById('settings-display-name').value = state.userName;
-      document.getElementById('settings-new-password').value = '';
-      document.getElementById('settings-error-msg').classList.add('hidden');
-      updateBatteryUI();
-      updateNotificationSettingsUI();
-      document.getElementById('modal-account-settings').classList.remove('hidden');
     }
-
-    document.getElementById('btn-open-settings-modal').addEventListener('click', openAccountSettingsModal);
-
-    document.getElementById('btn-close-settings-modal').addEventListener('click', () => {
-      document.getElementById('modal-account-settings').classList.add('hidden');
-    });
-
-    document.getElementById('btn-request-os-notif-in-settings').addEventListener('click', () => {
-      requestSystemNotificationPermission();
-    });
-
-    document.querySelectorAll('.sound-preset-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        state.soundPreset = btn.dataset.soundPreset;
-        persistAccountState();
-        updateNotificationSettingsUI();
-        playNotificationTone('enter', true);
-      });
-    });
-
-    document.getElementById('btn-test-custom-sound').addEventListener('click', () => {
-      playNotificationTone('enter', true);
-      showToast('Özel Orbis bildirim sesi çalındı', 'sky');
-    });
-
-    document.getElementById('btn-toggle-notif-master').addEventListener('click', () => {
-      state.notifMasterEnabled = !state.notifMasterEnabled;
-      updateNotificationSettingsUI();
-      syncMyProfileToCloud();
-      showToast(state.notifMasterEnabled ? 'Konum bildirimleri açıldı' : 'Konum bildirimleri kapatıldı', 'sky');
-    });
-
-    document.getElementById('btn-toggle-notif-self').addEventListener('click', () => {
-      state.notifToSelfEnabled = !state.notifToSelfEnabled;
-      updateNotificationSettingsUI();
-      syncMyProfileToCloud();
-    });
-
-    document.getElementById('btn-toggle-notif-peer').addEventListener('click', () => {
-      state.notifToPeerEnabled = !state.notifToPeerEnabled;
-      updateNotificationSettingsUI();
-      syncMyProfileToCloud();
-    });
-
-    document.getElementById('btn-toggle-battery-permission').addEventListener('click', async () => {
-      if (state.batteryPermissionGranted) {
-        state.batteryPermissionGranted = false;
-        state.batteryLevel = null;
-        state.batteryCharging = false;
-        updateBatteryUI();
-        syncMyProfileToCloud();
-        renderAllLists();
-        showToast('Cihaz pil durumu paylaşımı kapatıldı', 'amber');
-      } else {
-        document.getElementById('modal-battery-permission').classList.remove('hidden');
-      }
-    });
-
-    document.getElementById('ios-battery-range').addEventListener('input', (e) => {
-      state.manualFallbackBatteryLevel = parseInt(e.target.value, 10) || 85;
-      applyFallbackBatteryState();
-      syncMyProfileToCloud();
-      renderAllLists();
-    });
-
-    document.getElementById('ios-battery-charging-chk').addEventListener('change', (e) => {
-      state.manualFallbackBatteryCharging = Boolean(e.target.checked);
-      applyFallbackBatteryState();
-      syncMyProfileToCloud();
-      renderAllLists();
-    });
-
-    async function commitAccountSettingsChanges(newUsername, newDisplayName, newPwd) {
-      const oldUsername = state.username;
-      const accounts = loadAccountsMap();
-
-      if (newUsername !== oldUsername) {
-        delete accounts[oldUsername];
-        if (state.firebaseReady && state.db && state.auth?.currentUser) {
-          deleteDoc(doc(state.db, getCollectionPath('accounts'), oldUsername)).catch(() => {});
-        }
-      }
-
-      state.username = newUsername;
-      state.userName = newDisplayName || newUsername;
-      if (newPwd) {
-        state.passwordHash = hashPassword(newPwd);
-      }
-
-      saveActiveSessionUsername(state.username);
-      persistAccountState();
-
-      const me = state.usersByCode[state.personalCode];
-      if (me) {
-        me.name = state.userName;
-        renderUserOnMap(me, true);
-      }
-
-      syncMyProfileToCloud();
-      renderAllLists();
-      document.getElementById('modal-confirm-password').classList.add('hidden');
-      document.getElementById('modal-account-settings').classList.add('hidden');
-      showToast('Hesap ve bildirim ayarlarınız kaydedildi', 'emerald');
-    }
-
-    document.getElementById('btn-save-account-settings').addEventListener('click', async () => {
-      const errEl = document.getElementById('settings-error-msg');
-      errEl.classList.add('hidden');
-
-      const newUsername = document.getElementById('settings-username').value.trim().toLowerCase();
-      const newDisplayName = document.getElementById('settings-display-name').value.trim();
-      const newPwd = document.getElementById('settings-new-password').value;
-
-      if (!newUsername || newUsername.length < 3) {
-        errEl.textContent = 'Kullanıcı adı en az 3 karakter olmalıdır.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      if (newUsername !== state.username) {
-        const localAccounts = loadAccountsMap();
-        const cloudTaken = await fetchCloudAccount(newUsername);
-        if (localAccounts[newUsername] || cloudTaken) {
-          errEl.textContent = 'Bu kullanıcı adı başka bir hesap tarafından kullanılıyor.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-      }
-
-      if (newPwd) {
-        const policyError = validatePasswordPolicy(newPwd);
-        if (policyError) {
-          errEl.textContent = policyError;
-          errEl.classList.remove('hidden');
-          return;
-        }
-        state.pendingAccountSavePayload = { newUsername, newDisplayName, newPwd };
-        document.getElementById('modal-confirm-password').classList.remove('hidden');
-        return;
-      }
-
-      await commitAccountSettingsChanges(newUsername, newDisplayName, '');
-    });
-
-    document.getElementById('btn-cancel-pwd-change').addEventListener('click', () => {
-      state.pendingAccountSavePayload = null;
-      document.getElementById('modal-confirm-password').classList.add('hidden');
-    });
-
-    document.getElementById('btn-confirm-pwd-change').addEventListener('click', async () => {
-      if (!state.pendingAccountSavePayload) return;
-      const { newUsername, newDisplayName, newPwd } = state.pendingAccountSavePayload;
-      state.pendingAccountSavePayload = null;
-      await commitAccountSettingsChanges(newUsername, newDisplayName, newPwd);
-    });
-
-    // Hesabı Kalıcı Silme İşlemleri
-    document.getElementById('btn-open-delete-account-modal').addEventListener('click', () => {
-      document.getElementById('delete-account-password').value = '';
-      document.getElementById('delete-account-error').classList.add('hidden');
-      document.getElementById('modal-confirm-delete-account').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-cancel-delete-account').addEventListener('click', () => {
-      document.getElementById('modal-confirm-delete-account').classList.add('hidden');
-    });
-
-    document.getElementById('btn-confirm-delete-account').addEventListener('click', async () => {
-      const pwdVal = document.getElementById('delete-account-password').value;
-      const errEl = document.getElementById('delete-account-error');
-      errEl.classList.add('hidden');
-
-      if (!pwdVal || hashPassword(pwdVal) !== state.passwordHash) {
-        errEl.textContent = 'Şifre hatalı. Hesabı silmek için doğru şifrenizi girin.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-
-      const delCode = state.personalCode;
-      const delUsername = state.username;
-
-      if (state.firebaseReady && state.db && state.auth?.currentUser) {
-        try {
-          await deleteDoc(doc(state.db, getCollectionPath('users'), delCode));
-        } catch {}
-        try {
-          await deleteDoc(doc(state.db, getCollectionPath('accounts'), delUsername));
-        } catch {}
-      }
-
-      const accounts = loadAccountsMap();
-      delete accounts[delUsername];
-      saveAccountsMap(accounts);
-      try { localStorage.removeItem(LAST_KNOWN_GPS_KEY); } catch {}
-
-      document.getElementById('modal-confirm-delete-account').classList.add('hidden');
-      document.getElementById('modal-account-settings').classList.add('hidden');
-      performCompleteSignOut(true);
-    });
 
     /* =========================================================================
-       17. GİRİŞ / KAYIT VE ÇIKIŞ İŞLEMLERİ
+       16. KULLANICI GİRİŞ / KAYIT VE AYARLAR KAYIT MOTORU
        ========================================================================= */
     function switchAuthTab(mode) {
       state.authMode = mode;
-      const tabLogin = document.getElementById('tab-login');
-      const tabRegister = document.getElementById('tab-register');
+      const loginTab = document.getElementById('tab-login');
+      const regTab = document.getElementById('tab-register');
       const nameGroup = document.getElementById('auth-name-group');
       const pwdHint = document.getElementById('auth-pwd-hint');
       const submitBtn = document.getElementById('auth-submit-btn');
-      const errEl = document.getElementById('auth-error-msg');
-      errEl.classList.add('hidden');
+      const pwdInput = document.getElementById('auth-password');
+      const errBox = document.getElementById('auth-error-msg');
+      errBox.classList.add('hidden');
 
       if (mode === 'login') {
-        tabLogin.className = 'py-2 rounded-xl text-xs font-extrabold bg-sky-600 text-white shadow-sm transition';
-        tabRegister.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+        loginTab.className = 'py-2 rounded-xl text-xs font-extrabold bg-sky-600 text-white shadow-sm transition';
+        regTab.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
         nameGroup.classList.add('hidden');
         pwdHint.classList.add('hidden');
         submitBtn.textContent = 'Giriş Yap';
+        pwdInput.setAttribute('autocomplete', 'current-password');
       } else {
-        tabRegister.className = 'py-2 rounded-xl text-xs font-extrabold bg-forestDeep-600 text-white shadow-sm transition';
-        tabLogin.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
+        regTab.className = 'py-2 rounded-xl text-xs font-extrabold bg-sky-600 text-white shadow-sm transition';
+        loginTab.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
         nameGroup.classList.remove('hidden');
         pwdHint.classList.remove('hidden');
         submitBtn.textContent = 'Hesap Oluştur ve Başla';
+        pwdInput.setAttribute('autocomplete', 'new-password');
       }
     }
 
-    document.getElementById('tab-login').addEventListener('click', () => switchAuthTab('login'));
-    document.getElementById('tab-register').addEventListener('click', () => switchAuthTab('register'));
+    function launchAuthenticatedSession(acc) {
+      applyAccountToState(acc);
+      saveActiveSessionUsername(acc.username);
 
-    function enterAuthenticatedApp() {
-      document.documentElement.classList.add('orbis-authed-boot');
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
 
       document.getElementById('header-personal-code').textContent = state.personalCode;
       document.getElementById('sheet-personal-code').textContent = state.personalCode;
 
-      updateSoundButtonsUI();
       updateBatteryUI();
       updateNotificationSettingsUI();
-
+      updatePwaInstallBannerVisibility();
       setMapLayer(state.activeLayer);
+      map.resize();
+      applySheetPreset('half');
+
       Object.values(state.geofences).forEach((z) => renderZoneOnMap(z));
 
-      startRealGpsTracking();
       initBatteryMonitor();
+      startRealGpsTracking();
+      renderAllLists();
 
       if (state.firebaseReady) {
         syncMyProfileToCloud();
@@ -5066,22 +4714,25 @@
         getAllVisibleCodes().forEach((code) => subscribeToTrackedPerson(code));
       }
 
-      renderAllLists();
-      setTimeout(() => map.resize(), 120);
+      if ('Notification' in window && Notification.permission === 'default') {
+        setTimeout(() => {
+          requestSystemNotificationPermission();
+        }, 1200);
+      }
     }
 
-    function performCompleteSignOut(wasDeleted = false) {
-      if (!wasDeleted && state.firebaseReady && state.db && state.auth?.currentUser && state.personalCode) {
-        const userDocRef = doc(state.db, getCollectionPath('users'), state.personalCode);
-        setDoc(userDocRef, {
-          paused: true,
-          online: false,
+    function signOutFromCurrentAccount() {
+      const me = state.usersByCode[state.personalCode];
+      if (state.firebaseReady && state.db && state.auth?.currentUser && state.personalCode) {
+        const myRef = doc(state.db, getCollectionPath('users'), state.personalCode);
+        setDoc(myRef, {
           signedOut: true,
+          online: false,
           lat: null,
           lng: null,
           speedKmh: 0,
-          trail: [],
-          updatedAt: Date.now()
+          updatedAt: Date.now(),
+          trail: []
         }, { merge: true }).catch(() => {});
       }
 
@@ -5107,78 +4758,111 @@
       state.userUnsubscribers = {};
 
       clearAllMapEntities();
+      saveActiveSessionUsername(null);
       state.authenticated = false;
+      state.username = '';
       state.usersByCode = {};
       state.geofences = {};
-      state.zonePresence = {};
+      state.incomingRequests = [];
       state.hasRealGpsFix = false;
       initialMapCentered = false;
-      saveActiveSessionUsername(null);
+      if (me) me.trail = [];
 
+      document.getElementById('modal-confirm-logout').classList.add('hidden');
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('auth-password').value = '';
       switchAuthTab('login');
-      showToast(wasDeleted ? 'Hesabınız kalıcı olarak silindi' : 'Hesaptan çıkış yapıldı; canlı konum durduruldu', 'sky');
     }
 
-    document.getElementById('btn-logout-account').addEventListener('click', () => {
-      document.getElementById('modal-confirm-logout').classList.remove('hidden');
-    });
+    async function permanentlyDeleteCurrentAccount(enteredPassword) {
+      const errEl = document.getElementById('delete-account-error');
+      if (!enteredPassword) {
+        errEl.textContent = 'Lütfen mevcut şifrenizi girin.';
+        errEl.classList.remove('hidden');
+        return;
+      }
 
-    document.getElementById('btn-cancel-logout').addEventListener('click', () => {
-      document.getElementById('modal-confirm-logout').classList.add('hidden');
-    });
+      if (hashPassword(enteredPassword) !== state.passwordHash) {
+        errEl.textContent = 'Girdiğiniz şifre hatalı.';
+        errEl.classList.remove('hidden');
+        return;
+      }
 
-    document.getElementById('btn-confirm-logout').addEventListener('click', () => {
-      document.getElementById('modal-confirm-logout').classList.add('hidden');
-      performCompleteSignOut(false);
-    });
+      const targetUsername = state.username;
+      const targetCode = state.personalCode;
+
+      if (state.firebaseReady && state.db && state.auth?.currentUser) {
+        try {
+          const userRef = doc(state.db, getCollectionPath('users'), targetCode);
+          await setDoc(userRef, {
+            deleted: true,
+            signedOut: true,
+            online: false,
+            lat: null,
+            lng: null,
+            trail: [],
+            updatedAt: Date.now()
+          }, { merge: true }).catch(() => {});
+          await deleteDoc(userRef).catch(() => {});
+          await deleteDoc(doc(state.db, getCollectionPath('accounts'), targetUsername)).catch(() => {});
+        } catch {}
+      }
+
+      const accounts = loadAccountsMap();
+      delete accounts[targetUsername];
+      saveAccountsMap(accounts);
+
+      document.getElementById('modal-confirm-delete-account').classList.add('hidden');
+      document.getElementById('modal-account-settings').classList.add('hidden');
+      signOutFromCurrentAccount();
+      showToast('Hesabınız ve konum işaretiniz kalıcı olarak silindi', 'sky');
+    }
+
+    document.getElementById('tab-login').addEventListener('click', () => switchAuthTab('login'));
+    document.getElementById('tab-register').addEventListener('click', () => switchAuthTab('register'));
 
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const errEl = document.getElementById('auth-error-msg');
-      errEl.classList.add('hidden');
+      const rawUser = document.getElementById('auth-username').value.trim().toLowerCase();
+      const rawPwd = document.getElementById('auth-password').value;
+      const rawDisplay = document.getElementById('auth-display-name').value.trim();
+      const errBox = document.getElementById('auth-error-msg');
+      errBox.classList.add('hidden');
 
-      const usernameRaw = document.getElementById('auth-username').value.trim().toLowerCase();
-      const passwordRaw = document.getElementById('auth-password').value;
-      const displayNameRaw = document.getElementById('auth-display-name').value.trim();
-
-      if (!usernameRaw || usernameRaw.length < 3) {
-        errEl.textContent = 'Kullanıcı adı en az 3 karakter olmalıdır.';
-        errEl.classList.remove('hidden');
+      if (!rawUser || rawUser.length < 3) {
+        errBox.textContent = 'Kullanıcı adı en az 3 karakter olmalıdır.';
+        errBox.classList.remove('hidden');
         return;
       }
 
       const accounts = loadAccountsMap();
 
       if (state.authMode === 'register') {
-        const policyError = validatePasswordPolicy(passwordRaw);
-        if (policyError) {
-          errEl.textContent = policyError;
-          errEl.classList.remove('hidden');
+        const pwdError = validatePasswordPolicy(rawPwd);
+        if (pwdError) {
+          errBox.textContent = pwdError;
+          errBox.classList.remove('hidden');
           return;
         }
 
-        const cloudExisting = await fetchCloudAccount(usernameRaw);
-        if (accounts[usernameRaw] || cloudExisting) {
-          errEl.textContent = 'Bu kullanıcı adı zaten kayıtlı. Lütfen "Giriş Yap" sekmesini kullanın.';
-          errEl.classList.remove('hidden');
+        const cloudExisting = await fetchCloudAccount(rawUser);
+        if (accounts[rawUser] || cloudExisting) {
+          errBox.textContent = 'Bu kullanıcı adı zaten alınmış. Giriş yapmayı deneyin.';
+          errBox.classList.remove('hidden');
           return;
         }
 
         const uniqueCode = await generateUniquePersonalCode();
-        const newAccount = {
-          username: usernameRaw,
-          passwordHash: hashPassword(passwordRaw),
-          userId: state.userId,
+        const newAcc = {
+          username: rawUser,
+          passwordHash: hashPassword(rawPwd),
+          userId: state.auth?.currentUser?.uid || ('usr_' + Math.random().toString(36).substring(2, 10)),
           personalCode: uniqueCode,
-          userName: displayNameRaw || usernameRaw,
+          userName: rawDisplay || rawUser,
           userColor: '#0284C7',
           userSymbol: 'initials',
           batteryPermissionGranted: true,
-          manualFallbackBatteryLevel: 85,
-          manualFallbackBatteryCharging: false,
           notifMasterEnabled: true,
           notifToSelfEnabled: true,
           notifToPeerEnabled: true,
@@ -5190,56 +4874,541 @@
           customCircles: [
             { id: DEFAULT_FAMILY_CIRCLE_ID, name: 'Ortak Aile Çemberi', isSharedCircle: true, members: [] }
           ],
+          incomingRequests: [],
           geofences: {},
           createdAt: Date.now()
         };
-        accounts[usernameRaw] = newAccount;
+        accounts[rawUser] = newAcc;
         saveAccountsMap(accounts);
-        await saveCloudAccount(newAccount);
-        saveActiveSessionUsername(usernameRaw);
-        applyAccountToState(newAccount);
-        enterAuthenticatedApp();
-        showToast(`Hoş geldiniz ${state.userName}! Takip kodunuz: ${state.personalCode}`, 'emerald');
+        await saveCloudAccount(newAcc);
+        launchAuthenticatedSession(newAcc);
       } else {
-        let existing = accounts[usernameRaw];
+        let existing = accounts[rawUser];
         if (!existing) {
-          existing = await fetchCloudAccount(usernameRaw);
-          if (existing) {
-            accounts[usernameRaw] = existing;
+          const cloudAcc = await fetchCloudAccount(rawUser);
+          if (cloudAcc) {
+            existing = cloudAcc;
+            accounts[rawUser] = cloudAcc;
             saveAccountsMap(accounts);
           }
         }
+
         if (!existing) {
-          errEl.textContent = 'Bu kullanıcı adına ait hesap bulunamadı. Önce "Kayıt Ol" ile hesap oluşturun.';
-          errEl.classList.remove('hidden');
+          errBox.textContent = 'Kullanıcı bulunamadı. Yeni hesap oluşturmak için Kayıt Ol sekmesini seçin.';
+          errBox.classList.remove('hidden');
           return;
         }
-        if (existing.passwordHash !== hashPassword(passwordRaw)) {
-          errEl.textContent = 'Girdiğiniz şifre hatalı. Lütfen tekrar deneyin.';
-          errEl.classList.remove('hidden');
+        if (existing.passwordHash !== hashPassword(rawPwd)) {
+          errBox.textContent = 'Şifre hatalı. Lütfen tekrar kontrol edin.';
+          errBox.classList.remove('hidden');
           return;
         }
-        saveActiveSessionUsername(usernameRaw);
-        applyAccountToState(existing);
-        enterAuthenticatedApp();
-        showToast(`Tekrar hoş geldiniz ${state.userName}`, 'sky');
+        launchAuthenticatedSession(existing);
       }
     });
 
     /* =========================================================================
-       18. BAŞLATMA: KAYITLI OTURUM VARSA ANINDA HARİTAYI AÇAR
+       17. BUTON ETKİLEŞİMLERİ
+       ========================================================================= */
+    function showToast(message, tone = 'sky') {
+      const container = document.getElementById('toast-container');
+      const toneStyles = {
+        sky: 'bg-slate-900/95 text-white border-sky-400/40',
+        emerald: 'bg-forestDeep-900/95 text-white border-emerald-400/40',
+        amber: 'bg-amber-950/95 text-amber-100 border-amber-400/40'
+      };
+      const el = document.createElement('div');
+      el.className = `animate-toast px-4 py-2.5 rounded-2xl border shadow-xl text-xs font-bold max-w-sm text-center ${toneStyles[tone] || toneStyles.sky}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 3600);
+    }
+
+    document.getElementById('btn-install-pwa-app').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice.outcome === 'accepted') {
+          try { localStorage.setItem(PWA_INSTALLED_KEY, '1'); } catch {}
+          updatePwaInstallBannerVisibility();
+          showToast('Orbis ana ekranınıza uygulama olarak kuruluyor...', 'emerald');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        document.getElementById('modal-install-pwa-guide').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btn-close-pwa-guide').addEventListener('click', () => {
+      document.getElementById('modal-install-pwa-guide').classList.add('hidden');
+    });
+
+    document.getElementById('btn-ok-pwa-guide').addEventListener('click', () => {
+      document.getElementById('modal-install-pwa-guide').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.map-layer-btn').forEach((btn) => {
+      btn.addEventListener('click', () => setMapLayer(btn.dataset.mapLayer));
+    });
+
+    document.getElementById('btn-header-layer').addEventListener('click', () => {
+      const order = ['orbis_light', 'standard', 'satellite'];
+      const next = order[(order.indexOf(state.activeLayer) + 1) % order.length];
+      setMapLayer(next);
+    });
+
+    document.getElementById('btn-header-sound').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      persistAccountState();
+      document.getElementById('icon-sound-active').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('icon-sound-muted').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playNotificationTone('enter', true);
+      showToast(state.soundEnabled ? 'Uyarı sesleri açık' : 'Uyarı sesleri sessize alındı', 'sky');
+    });
+
+    function copyPersonalCode() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(state.personalCode).catch(() => {});
+      }
+      showToast(`Takip kodunuz kopyalandı: ${state.personalCode}`, 'emerald');
+    }
+    document.getElementById('btn-header-code').addEventListener('click', copyPersonalCode);
+    document.getElementById('btn-copy-my-code').addEventListener('click', copyPersonalCode);
+
+    document.getElementById('btn-focus-me').addEventListener('click', () => {
+      const me = state.usersByCode[state.personalCode];
+      if (!me || me.lat === null) {
+        showToast('Konumunuz henüz alınmadı', 'amber');
+        return;
+      }
+      if (me.paused) {
+        showToast('Konumunuz şu an duraklatılmış', 'amber');
+        return;
+      }
+      map.flyTo({ center: [me.lng, me.lat], zoom: 17, duration: 850 });
+    });
+
+    document.getElementById('btn-fit-everyone').addEventListener('click', () => {
+      const coords = Object.values(state.usersByCode)
+        .filter((u) => !u.paused && !u.signedOut && typeof u.lat === 'number' && typeof u.lng === 'number')
+        .map((u) => [u.lng, u.lat]);
+
+      if (coords.length === 0) {
+        showToast('Haritada aktif konum bulunmuyor', 'amber');
+        return;
+      }
+      if (coords.length === 1) {
+        map.flyTo({ center: coords[0], zoom: 16, duration: 850 });
+        return;
+      }
+      const bounds = new maplibregl.LngLatBounds(coords[0], coords[0]);
+      coords.forEach((c) => bounds.extend(c));
+      map.fitBounds(bounds, { padding: { top: 90, bottom: 260, left: 45, right: 45 }, maxZoom: 16, duration: 850 });
+    });
+
+    document.getElementById('btn-toggle-privacy').addEventListener('click', () => {
+      state.isPaused = !state.isPaused;
+      const btn = document.getElementById('btn-toggle-privacy');
+      const dot = document.getElementById('privacy-dot');
+      const txt = document.getElementById('privacy-text');
+
+      if (state.isPaused) {
+        btn.className = 'px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-800 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        txt.textContent = 'Duraklatıldı';
+        showToast('Konum paylaşımınız duraklatıldı ve haritadan gizlendi', 'amber');
+      } else {
+        btn.className = 'px-3 py-1.5 rounded-xl bg-forestDeep-50 hover:bg-forestDeep-100 border border-forestDeep-600/30 text-forestDeep-700 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-forestDeep-600';
+        txt.textContent = 'Konum Açık';
+        pollGpsOnce();
+        showToast('Canlı konum paylaşımınız yeniden aktif', 'emerald');
+      }
+      updateMyTelemetryHeader();
+      syncMyProfileToCloud();
+      renderAllLists();
+    });
+
+    document.getElementById('btn-add-single-person').addEventListener('click', () => {
+      const input = document.getElementById('input-friend-code');
+      addPersonByCode(input.value);
+      input.value = '';
+    });
+
+    document.getElementById('input-friend-code').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addPersonByCode(e.target.value);
+        e.target.value = '';
+      }
+    });
+
+    /* Cihaz Pil İzni Butonları */
+    document.getElementById('btn-quick-battery-settings').addEventListener('click', () => {
+      document.getElementById('modal-battery-permission').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-toggle-battery-permission').addEventListener('click', () => {
+      if (state.batteryPermissionGranted) {
+        state.batteryPermissionGranted = false;
+        state.batteryLevel = null;
+        state.batteryCharging = false;
+        updateBatteryUI();
+        syncMyProfileToCloud();
+        renderAllLists();
+        showToast('Cihaz pil okuma izni kapatıldı', 'sky');
+      } else {
+        document.getElementById('modal-battery-permission').classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('btn-deny-battery-perm').addEventListener('click', () => {
+      document.getElementById('modal-battery-permission').classList.add('hidden');
+    });
+
+    document.getElementById('btn-approve-battery-perm').addEventListener('click', async () => {
+      state.batteryPermissionGranted = true;
+      document.getElementById('modal-battery-permission').classList.add('hidden');
+      await initBatteryMonitor();
+      syncMyProfileToCloud();
+      renderAllLists();
+      showToast('Cihaz pil izni onaylandı; anlık şarjınız okunuyor', 'emerald');
+    });
+
+    /* Kişiye Göre Konum İşaretleme (Ev, İş, Okul) */
+    document.getElementById('btn-open-zone-modal').addEventListener('click', () => {
+      openZoneModalForPerson(state.personalCode);
+    });
+
+    document.getElementById('select-zone-owner-person').addEventListener('change', (e) => {
+      if (!state.pendingZoneCoords) {
+        const u = state.usersByCode[e.target.value];
+        document.getElementById('zone-coords-status').textContent = u
+          ? `${u.name} kişisinin konumu`
+          : 'Kişinin Konumu';
+      }
+    });
+
+    document.getElementById('btn-close-zone-modal').addEventListener('click', () => {
+      document.getElementById('modal-create-zone').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.zone-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.getElementById('input-zone-name').value = btn.dataset.zonePreset;
+      });
+    });
+
+    document.getElementById('btn-zone-person-gps').addEventListener('click', () => {
+      state.pendingZoneCoords = null;
+      const targetCode = document.getElementById('select-zone-owner-person').value || state.personalCode;
+      const u = state.usersByCode[targetCode];
+      document.getElementById('zone-coords-status').textContent = u
+        ? `${u.name} kişisinin anlık konumu`
+        : 'Kişinin Konumu';
+    });
+
+    document.getElementById('btn-zone-pick-on-map').addEventListener('click', () => {
+      document.getElementById('modal-create-zone').classList.add('hidden');
+      state.pickingZoneOnMap = true;
+      document.getElementById('geofence-pick-banner').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-cancel-pick-zone').addEventListener('click', () => {
+      state.pickingZoneOnMap = false;
+      document.getElementById('geofence-pick-banner').classList.add('hidden');
+    });
+
+    map.on('click', (e) => {
+      if (!state.pickingZoneOnMap) return;
+      state.pickingZoneOnMap = false;
+      document.getElementById('geofence-pick-banner').classList.add('hidden');
+      state.pendingZoneCoords = { lat: e.lngLat.lat, lng: e.lngLat.lng };
+      document.getElementById('zone-coords-status').textContent = `${e.lngLat.lat.toFixed(5)}, ${e.lngLat.lng.toFixed(5)}`;
+      document.getElementById('modal-create-zone').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-save-zone').addEventListener('click', async () => {
+      const targetCode = document.getElementById('select-zone-owner-person').value || state.personalCode;
+      const targetUser = state.usersByCode[targetCode];
+      const nameVal = document.getElementById('input-zone-name').value.trim() || 'Kayıtlı Konum';
+
+      let targetCoords = state.pendingZoneCoords;
+      if (!targetCoords) {
+        if (targetUser && typeof targetUser.lat === 'number' && typeof targetUser.lng === 'number') {
+          targetCoords = { lat: targetUser.lat, lng: targetUser.lng };
+        } else {
+          showToast(`${targetUser?.name || 'Seçili kişi'} için anlık konum bulunamadı; "Haritadan Seç" ile belirleyin`, 'amber');
+          return;
+        }
+      }
+
+      const id = 'zone_' + Date.now();
+      const address = await resolveReadableAddress(targetCoords.lat, targetCoords.lng, nameVal);
+
+      const zoneObj = {
+        id,
+        name: nameVal,
+        targetCode,
+        targetName: targetUser?.name || targetCode,
+        address,
+        lat: targetCoords.lat,
+        lng: targetCoords.lng,
+        radius: ZONE_TRIGGER_RADIUS_M
+      };
+
+      state.geofences[id] = zoneObj;
+
+      if (targetUser && typeof targetUser.lat === 'number' && typeof targetUser.lng === 'number') {
+        const insideNow = haversineMeters(targetUser.lat, targetUser.lng, zoneObj.lat, zoneObj.lng) <= ZONE_TRIGGER_RADIUS_M;
+        state.zonePresence[`${targetCode}_${id}`] = insideNow;
+      }
+
+      renderZoneOnMap(zoneObj);
+      syncMyProfileToCloud();
+      renderZonesCompactList();
+      document.getElementById('modal-create-zone').classList.add('hidden');
+      showToast(`"${zoneObj.name}" (${zoneObj.targetName}) konumu işaretlendi`, 'emerald');
+    });
+
+    /* Konum İşaretçisi Özelleştirme */
+    document.getElementById('btn-open-profile-modal').addEventListener('click', openPinCustomizationModal);
+    document.getElementById('btn-close-profile-modal').addEventListener('click', () => {
+      document.getElementById('modal-profile-settings').classList.add('hidden');
+    });
+
+    document.getElementById('btn-save-profile-settings').addEventListener('click', () => {
+      state.userColor = state.draftPinColor;
+      state.userSymbol = state.draftPinSymbol;
+
+      const me = state.usersByCode[state.personalCode];
+      if (me) {
+        me.color = state.userColor;
+        me.symbol = state.userSymbol;
+        renderUserOnMap(me, true);
+      }
+
+      syncMyProfileToCloud();
+      renderAllLists();
+      document.getElementById('modal-profile-settings').classList.add('hidden');
+      showToast('Konum işaretçiniz güncellendi', 'emerald');
+    });
+
+    /* Ayarlar Modalı ve Bildirim/Ses/Hesap Kontrolleri */
+    document.getElementById('btn-open-settings-modal').addEventListener('click', () => {
+      document.getElementById('settings-username').value = state.username;
+      document.getElementById('settings-display-name').value = state.userName;
+      document.getElementById('settings-new-password').value = '';
+      document.getElementById('settings-error-msg').classList.add('hidden');
+      updateBatteryUI();
+      updateNotificationSettingsUI();
+      document.getElementById('modal-account-settings').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-settings-modal').addEventListener('click', () => {
+      document.getElementById('modal-account-settings').classList.add('hidden');
+    });
+
+    document.getElementById('btn-request-os-notif-in-settings').addEventListener('click', () => {
+      requestSystemNotificationPermission();
+    });
+
+    document.getElementById('btn-toggle-notif-master').addEventListener('click', () => {
+      state.notifMasterEnabled = !state.notifMasterEnabled;
+      updateNotificationSettingsUI();
+      syncMyProfileToCloud();
+      showToast(state.notifMasterEnabled ? 'Tüm konum bildirimleri açıldı' : 'Tüm konum bildirimleri kapatıldı', 'sky');
+    });
+
+    document.getElementById('btn-toggle-notif-self').addEventListener('click', () => {
+      state.notifToSelfEnabled = !state.notifToSelfEnabled;
+      updateNotificationSettingsUI();
+      persistAccountState();
+      showToast(state.notifToSelfEnabled ? 'Size gelen ayrılış/varış bildirimleri açıldı' : 'Size gelen ayrılış/varış bildirimleri kapatıldı', 'sky');
+    });
+
+    document.getElementById('btn-toggle-notif-peer').addEventListener('click', () => {
+      state.notifToPeerEnabled = !state.notifToPeerEnabled;
+      updateNotificationSettingsUI();
+      syncMyProfileToCloud();
+      showToast(state.notifToPeerEnabled ? 'Karşı tarafa giden bildirimler açıldı' : 'Karşı tarafa giden bildirimler kapatıldı', 'sky');
+    });
+
+    document.querySelectorAll('.sound-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.soundPreset = btn.dataset.soundPreset;
+        persistAccountState();
+        updateNotificationSettingsUI();
+        playNotificationTone('enter', true);
+      });
+    });
+
+    document.getElementById('btn-test-custom-sound').addEventListener('click', () => {
+      playNotificationTone('enter', true);
+    });
+
+    function commitAccountSettingsChanges(newUsername, newDisplayName, newPasswordOrNull) {
+      const oldUsername = state.username;
+      const accounts = loadAccountsMap();
+
+      if (newUsername !== oldUsername) {
+        const existingData = accounts[oldUsername] || {};
+        delete accounts[oldUsername];
+        accounts[newUsername] = {
+          ...existingData,
+          username: newUsername,
+          userName: newDisplayName,
+          passwordHash: newPasswordOrNull ? hashPassword(newPasswordOrNull) : state.passwordHash
+        };
+        saveAccountsMap(accounts);
+        if (state.firebaseReady && state.db && state.auth?.currentUser) {
+          deleteDoc(doc(state.db, getCollectionPath('accounts'), oldUsername)).catch(() => {});
+        }
+      }
+
+      state.username = newUsername;
+      state.userName = newDisplayName;
+      if (newPasswordOrNull) {
+        state.passwordHash = hashPassword(newPasswordOrNull);
+      }
+
+      saveActiveSessionUsername(newUsername);
+
+      const me = state.usersByCode[state.personalCode];
+      if (me) {
+        me.name = state.userName;
+        renderUserOnMap(me, true);
+      }
+
+      syncMyProfileToCloud();
+      renderAllLists();
+      document.getElementById('modal-confirm-password').classList.add('hidden');
+      document.getElementById('modal-account-settings').classList.add('hidden');
+      showToast(
+        newPasswordOrNull ? 'Hesap bilgileriniz ve şifreniz güncellendi' : 'Hesap ayarlarınız kaydedildi',
+        'emerald'
+      );
+    }
+
+    document.getElementById('btn-save-account-settings').addEventListener('click', async () => {
+      const newUser = document.getElementById('settings-username').value.trim().toLowerCase();
+      const newDisp = document.getElementById('settings-display-name').value.trim();
+      const newPwd = document.getElementById('settings-new-password').value;
+      const errBox = document.getElementById('settings-error-msg');
+      errBox.classList.add('hidden');
+
+      if (!newUser || newUser.length < 3) {
+        errBox.textContent = 'Kullanıcı adı en az 3 karakter olmalıdır.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      const accounts = loadAccountsMap();
+      if (newUser !== state.username) {
+        const cloudTaken = await fetchCloudAccount(newUser);
+        if (accounts[newUser] || cloudTaken) {
+          errBox.textContent = 'Bu kullanıcı adı başka bir hesap tarafından kullanılıyor.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const finalDisplayName = newDisp || newUser;
+
+      if (newPwd && newPwd.length > 0) {
+        const pwdErr = validatePasswordPolicy(newPwd);
+        if (pwdErr) {
+          errBox.textContent = pwdErr;
+          errBox.classList.remove('hidden');
+          return;
+        }
+        state.pendingAccountSavePayload = { newUser, finalDisplayName, newPwd };
+        document.getElementById('modal-confirm-password').classList.remove('hidden');
+      } else {
+        commitAccountSettingsChanges(newUser, finalDisplayName, null);
+      }
+    });
+
+    document.getElementById('btn-cancel-pwd-change').addEventListener('click', () => {
+      state.pendingAccountSavePayload = null;
+      document.getElementById('modal-confirm-password').classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm-pwd-change').addEventListener('click', () => {
+      if (!state.pendingAccountSavePayload) return;
+      const { newUser, finalDisplayName, newPwd } = state.pendingAccountSavePayload;
+      state.pendingAccountSavePayload = null;
+      commitAccountSettingsChanges(newUser, finalDisplayName, newPwd);
+    });
+
+    document.getElementById('btn-logout-account').addEventListener('click', () => {
+      document.getElementById('modal-confirm-logout').classList.remove('hidden');
+    });
+    document.getElementById('btn-cancel-logout').addEventListener('click', () => {
+      document.getElementById('modal-confirm-logout').classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-logout').addEventListener('click', () => {
+      signOutFromCurrentAccount();
+    });
+
+    document.getElementById('btn-open-delete-account-modal').addEventListener('click', () => {
+      document.getElementById('delete-account-password').value = '';
+      document.getElementById('delete-account-error').classList.add('hidden');
+      document.getElementById('modal-confirm-delete-account').classList.remove('hidden');
+    });
+    document.getElementById('btn-cancel-delete-account').addEventListener('click', () => {
+      document.getElementById('modal-confirm-delete-account').classList.add('hidden');
+    });
+    document.getElementById('btn-confirm-delete-account').addEventListener('click', () => {
+      const pwd = document.getElementById('delete-account-password').value;
+      permanentlyDeleteCurrentAccount(pwd);
+    });
+
+    document.getElementById('btn-close-history-modal').addEventListener('click', () => {
+      state.selectedDetailCode = null;
+      document.getElementById('modal-person-history').classList.add('hidden');
+    });
+
+    document.getElementById('btn-history-fly-to').addEventListener('click', () => {
+      const user = state.usersByCode[state.selectedDetailCode];
+      if (user && !user.paused && typeof user.lat === 'number') {
+        document.getElementById('modal-person-history').classList.add('hidden');
+        map.flyTo({ center: [user.lng, user.lat], zoom: 17, duration: 850 });
+      } else {
+        showToast('Bu kullanıcının konumu şu an aktif değil', 'amber');
+      }
+    });
+
+    document.getElementById('btn-request-clear-trails').addEventListener('click', () => {
+      openClearTrailsModalWithTarget(state.personalCode);
+    });
+
+    document.getElementById('btn-cancel-clear-trails').addEventListener('click', () => {
+      document.getElementById('modal-confirm-clear').classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm-clear-trails').addEventListener('click', () => {
+      const selectedCode = document.getElementById('select-clear-trail-person').value || state.personalCode;
+      clearSelectedPersonTrailAndStops(selectedCode);
+      document.getElementById('modal-confirm-clear').classList.add('hidden');
+    });
+
+    /* =========================================================================
+       18. BAŞLANGIÇ OTURUM YÜKLEMESİ
        ========================================================================= */
     switchAuthTab('login');
     const savedSessionUser = loadActiveSessionUsername();
-    const allSavedAccounts = loadAccountsMap();
+    const savedAccounts = loadAccountsMap();
 
-    if (savedSessionUser && allSavedAccounts[savedSessionUser]) {
-      applyAccountToState(allSavedAccounts[savedSessionUser]);
-      enterAuthenticatedApp();
+    if (savedSessionUser && savedAccounts[savedSessionUser]) {
+      launchAuthenticatedSession(savedAccounts[savedSessionUser]);
       initFirebaseEngine();
     } else {
-      document.documentElement.classList.remove('orbis-authed-boot');
-      document.getElementById('auth-screen').classList.remove('hidden');
+      saveActiveSessionUsername(null);
       initFirebaseEngine();
     }
   </script>
