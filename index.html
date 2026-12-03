@@ -58,7 +58,7 @@
       -webkit-touch-callout: none !important;
     }
 
-    input, textarea {
+    input, textarea, select {
       user-select: text !important;
       -webkit-user-select: text !important;
     }
@@ -69,7 +69,7 @@
       width: 100vw;
       height: 100dvh;
       overflow: hidden;
-      background-color: #E0F2FE;
+      background-color: #F1F5F9;
       font-family: 'Plus Jakarta Sans', sans-serif;
       touch-action: manipulation;
     }
@@ -81,31 +81,32 @@
       height: 100dvh;
       z-index: 1;
       overflow: hidden;
-      background: #E0F2FE;
-      perspective: 1100px;
+      background: #F1F5F9;
     }
 
     #map {
       position: absolute;
-      inset: -14%;
-      width: 128%;
-      height: 128%;
-      background: #E0F2FE;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #F1F5F9;
       touch-action: none;
-      transform-origin: 50% 62%;
-      will-change: transform;
+    }
+
+    .leaflet-tile {
+      image-rendering: -webkit-optimize-contrast;
     }
 
     .tile-orbis-sade {
-      filter: contrast(1.04) brightness(1.02);
+      filter: grayscale(0.88) brightness(1.06) contrast(0.94);
     }
 
     .tile-standard-crisp {
-      filter: saturate(1.18) contrast(1.05);
+      filter: saturate(1.14) contrast(1.04);
     }
 
     .tile-satellite-hd {
-      filter: contrast(1.08) saturate(1.12);
+      filter: contrast(1.06) saturate(1.12);
     }
 
     .leaflet-control-zoom {
@@ -170,6 +171,7 @@
 
     .sheet-scroll {
       touch-action: pan-y;
+      overscroll-behavior: contain;
     }
 
     .sheet-scroll::-webkit-scrollbar {
@@ -185,29 +187,6 @@
 
     input, button {
       touch-action: manipulation;
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      background: #E0F2FE;
-      height: 6px;
-      border-radius: 9999px;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      margin-top: -6px;
-      background-color: #0284C7;
-      height: 18px;
-      width: 18px;
-      border-radius: 50%;
-      border: 2px solid #FFFFFF;
-      box-shadow: 0 2px 6px rgba(2, 132, 199, 0.4);
     }
 
     @keyframes fadeSlideDown {
@@ -237,6 +216,13 @@
       color: #FFFFFF !important;
       border: 1.5px solid #FFFFFF !important;
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.55) !important;
+    }
+
+    .zone-foreground-pill {
+      background: linear-gradient(135deg, #064E3B 0%, #14532D 100%) !important;
+      color: #FFFFFF !important;
+      border: 2px solid #FFFFFF !important;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.52), 0 0 0 1.5px rgba(5, 150, 105, 0.75) !important;
     }
 
     .auth-logo-bg {
@@ -314,7 +300,7 @@
       </form>
 
       <p class="text-[11px] text-center text-slate-400 leading-relaxed">
-        Arka plan konum, cihaz pil sensörü ve bildirim izinleri giriş sonrasında otomatik istenir.
+        Uygulamadan çıksanız bile son konumunuz aktif kalır; yalnızca "Çıkış" ile oturum kapatıldığında durdurulur.
       </p>
     </div>
   </div>
@@ -328,18 +314,18 @@
     <div id="geofence-pick-banner" class="hidden fixed top-20 left-3 right-3 z-30 animate-toast">
       <div class="max-w-md mx-auto glass-dark text-white rounded-2xl px-4 py-3 flex items-center justify-between gap-3 shadow-xl">
         <div class="flex items-center gap-2.5">
-          <span class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300 shrink-0">
+          <span class="w-8 h-8 rounded-xl bg-forestDeep-600/30 border border-emerald-400/40 flex items-center justify-center text-emerald-300 shrink-0">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
-              <circle cx="12" cy="12" r="9" stroke-dasharray="3 3" />
-              <circle cx="12" cy="12" r="2" fill="currentColor" />
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" fill="currentColor" />
             </svg>
           </span>
           <div>
-            <p class="text-xs font-extrabold text-sky-300 uppercase tracking-wide">Bölge Merkezi Seçimi</p>
-            <p class="text-xs text-slate-200">Güvenli alan merkezi için haritada istediğiniz noktaya dokunun</p>
+            <p class="text-xs font-extrabold text-emerald-300 uppercase tracking-wide">Konum Noktası Seçimi</p>
+            <p class="text-xs text-slate-200">Yeşil konum işareti için haritada istediğiniz noktaya dokunun</p>
           </div>
         </div>
-        <button id="btn-cancel-pick-zone" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
+        <button id="btn-cancel-pick-zone" type="button" class="px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-xs font-bold text-white transition">
           Vazgeç
         </button>
       </div>
@@ -347,8 +333,8 @@
 
     <div id="toast-container" class="fixed top-20 left-3 right-3 z-40 pointer-events-none flex flex-col items-center gap-2"></div>
 
-    <header class="fixed top-3 left-3 right-3 z-20 pointer-events-none">
-      <div class="max-w-xl mx-auto flex items-center justify-between gap-2">
+    <header class="fixed top-3 left-3 right-3 sm:left-4 sm:right-4 sm:top-4 z-20 pointer-events-none">
+      <div class="max-w-xl lg:max-w-none mx-auto flex items-center justify-between gap-2">
         <div class="glass-surface rounded-2xl px-3 py-2 flex items-center gap-2.5 pointer-events-auto">
           <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-600 via-sky-700 to-forestDeep-900 flex items-center justify-center shadow-sm shrink-0">
             <svg class="w-5 h-5 text-white" viewBox="0 0 64 64" fill="none">
@@ -400,7 +386,7 @@
       </div>
     </header>
 
-    <aside class="fixed right-3 top-20 z-20 flex flex-col gap-2">
+    <aside class="fixed right-3 sm:right-4 top-20 z-20 flex flex-col gap-2">
       <button id="btn-focus-me" type="button" class="glass-surface hover:bg-white w-11 h-11 rounded-2xl flex items-center justify-center text-sky-600 transition active:scale-90" title="Konumuma Odaklan">
         <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
           <circle cx="12" cy="12" r="3" />
@@ -417,18 +403,10 @@
           <line x1="3" y1="21" x2="10" y2="14" />
         </svg>
       </button>
-
-      <button id="btn-reset-tilt" type="button" class="hidden glass-surface hover:bg-white w-11 h-11 rounded-2xl flex flex-col items-center justify-center text-forestDeep-700 transition active:scale-90" title="Tepeden Bakışa Dön">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round">
-          <polygon points="12 2 2 7 12 12 22 7 12 2" />
-          <polyline points="2 17 12 22 22 17" />
-        </svg>
-        <span id="tilt-angle-badge" class="text-[9px] font-mono font-extrabold">0°</span>
-      </button>
     </aside>
 
-    <!-- ALT DURUM ÇUBUĞU -->
-    <section id="bottom-sheet" style="height: 43dvh;" class="fixed bottom-3 left-3 right-3 z-20 glass-surface rounded-3xl flex flex-col max-w-xl mx-auto shadow-2xl border border-white">
+    <!-- KENARLARDAN BAĞIMSIZ ALT / YAN KONTROL ÇUBUĞU (TELEFON, TABLET, BİLGİSAYAR OTOMATİK UYUMLU) -->
+    <section id="bottom-sheet" style="height: 43dvh;" class="fixed bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 lg:left-4 lg:bottom-4 lg:right-auto lg:w-[420px] z-20 glass-surface rounded-3xl flex flex-col max-w-xl lg:max-w-none mx-auto lg:mx-0 shadow-2xl border border-white">
       <div id="sheet-drag-zone" class="pt-2.5 pb-2.5 px-4 cursor-grab active:cursor-grabbing shrink-0 border-b border-slate-200/60">
         <div id="sheet-pill-handle" class="w-12 h-1.5 rounded-full bg-slate-400/70 hover:bg-sky-600 mx-auto mb-2.5 transition-colors"></div>
 
@@ -495,9 +473,6 @@
               <span>Arazi</span>
             </button>
           </div>
-          <p class="text-[10px] text-slate-500 mt-2 px-1">
-            İpucu: Haritada çift dokunup aşağı çekerek yakınlaştırın, yukarı çekerek uzaklaştırın; iki parmakla eğim verin.
-          </p>
         </div>
 
         <!-- GELEN TAKİP İSTEKLERİ KUTUSU -->
@@ -537,7 +512,7 @@
                 </svg>
                 <span>Ayarlar</span>
               </button>
-              <button id="btn-logout-account" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition" title="Çıkış Yap">
+              <button id="btn-logout-account" type="button" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition" title="Hesaptan Çıkış Yap">
                 Çıkış
               </button>
             </div>
@@ -550,13 +525,14 @@
             </button>
           </div>
 
-          <div class="pt-1 border-t border-slate-100 flex items-center justify-between gap-2">
+          <!-- TAM OTOMATİK ANLIK ŞARJ DURUMU PAYLAŞIMI -->
+          <div class="pt-1.5 border-t border-slate-100 flex items-center justify-between gap-2">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-800">Şarj Durumu Paylaşımı</p>
-              <p id="my-battery-subtext" class="text-[10px] text-slate-500 truncate">Cihaz pil sensörü kontrol ediliyor...</p>
+              <p id="my-battery-subtext" class="text-[10px] text-slate-500 truncate flex items-center gap-1">Cihaz donanımından anlık okunuyor...</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <span id="live-battery-pill" class="px-2.5 py-1.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-mono font-bold">
+              <span id="live-battery-pill" class="px-2.5 py-1.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-mono font-bold inline-flex items-center gap-1">
                 Okunuyor
               </span>
               <button id="btn-toggle-battery-share" type="button" class="px-3 py-1.5 rounded-xl border text-xs font-bold transition">
@@ -585,16 +561,16 @@
           <div id="people-list-container" class="space-y-2"></div>
         </div>
 
-        <!-- GÜVENLİK BÖLGELERİ -->
+        <!-- KAYITLI KONUMLAR & İZLER -->
         <div class="bg-white border border-slate-200/90 rounded-2xl p-3 space-y-2.5 shadow-sm">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-xs font-extrabold text-slate-900">Güvenlik Bölgeleri & İzler</h3>
-              <p class="text-[10px] text-slate-500">Ev, iş giriş/çıkış saati ve bildirim yönetimi</p>
+              <h3 class="text-xs font-extrabold text-slate-900">Kayıtlı Konumlar & İzler</h3>
+              <p class="text-[10px] text-slate-500">Ev, İş, Okul giriş/çıkış saati ve yeşil konum işaretleri</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btn-open-zone-modal" type="button" class="px-2.5 py-1.5 rounded-xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-[11px] font-bold transition">
-                + Bölge Ekle
+                + Konum İşaretle
               </button>
               <button id="btn-request-clear-trails" type="button" class="px-2.5 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[11px] font-bold transition">
                 İzleri Temizle
@@ -614,7 +590,7 @@
     </section>
   </div>
 
-  <!-- MODAL 1: KİŞİ DETAY VE KRONOLOJİK BÖLGE / BEKLEME GEÇMİŞİ -->
+  <!-- MODAL 1: KİŞİ DETAY VE KRONOLOJİK KONUM / BEKLEME GEÇMİŞİ -->
   <div id="modal-person-history" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md max-h-[86dvh] rounded-3xl p-5 shadow-2xl border border-slate-100 flex flex-col gap-4 animate-toast">
       <div class="flex items-start justify-between gap-3 shrink-0">
@@ -624,7 +600,7 @@
             <div class="flex items-center gap-2 flex-wrap">
               <h3 id="history-person-name" class="text-base font-extrabold text-slate-900">Kişi Adı</h3>
               <span id="history-status-pill" class="px-2 py-0.5 rounded-full text-[10px] font-bold">Durum</span>
-              <span id="history-battery-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">Şarj: --</span>
+              <span id="history-battery-pill" class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200 inline-flex items-center gap-1">Şarj: --</span>
             </div>
             <p id="history-last-update" class="text-xs text-slate-500 mt-0.5">Son konum: Şimdi</p>
           </div>
@@ -654,7 +630,7 @@
 
       <div class="flex-1 overflow-y-auto sheet-scroll pr-1 space-y-2.5">
         <div class="flex items-center justify-between">
-          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Bölge Giriş/Çıkış & Bekleme Kayıtları</h4>
+          <h4 class="text-xs font-extrabold text-slate-800 uppercase tracking-wider">Konum Giriş/Çıkış & Bekleme Kayıtları</h4>
           <span id="history-stops-count" class="text-[10px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-md">0 Kayıt</span>
         </div>
         <div id="history-timeline-list" class="space-y-2"></div>
@@ -684,7 +660,7 @@
       <div class="text-center space-y-1.5">
         <h3 class="text-base font-extrabold text-slate-900">İzleri Temizlemek İstiyor musunuz?</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Tüm rota izleri, bölge geçiş vakitleri ve bekleme kayıtları kalıcı olarak silinecek. Onaylıyor musunuz?
+          Tüm rota izleri, konum geçiş vakitleri ve bekleme kayıtları kalıcı olarak silinecek. Onaylıyor musunuz?
         </p>
       </div>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -698,13 +674,13 @@
     </div>
   </div>
 
-  <!-- MODAL 3: GÜVENLİK BÖLGESİ OLUŞTURMA -->
+  <!-- MODAL 3: KONUM İŞARETLEME (EV, İŞ, OKUL VB. YEŞİL NOKTA İŞARETİ) -->
   <div id="modal-create-zone" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="flex items-center justify-between">
         <div>
-          <h3 class="text-base font-extrabold text-slate-900">Yeni Güvenlik Bölgesi</h3>
-          <p class="text-xs text-slate-500">Ev, iş giriş/çıkış vakti ve bildirim alanı</p>
+          <h3 class="text-base font-extrabold text-slate-900">Konum İşaretle</h3>
+          <p class="text-xs text-slate-500">Haritada yeşil konum işareti ve giriş/çıkış bildirimi oluşturun</p>
         </div>
         <button id="btn-close-zone-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
@@ -716,27 +692,20 @@
 
       <div class="space-y-3">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Bölge Adı</label>
-          <input id="input-zone-name" type="text" maxlength="24" placeholder="Ev, İş, Okul" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-forestDeep-600" />
-          <div class="flex gap-1.5 mt-2">
-            <button type="button" data-zone-preset="Ev" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-forestDeep-50 hover:text-forestDeep-700 text-xs font-bold text-slate-700 transition">Ev</button>
-            <button type="button" data-zone-preset="İş" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-forestDeep-50 hover:text-forestDeep-700 text-xs font-bold text-slate-700 transition">İş</button>
-            <button type="button" data-zone-preset="Okul" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-forestDeep-50 hover:text-forestDeep-700 text-xs font-bold text-slate-700 transition">Okul</button>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Konum Adı (Haritada Görünecek Etiket)</label>
+          <input id="input-zone-name" type="text" maxlength="24" placeholder="Ev, İş, Okul..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-semibold text-slate-900 focus:outline-none focus:border-forestDeep-600" />
+          <div class="flex gap-1.5 mt-2 flex-wrap">
+            <button type="button" data-zone-preset="Ev" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-forestDeep-50 hover:bg-forestDeep-100 text-xs font-bold text-forestDeep-700 transition">Ev</button>
+            <button type="button" data-zone-preset="İş" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-forestDeep-50 hover:bg-forestDeep-100 text-xs font-bold text-forestDeep-700 transition">İş</button>
+            <button type="button" data-zone-preset="Okul" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-forestDeep-50 hover:bg-forestDeep-100 text-xs font-bold text-forestDeep-700 transition">Okul</button>
+            <button type="button" data-zone-preset="Spor Salonu" class="zone-preset-btn px-2.5 py-1 rounded-lg bg-forestDeep-50 hover:bg-forestDeep-100 text-xs font-bold text-forestDeep-700 transition">Spor Salonu</button>
           </div>
-        </div>
-
-        <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-xs font-bold text-slate-700">Bölge Yarıçapı</label>
-            <span id="zone-radius-readout" class="font-mono text-xs font-extrabold text-forestDeep-700 bg-forestDeep-50 px-2 py-0.5 rounded-lg">150 m</span>
-          </div>
-          <input id="input-zone-radius" type="range" min="50" max="1000" step="25" value="150" class="w-full" />
         </div>
 
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700">Merkez Konumu</span>
-            <span id="zone-coords-status" class="font-mono text-[11px] font-semibold text-slate-500">Mevcut Konumunuz</span>
+            <span class="text-xs font-bold text-slate-700">İşaretlenecek Nokta</span>
+            <span id="zone-coords-status" class="font-mono text-[11px] font-semibold text-forestDeep-700">Mevcut Konumunuz</span>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="btn-zone-my-gps" class="py-2 px-2.5 rounded-xl bg-white border border-sky-300 text-sky-700 text-xs font-bold transition">
@@ -750,7 +719,7 @@
       </div>
 
       <button id="btn-save-zone" type="button" class="w-full py-3 rounded-2xl bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-xs font-extrabold tracking-wide shadow-md transition">
-        Güvenlik Bölgesini Kaydet
+        Yeşil İşareti Haritaya Ekle
       </button>
     </div>
   </div>
@@ -797,7 +766,7 @@
     </div>
   </div>
 
-  <!-- MODAL 5: HESAP AYARLARI (KULLANICI ADI, İSİM, ŞİFRE, HESABI KALICI SİL) -->
+  <!-- MODAL 5: HESAP AYARLARI -->
   <div id="modal-account-settings" class="hidden fixed inset-0 z-50 bg-slate-950/50 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
     <div class="bg-white w-full max-w-md max-h-[88dvh] overflow-y-auto sheet-scroll rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="flex items-center justify-between">
@@ -846,11 +815,11 @@
 
         <div class="bg-sky-50/70 border border-sky-100 rounded-2xl p-3 flex items-center justify-between gap-2">
           <div class="min-w-0">
-            <span class="text-xs font-extrabold text-slate-800 block">Cihaz Pil Sensörü</span>
-            <span id="settings-battery-source-note" class="text-[10px] text-slate-500">Cihaz donanımından okunuyor</span>
+            <span class="text-xs font-extrabold text-slate-800 block">Otomatik Cihaz Pil Sensörü</span>
+            <span id="settings-battery-source-note" class="text-[10px] text-slate-500">Cihaz donanımından anlık okunuyor</span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <span id="settings-auto-battery-badge" class="font-mono text-xs font-extrabold text-sky-700 bg-white px-2.5 py-1 rounded-lg border border-sky-200">Okunuyor</span>
+            <span id="settings-auto-battery-badge" class="font-mono text-xs font-extrabold text-sky-700 bg-white px-2.5 py-1 rounded-lg border border-sky-200 inline-flex items-center gap-1">Okunuyor</span>
             <button id="btn-refresh-battery-perm" type="button" class="px-2.5 py-1 rounded-lg bg-sky-600 text-white text-[10px] font-bold">Yenile</button>
           </div>
         </div>
@@ -903,7 +872,7 @@
     </div>
   </div>
 
-  <!-- MODAL 7: ÇIKIŞ YAPMA ONAY PENCERESİ -->
+  <!-- MODAL 7: HESAPTAN ÇIKIŞ YAPMA ONAY PENCERESİ -->
   <div id="modal-confirm-logout" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white w-full max-w-sm rounded-3xl p-5 shadow-2xl border border-slate-100 space-y-4 animate-toast">
       <div class="w-11 h-11 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto">
@@ -916,7 +885,7 @@
       <div class="text-center space-y-1.5">
         <h3 class="text-base font-extrabold text-slate-900">Hesaptan Çıkış Yapılsın mı?</h3>
         <p class="text-xs text-slate-600 leading-relaxed">
-          Çıkış yaptığınızda canlı konum ve şarj paylaşımı bu cihazda durdurulacaktır. Çıkmak istediğinize emin misiniz?
+          Hesabınızdan tamamen çıkış yapıldığında canlı konum paylaşımı bu cihazda durdurulacaktır. Sadece uygulamayı kapatırsanız konumunuz görünmeye devam eder. Çıkmak istiyor musunuz?
         </p>
       </div>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
@@ -1011,9 +980,10 @@
 
     const ACCOUNTS_KEY = 'orbis_accounts_v2';
     const SESSION_KEY = 'orbis_active_session_v2';
+    const LAST_KNOWN_GPS_KEY = 'orbis_last_known_gps_v2';
 
     /* =========================================================================
-       1. UYGULAMA LOGOSU (SOL ÜST VE ANA EKRAN İKONUYLA BİREBİR AYNI)
+       1. UYGULAMA LOGOSU VE MANİFEST
        ========================================================================= */
     function renderAppLogoDataUrl(size = 192) {
       const canvas = document.createElement('canvas');
@@ -1071,7 +1041,7 @@
         start_url: './',
         display: 'standalone',
         orientation: 'portrait',
-        background_color: '#E0F2FE',
+        background_color: '#F1F5F9',
         theme_color: '#0284C7',
         icons: [
           { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
@@ -1134,11 +1104,17 @@
     });
 
     /* =========================================================================
-       3. EKRAN YAKINLAŞTIRMA / BÜYÜTEÇ / METİN SEÇME KİLİTLERİ
+       3. EKRAN YAKINLAŞTIRMA / BÜYÜTEÇ / METİN SEÇME KİLİTLERİ (HARİTA HARİÇ)
        ========================================================================= */
-    document.addEventListener('gesturestart', (e) => e.preventDefault(), { passive: false });
-    document.addEventListener('gesturechange', (e) => e.preventDefault(), { passive: false });
-    document.addEventListener('gestureend', (e) => e.preventDefault(), { passive: false });
+    document.addEventListener('gesturestart', (e) => {
+      if (!e.target.closest('#map')) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('gesturechange', (e) => {
+      if (!e.target.closest('#map')) e.preventDefault();
+    }, { passive: false });
+    document.addEventListener('gestureend', (e) => {
+      if (!e.target.closest('#map')) e.preventDefault();
+    }, { passive: false });
     document.addEventListener('contextmenu', (e) => {
       if (!e.target.closest('input, textarea')) e.preventDefault();
     });
@@ -1234,6 +1210,27 @@
       } catch {}
     }
 
+    function saveLastKnownGps(lat, lng, trail = [], totalDistanceM = 0) {
+      try {
+        localStorage.setItem(LAST_KNOWN_GPS_KEY, JSON.stringify({
+          lat,
+          lng,
+          trail: trail.slice(-120),
+          totalDistanceM,
+          savedAt: Date.now()
+        }));
+      } catch {}
+    }
+
+    function loadLastKnownGps() {
+      try {
+        const raw = localStorage.getItem(LAST_KNOWN_GPS_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
     function generateCandidateCode() {
       const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       let suffix = '';
@@ -1257,7 +1254,7 @@
       batteryShareEnabled: true,
       batteryLevel: null,
       batteryCharging: false,
-      batteryStatusText: 'Okunuyor...',
+      batteryStatusText: 'Cihaz pil sensöründen anlık okunuyor...',
       groupShareEnabled: false,
       soundEnabled: true,
       activeLayer: 'orbis_light',
@@ -1265,6 +1262,7 @@
       hasRealGpsFix: false,
       gpsWatchId: null,
       backgroundTimerId: null,
+      backgroundWorker: null,
       wakeLockSentinel: null,
 
       trackedCodes: [],
@@ -1354,7 +1352,7 @@
       state.batteryShareEnabled = acc.batteryShareEnabled !== undefined ? Boolean(acc.batteryShareEnabled) : true;
       state.groupShareEnabled = Boolean(acc.groupShareEnabled);
       state.soundEnabled = acc.soundEnabled !== undefined ? Boolean(acc.soundEnabled) : true;
-      state.activeLayer = acc.activeLayer || 'orbis_light';
+      state.activeLayer = acc.activeLayer && MAP_LAYERS[acc.activeLayer] ? acc.activeLayer : 'orbis_light';
       state.trackedCodes = Array.isArray(acc.trackedCodes) ? acc.trackedCodes : [];
       state.incomingRequests = Array.isArray(acc.incomingRequests) ? acc.incomingRequests : [];
       state.geofences = acc.geofences && typeof acc.geofences === 'object' ? acc.geofences : {};
@@ -1363,68 +1361,92 @@
     }
 
     /* =========================================================================
-       5. GERÇEK CİHAZ PİL / ŞARJ SENSÖRÜ (ASLA SABİT SAYI GÖSTERMEZ)
+       5. TAM OTOMATİK ANLIK CİHAZ PİL SENSÖRÜ (ELLE GİRİŞ YOK, RASTGELE SAYI YOK)
        ========================================================================= */
     let batteryManagerRef = null;
 
-    async function queryDeviceBatteryHardware() {
-      if (!('getBattery' in navigator) || typeof navigator.getBattery !== 'function') {
-        state.batteryLevel = null;
-        state.batteryCharging = false;
-        state.batteryStatusText = 'Tarayıcı pil sensörü izni sağlamıyor (Safari/iOS kısıtı)';
-        updateBatteryUI();
-        return false;
-      }
+    function getChargingLightningSvg(sizeClass = 'w-3.5 h-3.5', colorClass = 'text-amber-400') {
+      return `<svg class="${sizeClass} ${colorClass} inline-block shrink-0" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" /></svg>`;
+    }
 
+    function applyHardwareBatteryReading(bm) {
+      if (!bm || typeof bm.level !== 'number' || isNaN(bm.level)) return false;
+      const exactPercent = Math.min(100, Math.max(0, Math.round(bm.level * 100)));
+      const exactCharging = Boolean(bm.charging);
+      const changed = state.batteryLevel !== exactPercent || state.batteryCharging !== exactCharging;
+
+      state.batteryLevel = exactPercent;
+      state.batteryCharging = exactCharging;
+      state.batteryStatusText = exactCharging
+        ? `Anlık cihaz şarjı: %${exactPercent} • Şarj oluyor`
+        : `Anlık cihaz şarjı: %${exactPercent}`;
+      updateBatteryUI();
+      return changed;
+    }
+
+    async function queryDeviceBatteryHardware() {
       try {
         if (!batteryManagerRef) {
-          batteryManagerRef = await navigator.getBattery();
+          if ('getBattery' in navigator && typeof navigator.getBattery === 'function') {
+            batteryManagerRef = await navigator.getBattery();
+          } else if (navigator.battery) {
+            batteryManagerRef = navigator.battery;
+          } else if (navigator.webkitBattery) {
+            batteryManagerRef = navigator.webkitBattery;
+          } else if (navigator.mozBattery) {
+            batteryManagerRef = navigator.mozBattery;
+          }
         }
+
         if (batteryManagerRef && typeof batteryManagerRef.level === 'number') {
-          state.batteryLevel = Math.round(batteryManagerRef.level * 100);
-          state.batteryCharging = Boolean(batteryManagerRef.charging);
-          state.batteryStatusText = `Anlık cihaz şarjı: %${state.batteryLevel}${state.batteryCharging ? ' • Şarj oluyor' : ''}`;
-          updateBatteryUI();
+          const changed = applyHardwareBatteryReading(batteryManagerRef);
+          if (changed && state.authenticated) {
+            const me = state.usersByCode[state.personalCode];
+            if (me) {
+              me.batteryLevel = state.batteryShareEnabled ? state.batteryLevel : null;
+              me.batteryCharging = state.batteryShareEnabled ? state.batteryCharging : false;
+              renderUserOnMap(me, true);
+              renderAllLists();
+            }
+          }
           return true;
         }
-      } catch {
-        state.batteryLevel = null;
-        state.batteryCharging = false;
-        state.batteryStatusText = 'Cihaz pil sensörü erişimi reddedildi';
-        updateBatteryUI();
-      }
+      } catch {}
+
+      state.batteryLevel = null;
+      state.batteryCharging = false;
+      state.batteryStatusText = 'Cihaz pil sensörü bu tarayıcıda kısıtlı';
+      updateBatteryUI();
       return false;
     }
 
     async function initBatteryMonitor() {
-      const ok = await queryDeviceBatteryHardware();
-      if (ok && batteryManagerRef) {
-        batteryManagerRef.onlevelchange = () => {
-          queryDeviceBatteryHardware().then(() => {
-            if (state.authenticated) syncMyProfileToCloud();
-          });
+      await queryDeviceBatteryHardware();
+      if (batteryManagerRef) {
+        const handleBatteryHardwareEvent = () => {
+          applyHardwareBatteryReading(batteryManagerRef);
+          if (state.authenticated) {
+            const me = state.usersByCode[state.personalCode];
+            if (me) {
+              me.batteryLevel = state.batteryShareEnabled ? state.batteryLevel : null;
+              me.batteryCharging = state.batteryShareEnabled ? state.batteryCharging : false;
+              renderUserOnMap(me, true);
+              renderAllLists();
+            }
+            syncMyProfileToCloud();
+          }
         };
-        batteryManagerRef.onchargingchange = () => {
-          queryDeviceBatteryHardware().then(() => {
-            if (state.authenticated) syncMyProfileToCloud();
-          });
-        };
-      }
-      if (state.authenticated) {
-        const me = state.usersByCode[state.personalCode];
-        if (me) {
-          me.batteryLevel = state.batteryShareEnabled ? state.batteryLevel : null;
-          me.batteryCharging = state.batteryShareEnabled ? state.batteryCharging : false;
-          renderUserOnMap(me, true);
-          renderAllLists();
-        }
+        batteryManagerRef.onlevelchange = handleBatteryHardwareEvent;
+        batteryManagerRef.onchargingchange = handleBatteryHardwareEvent;
       }
     }
 
-    function formatBatteryBadgeText(user) {
-      if (!user || typeof user.batteryLevel !== 'number') return 'Şarj: İzin Yok';
-      const chargeTag = user.batteryCharging ? ' (Şarjda)' : '';
-      return `Şarj: %${user.batteryLevel}${chargeTag}`;
+    function formatBatteryBadgeHtml(user) {
+      if (!user || typeof user.batteryLevel !== 'number') return 'Şarj: Sensör Kapalı';
+      if (user.batteryCharging) {
+        return `${getChargingLightningSvg('w-3.5 h-3.5', 'text-amber-500')} <span>Şarj: %${user.batteryLevel} • Şarj oluyor</span>`;
+      }
+      return `<span>Şarj: %${user.batteryLevel}</span>`;
     }
 
     function updateBatteryUI() {
@@ -1436,18 +1458,41 @@
       if (!btn || !sub || !livePill) return;
 
       const hasRealVal = typeof state.batteryLevel === 'number';
-      const badgeStr = hasRealVal
-        ? `%${state.batteryLevel}${state.batteryCharging ? ' ⚡' : ''}`
-        : 'İzin Yok';
 
-      livePill.textContent = badgeStr;
-      if (settingsBadge) settingsBadge.textContent = badgeStr;
-      if (settingsNote) settingsNote.textContent = state.batteryStatusText;
+      if (!state.batteryShareEnabled) {
+        livePill.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-500 border border-slate-200 text-xs font-mono font-bold inline-flex items-center gap-1';
+        livePill.textContent = 'Gizli';
+        if (settingsBadge) settingsBadge.textContent = 'Gizli';
+        if (settingsNote) settingsNote.textContent = 'Şarj paylaşımı kapalı';
+      } else if (hasRealVal && state.batteryCharging) {
+        livePill.className = 'px-2.5 py-1.5 rounded-xl bg-amber-50 text-amber-800 border border-amber-300 text-xs font-mono font-extrabold inline-flex items-center gap-1';
+        livePill.innerHTML = `${getChargingLightningSvg('w-3.5 h-3.5', 'text-amber-500')} <span>%${state.batteryLevel} Şarj oluyor</span>`;
+        if (settingsBadge) {
+          settingsBadge.innerHTML = `${getChargingLightningSvg('w-3.5 h-3.5', 'text-amber-500')} <span>%${state.batteryLevel} Şarj oluyor</span>`;
+        }
+        if (settingsNote) {
+          settingsNote.innerHTML = `${getChargingLightningSvg('w-3 h-3', 'text-amber-500')} <span>${escapeHtml(state.batteryStatusText)}</span>`;
+        }
+      } else if (hasRealVal) {
+        livePill.className = 'px-2.5 py-1.5 rounded-xl bg-sky-50 text-sky-700 border border-sky-200 text-xs font-mono font-bold inline-flex items-center gap-1';
+        livePill.textContent = `%${state.batteryLevel}`;
+        if (settingsBadge) settingsBadge.textContent = `%${state.batteryLevel}`;
+        if (settingsNote) settingsNote.textContent = state.batteryStatusText;
+      } else {
+        livePill.className = 'px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-600 border border-slate-200 text-[11px] font-bold inline-flex items-center gap-1';
+        livePill.textContent = 'Sensör Kapalı';
+        if (settingsBadge) settingsBadge.textContent = 'Sensör Kapalı';
+        if (settingsNote) settingsNote.textContent = state.batteryStatusText;
+      }
 
       if (state.batteryShareEnabled) {
         btn.textContent = 'İzinli';
         btn.className = 'px-3 py-1.5 rounded-xl bg-forestDeep-600 text-white border border-forestDeep-700 text-xs font-bold shrink-0 transition';
-        sub.textContent = state.batteryStatusText;
+        if (hasRealVal && state.batteryCharging) {
+          sub.innerHTML = `${getChargingLightningSvg('w-3 h-3', 'text-amber-500')} <span>${escapeHtml(state.batteryStatusText)}</span>`;
+        } else {
+          sub.textContent = state.batteryStatusText;
+        }
       } else {
         btn.textContent = 'Kapalı';
         btn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200 text-xs font-bold shrink-0 transition';
@@ -1549,19 +1594,21 @@
     }
 
     /* =========================================================================
-       7. HARİTA KATMANLARI (API ANAHTARSIZ ORBİS SADE + NET HD UYDU)
+       7. ORBİS SADE (KESİNTİSİZ MİNİMALİST AÇIK GRİ + SOKAK İSİMLERİ) & DİĞER KATMANLAR
        ========================================================================= */
     function createFallbackTileSvg() {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#E0F2FE"/><path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256" stroke="#BAE6FD" stroke-width="1"/></svg>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#F1F5F9"/><path d="M0 64H256M0 128H256M0 192H256M64 0V256M128 0V256M192 0V256" stroke="#E2E8F0" stroke-width="1"/></svg>`;
       return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
     }
 
     function makeSafeTileLayer(url, options = {}) {
       const layer = L.tileLayer(url, {
-        maxZoom: 20,
+        maxZoom: 21,
         maxNativeZoom: options.maxNativeZoom || 18,
         minZoom: 3,
-        keepBuffer: 4,
+        keepBuffer: 6,
+        updateWhenZooming: true,
+        updateWhenIdle: false,
         ...options
       });
       const fallbackUrl = createFallbackTileSvg();
@@ -1576,67 +1623,60 @@
     const MAP_LAYERS = {
       orbis_light: {
         shortLabel: 'Orbis Sade',
-        fullLabel: 'Orbis Sade (Minimalist Açık Gri)',
+        fullLabel: 'Orbis Sade (Minimalist Açık Gri + Sokaklar)',
         createLayer: () =>
-          L.layerGroup([
-            makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
-              maxNativeZoom: 16,
-              className: 'tile-orbis-sade',
-              attribution: '&copy; Esri Light Gray Canvas'
-            }),
-            makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
-              maxNativeZoom: 16,
-              pane: 'overlayPane',
-              opacity: 0.96
-            })
-          ])
+          makeSafeTileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxNativeZoom: 18,
+            className: 'tile-orbis-sade',
+            attribution: '&copy; OpenStreetMap'
+          })
       },
       standard: {
         shortLabel: 'Standart',
-        fullLabel: 'Standart (Renkli Sokak, Park & Bina)',
+        fullLabel: 'Standart (Renkli Sokak & Bina)',
         createLayer: () =>
           makeSafeTileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxNativeZoom: 19,
+            maxNativeZoom: 18,
             className: 'tile-standard-crisp',
             attribution: '&copy; OpenStreetMap contributors'
           })
       },
       satellite: {
         shortLabel: 'Uydu',
-        fullLabel: 'Uydu HD + Sokak İsimleri',
+        fullLabel: 'Uydu HD + Yol & Yer İsimleri',
         createLayer: () =>
           L.layerGroup([
             makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-              maxNativeZoom: 19,
+              maxNativeZoom: 18,
               className: 'tile-satellite-hd',
               attribution: '&copy; Esri World Imagery'
             }),
             makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
               maxNativeZoom: 18,
               pane: 'overlayPane',
-              opacity: 0.94
+              opacity: 0.92
             }),
             makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
               maxNativeZoom: 18,
               pane: 'overlayPane',
-              opacity: 0.96
+              opacity: 1
             })
           ])
       },
       topo: {
         shortLabel: 'Arazi',
-        fullLabel: 'Arazi + Sokak Detayı',
+        fullLabel: 'Arazi + Yer İsimleri',
         createLayer: () =>
           L.layerGroup([
             makeSafeTileLayer('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', {
               subdomains: 'abc',
-              maxNativeZoom: 17,
+              maxNativeZoom: 16,
               attribution: '&copy; OpenTopoMap'
             }),
-            makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}', {
-              maxNativeZoom: 17,
+            makeSafeTileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', {
+              maxNativeZoom: 18,
               pane: 'overlayPane',
-              opacity: 0.72
+              opacity: 0.95
             })
           ])
       }
@@ -1644,15 +1684,29 @@
 
     const map = L.map('map', {
       center: [DEFAULT_CENTER.lat, DEFAULT_CENTER.lng],
-      zoom: 15,
+      zoom: 16,
       minZoom: 3,
-      maxZoom: 20,
+      maxZoom: 21,
       zoomControl: false,
-      doubleClickZoom: false,
-      zoomSnap: 0.05,
+      dragging: true,
+      touchZoom: true,
+      scrollWheelZoom: true,
+      doubleClickZoom: true,
+      tap: false,
+      bounceAtZoomLimits: false,
+      inertia: true,
+      inertiaDeceleration: 3000,
+      zoomSnap: 0.25,
+      zoomDelta: 0.5,
+      wheelPxPerZoomLevel: 120,
       zoomAnimation: true,
       attributionControl: true
     });
+
+    // Kayıtlı Konumlar (Ev, İş, Okul) her zaman ön planda okunur kalsın diye yüksek z-indexli özel katman
+    const zonesPane = map.createPane('orbisZonesPane');
+    zonesPane.style.zIndex = '750';
+    zonesPane.style.pointerEvents = 'auto';
 
     const instantiatedLayers = {
       orbis_light: MAP_LAYERS.orbis_light.createLayer(),
@@ -1675,6 +1729,7 @@
       document.getElementById('header-layer-label').textContent = MAP_LAYERS[layerKey].shortLabel;
       document.getElementById('active-layer-badge').textContent = MAP_LAYERS[layerKey].fullLabel;
       updateMapLayerButtons();
+      map.invalidateSize({ animate: false });
     }
 
     function updateMapLayerButtons() {
@@ -1687,131 +1742,7 @@
     }
 
     /* =========================================================================
-       8. PÜRÜZSÜZ TEK ELLE YAKINLAŞTIRMA (AŞAĞI ÇEK = YAKINLAŞTIR, YUKARI = UZAKLAŞTIR)
-       ========================================================================= */
-    const mapEl = document.getElementById('map');
-    const resetTiltBtn = document.getElementById('btn-reset-tilt');
-    const tiltAngleBadge = document.getElementById('tilt-angle-badge');
-
-    let mapPitchDeg = 0;
-    let lastSingleTapTime = 0;
-    let lastSingleTapPos = { x: 0, y: 0 };
-
-    let oneHandZoomActive = false;
-    let oneHandStartY = 0;
-    let oneHandStartZoom = 15;
-    let oneHandLatestY = 0;
-    let oneHandRafScheduled = false;
-    let oneHandAnchorLatLng = null;
-
-    let twoFingerTiltActive = false;
-    let twoFingerStartAvgY = 0;
-    let twoFingerStartDist = 0;
-    let twoFingerStartPitch = 0;
-
-    function applyMapTilt(deg) {
-      mapPitchDeg = Math.max(0, Math.min(46, deg));
-      if (mapPitchDeg <= 1) {
-        mapPitchDeg = 0;
-        mapEl.style.transform = 'rotateX(0deg) scale(1)';
-        resetTiltBtn.classList.add('hidden');
-      } else {
-        const scaleCompensation = 1 + (mapPitchDeg / 46) * 0.22;
-        mapEl.style.transform = `rotateX(${mapPitchDeg.toFixed(1)}deg) scale(${scaleCompensation.toFixed(3)})`;
-        tiltAngleBadge.textContent = `${Math.round(mapPitchDeg)}°`;
-        resetTiltBtn.classList.remove('hidden');
-      }
-    }
-
-    resetTiltBtn.addEventListener('click', () => applyMapTilt(0));
-
-    function updateOneHandZoomFrame() {
-      oneHandRafScheduled = false;
-      if (!oneHandZoomActive) return;
-      // Aşağı çekince deltaY pozitif olur -> zoom artar (yakınlaşır)
-      // Yukarı çekince deltaY negatif olur -> zoom azalır (uzaklaşır)
-      const deltaY = oneHandLatestY - oneHandStartY;
-      const targetZoom = Math.max(3, Math.min(20, oneHandStartZoom + deltaY / 95));
-      map.setZoomAround(oneHandAnchorLatLng, targetZoom, { animate: false });
-    }
-
-    mapEl.addEventListener('touchstart', (e) => {
-      if (e.touches.length === 1) {
-        twoFingerTiltActive = false;
-        const t = e.touches[0];
-        const now = Date.now();
-        const distSinceTap = Math.hypot(t.clientX - lastSingleTapPos.x, t.clientY - lastSingleTapPos.y);
-
-        if (now - lastSingleTapTime <= 340 && distSinceTap <= 46) {
-          oneHandZoomActive = true;
-          oneHandStartY = t.clientY;
-          oneHandLatestY = t.clientY;
-          oneHandStartZoom = map.getZoom();
-
-          const rect = mapEl.getBoundingClientRect();
-          const containerPt = L.point(t.clientX - rect.left, t.clientY - rect.top);
-          oneHandAnchorLatLng = map.containerPointToLatLng(containerPt);
-
-          map.dragging.disable();
-          map.touchZoom.disable();
-          e.preventDefault();
-          lastSingleTapTime = 0;
-        } else {
-          lastSingleTapTime = now;
-          lastSingleTapPos = { x: t.clientX, y: t.clientY };
-        }
-      } else if (e.touches.length === 2) {
-        oneHandZoomActive = false;
-        const t0 = e.touches[0];
-        const t1 = e.touches[1];
-        twoFingerTiltActive = true;
-        twoFingerStartAvgY = (t0.clientY + t1.clientY) / 2;
-        twoFingerStartDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-        twoFingerStartPitch = mapPitchDeg;
-      }
-    }, { passive: false });
-
-    mapEl.addEventListener('touchmove', (e) => {
-      if (oneHandZoomActive && e.touches.length === 1) {
-        e.preventDefault();
-        oneHandLatestY = e.touches[0].clientY;
-        if (!oneHandRafScheduled) {
-          oneHandRafScheduled = true;
-          requestAnimationFrame(updateOneHandZoomFrame);
-        }
-        return;
-      }
-
-      if (twoFingerTiltActive && e.touches.length === 2) {
-        const t0 = e.touches[0];
-        const t1 = e.touches[1];
-        const currentAvgY = (t0.clientY + t1.clientY) / 2;
-        const currentDist = Math.hypot(t1.clientX - t0.clientX, t1.clientY - t0.clientY);
-        const verticalDrag = currentAvgY - twoFingerStartAvgY;
-        const pinchDelta = Math.abs(currentDist - twoFingerStartDist);
-
-        if (Math.abs(verticalDrag) > 14 && Math.abs(verticalDrag) > pinchDelta * 1.15) {
-          e.preventDefault();
-          const nextPitch = twoFingerStartPitch + verticalDrag / 4.2;
-          applyMapTilt(nextPitch);
-        }
-      }
-    }, { passive: false });
-
-    mapEl.addEventListener('touchend', (e) => {
-      if (oneHandZoomActive && e.touches.length === 0) {
-        oneHandZoomActive = false;
-        oneHandRafScheduled = false;
-        map.dragging.enable();
-        map.touchZoom.enable();
-      }
-      if (e.touches.length < 2) {
-        twoFingerTiltActive = false;
-      }
-    });
-
-    /* =========================================================================
-       9. HARİTA ÜZERİNDEKİ LOKASYON İŞARETÇİLERİ & ÖN PLANDA BEKLEME ETİKETLERİ
+       8. HARİTA ÜZERİNDEKİ LOKASYON İŞARETÇİLERİ & ÖN PLANDA YEŞİL KONUM İŞARETLERİ
        ========================================================================= */
     const mapLayersRegistry = {
       userPins: {},
@@ -1829,7 +1760,14 @@
 
       const isMoving = !user.paused && (user.speedKmh || 0) >= 2.5;
       const speedBadge = user.paused ? 'Duraklatıldı' : isMoving ? `${Math.round(user.speedKmh)} km/s` : 'Sabit';
-      const batTag = typeof user.batteryLevel === 'number' ? ` • %${user.batteryLevel}` : '';
+
+      let batTagHtml = '';
+      if (typeof user.batteryLevel === 'number') {
+        batTagHtml = user.batteryCharging
+          ? ` • %${user.batteryLevel} ${getChargingLightningSvg('w-3 h-3', 'text-amber-300')}`
+          : ` • %${user.batteryLevel}`;
+      }
+
       const pinColor = user.color || '#0284C7';
       const symKey = user.symbol || 'initials';
 
@@ -1842,11 +1780,11 @@
         : '';
 
       const html = `
-        <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%); width: 176px;">
+        <div class="relative flex flex-col items-center" style="transform: translate(-50%, -100%); transform-origin: 50% 100%; width: 192px;">
           <div class="pin-label-pill mb-1 px-2.5 py-1 rounded-full flex items-center gap-1.5 whitespace-nowrap">
             <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${pinColor}; border: 1px solid #FFFFFF;"></span>
             <span class="text-[11px] font-extrabold" style="color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.9);">${escapeHtml(user.name)}</span>
-            <span class="text-[10px] font-mono font-bold" style="color: #7DD3FC;">${speedBadge}${distText}${batTag}</span>
+            <span class="text-[10px] font-mono font-bold inline-flex items-center gap-0.5" style="color: #7DD3FC;">${speedBadge}${distText}${batTagHtml}</span>
           </div>
           <div class="relative w-11 h-[54px] flex items-center justify-center">
             ${pulseElement}
@@ -1870,7 +1808,7 @@
       const durationStr = formatDurationMinutes(stop.durationMin);
       const pinColor = user.color || '#0284C7';
       const html = `
-        <div class="relative flex flex-col items-start pointer-events-auto" style="transform: translate(-12%, -138%); width: 168px; z-index: 950;">
+        <div class="relative flex flex-col items-start pointer-events-auto" style="transform: translate(-12%, -138%); transform-origin: 12% 100%; width: 168px; z-index: 680;">
           <div class="px-2.5 py-1 rounded-xl bg-slate-900 border-2 border-white shadow-lg text-white flex items-center gap-1.5 whitespace-nowrap">
             <span class="w-2 h-2 rounded-full shrink-0" style="background-color: ${pinColor}; border: 1px solid #FFFFFF;"></span>
             <span class="font-mono text-[10px] font-extrabold text-sky-300">${startClock}</span>
@@ -1934,7 +1872,7 @@
       todayStops.forEach((stop) => {
         const stopMarker = L.marker([stop.lat, stop.lng], {
           icon: createDwellStopIcon(user, stop),
-          zIndexOffset: 900
+          zIndexOffset: 650
         }).addTo(map);
         stopMarker.on('click', () => openPersonHistoryModal(user.code));
         mapLayersRegistry.dwellMarkers[user.code].push(stopMarker);
@@ -1962,32 +1900,43 @@
     }
 
     /* =========================================================================
-       10. HATASIZ GPS İZ MOTORU VE ARKA PLAN ÇALIŞMA SÜREKLİLİĞİ
+       9. GPS İZ MOTORU VE HER SANİYE (1000ms) ARKA PLAN KONUM TAKİBİ
        ========================================================================= */
     let initialMapCentered = false;
     let activeDwellCandidate = null;
     let pendingGpsAnchor = null;
 
     function initSelfProfile() {
+      const cachedGps = loadLastKnownGps();
       state.usersByCode[state.personalCode] = {
         uid: state.userId,
         code: state.personalCode,
         name: state.userName,
         color: state.userColor,
         symbol: state.userSymbol,
-        lat: null,
-        lng: null,
+        lat: cachedGps && typeof cachedGps.lat === 'number' ? cachedGps.lat : null,
+        lng: cachedGps && typeof cachedGps.lng === 'number' ? cachedGps.lng : null,
         speedKmh: 0,
-        totalDistanceM: 0,
+        totalDistanceM: cachedGps?.totalDistanceM || 0,
         accuracy: null,
         paused: state.isPaused,
+        online: true,
         batteryLevel: state.batteryShareEnabled ? state.batteryLevel : null,
         batteryCharging: state.batteryShareEnabled ? state.batteryCharging : false,
         updatedAt: Date.now(),
-        trail: [],
+        trail: Array.isArray(cachedGps?.trail) ? cachedGps.trail : [],
         dwellStops: [],
         zoneEvents: []
       };
+
+      const me = state.usersByCode[state.personalCode];
+      if (typeof me.lat === 'number' && typeof me.lng === 'number') {
+        renderUserOnMap(me);
+        if (!initialMapCentered) {
+          map.setView([me.lat, me.lng], 16);
+          initialMapCentered = true;
+        }
+      }
     }
 
     function processRealGpsPosition(pos) {
@@ -1995,7 +1944,7 @@
       const { latitude, longitude, accuracy, speed } = pos.coords;
       const now = Date.now();
 
-      if (typeof accuracy === 'number' && accuracy > 28) {
+      if (typeof accuracy === 'number' && accuracy > 80) {
         document.getElementById('gps-status-subtext').textContent = `GPS Netleştiriliyor (±${Math.round(accuracy)}m)`;
         return;
       }
@@ -2016,8 +1965,10 @@
         me.lng = longitude;
         me.accuracy = Math.round(accuracy || 8);
         me.speedKmh = 0;
+        me.online = true;
         me.updatedAt = now;
         me.trail.push({ lat: latitude, lng: longitude, time: now });
+        saveLastKnownGps(me.lat, me.lng, me.trail, me.totalDistanceM);
 
         activeDwellCandidate = { lat: latitude, lng: longitude, startTime: now, dateKey: todayKey, committedStopId: null };
 
@@ -2050,6 +2001,7 @@
       if (distMeters < minMoveThreshold) {
         pendingGpsAnchor = null;
         me.speedKmh = 0;
+        me.online = true;
         me.updatedAt = now;
         me.accuracy = Math.round(accuracy || 8);
       } else {
@@ -2071,11 +2023,13 @@
         me.speedKmh = computedSpeedKmh < 1.8 ? 0 : computedSpeedKmh;
         me.totalDistanceM += distMeters;
         me.accuracy = Math.round(accuracy || 8);
+        me.online = true;
         me.updatedAt = now;
         me.trail.push({ lat: latitude, lng: longitude, time: now });
         if (me.trail.length > 250) me.trail.shift();
       }
 
+      saveLastKnownGps(me.lat, me.lng, me.trail, me.totalDistanceM);
       evaluateDwellStopForSelf(me, me.lat, me.lng, now, todayKey);
       updateMyTelemetryHeader();
       syncMyProfileToCloud();
@@ -2131,41 +2085,115 @@
       navigator.geolocation.getCurrentPosition(
         processRealGpsPosition,
         () => {},
-        { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
+        { enableHighAccuracy: true, maximumAge: 1000, timeout: 8000 }
       );
     }
 
-    function startBackgroundKeepAliveLoop() {
-      if (state.backgroundTimerId) clearInterval(state.backgroundTimerId);
-      state.backgroundTimerId = setInterval(async () => {
-        if (!state.authenticated) return;
-        await queryDeviceBatteryHardware();
-        pollGpsOnce();
+    function flushLastKnownLocationOnAppExit() {
+      if (!state.authenticated) return;
+      const me = state.usersByCode[state.personalCode];
+      if (!me || typeof me.lat !== 'number' || typeof me.lng !== 'number') return;
 
-        const me = state.usersByCode[state.personalCode];
-        if (me && !me.paused && me.lat !== null && activeDwellCandidate) {
-          evaluateDwellStopForSelf(me, me.lat, me.lng, Date.now(), getTodayDateKey());
-        }
+      me.online = true;
+      me.updatedAt = Date.now();
+      saveLastKnownGps(me.lat, me.lng, me.trail, me.totalDistanceM);
+      syncMyProfileToCloud();
+
+      const cfg = window.__FIREBASE_CONFIG__;
+      if (cfg && cfg.projectId && cfg.apiKey) {
+        const docUrl = `https://firestore.googleapis.com/v1/projects/${cfg.projectId}/databases/(default)/documents/${getCollectionPath('users')}/${state.personalCode}?updateMask.fieldPaths=lat&updateMask.fieldPaths=lng&updateMask.fieldPaths=updatedAt&updateMask.fieldPaths=online&updateMask.fieldPaths=batteryLevel&updateMask.fieldPaths=batteryCharging&updateMask.fieldPaths=paused&key=${cfg.apiKey}`;
+        const body = JSON.stringify({
+          fields: {
+            lat: { doubleValue: me.lat },
+            lng: { doubleValue: me.lng },
+            updatedAt: { integerValue: String(Date.now()) },
+            online: { booleanValue: true },
+            paused: { booleanValue: Boolean(state.isPaused) },
+            batteryCharging: { booleanValue: Boolean(me.batteryCharging) },
+            batteryLevel: typeof me.batteryLevel === 'number'
+              ? { integerValue: String(me.batteryLevel) }
+              : { nullValue: null }
+          }
+        });
+        try {
+          fetch(docUrl, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+            keepalive: true
+          }).catch(() => {});
+        } catch {}
+      }
+    }
+
+    let lastCloudHeartbeatAt = 0;
+
+    async function runOneSecondBackgroundTick() {
+      if (!state.authenticated) return;
+      await queryDeviceBatteryHardware();
+      pollGpsOnce();
+
+      const now = Date.now();
+      const me = state.usersByCode[state.personalCode];
+      if (me && !me.paused && me.lat !== null && activeDwellCandidate) {
+        evaluateDwellStopForSelf(me, me.lat, me.lng, now, getTodayDateKey());
+      }
+
+      if (now - lastCloudHeartbeatAt >= 2000) {
+        lastCloudHeartbeatAt = now;
         syncMyProfileToCloud();
-        if (state.selectedDetailCode) {
-          renderPersonHistoryModalContent(state.selectedDetailCode);
-        }
-      }, 10000);
+      }
+
+      if (state.selectedDetailCode) {
+        renderPersonHistoryModalContent(state.selectedDetailCode);
+      }
+    }
+
+    function startBackgroundKeepAliveLoop() {
+      if (state.backgroundTimerId) {
+        clearInterval(state.backgroundTimerId);
+        state.backgroundTimerId = null;
+      }
+      if (state.backgroundWorker) {
+        try { state.backgroundWorker.terminate(); } catch {}
+        state.backgroundWorker = null;
+      }
+
+      try {
+        const workerCode = `setInterval(() => { self.postMessage('tick'); }, 1000);`;
+        const workerBlob = new Blob([workerCode], { type: 'application/javascript' });
+        state.backgroundWorker = new Worker(URL.createObjectURL(workerBlob));
+        state.backgroundWorker.onmessage = () => {
+          runOneSecondBackgroundTick();
+        };
+      } catch {
+        state.backgroundTimerId = setInterval(() => {
+          runOneSecondBackgroundTick();
+        }, 1000);
+      }
 
       document.addEventListener('visibilitychange', async () => {
         if (!state.authenticated) return;
         if (!document.hidden) {
           await requestScreenWakeLockIfPossible();
-          map.invalidateSize();
+          map.invalidateSize({ animate: false });
+          await queryDeviceBatteryHardware();
+          pollGpsOnce();
+          syncMyProfileToCloud();
+        } else {
+          flushLastKnownLocationOnAppExit();
         }
-        await queryDeviceBatteryHardware();
-        pollGpsOnce();
-        syncMyProfileToCloud();
       });
 
-      window.addEventListener('pagehide', () => {
-        if (state.authenticated) syncMyProfileToCloud();
+      window.addEventListener('focus', () => {
+        if (state.authenticated) {
+          queryDeviceBatteryHardware();
+          pollGpsOnce();
+        }
       });
+      window.addEventListener('resize', () => map.invalidateSize({ animate: false }));
+      window.addEventListener('pagehide', flushLastKnownLocationOnAppExit);
+      window.addEventListener('beforeunload', flushLastKnownLocationOnAppExit);
     }
 
     function startRealGpsTracking() {
@@ -2184,7 +2212,7 @@
           document.getElementById('gps-status-subtext').textContent =
             err.code === 1 ? 'Arka plan konum izni bekleniyor' : 'GPS sinyali alınamadı';
         },
-        { enableHighAccuracy: true, maximumAge: 1000, timeout: 12000 }
+        { enableHighAccuracy: true, maximumAge: 1000, timeout: 10000 }
       );
       pollGpsOnce();
       requestScreenWakeLockIfPossible();
@@ -2207,48 +2235,57 @@
     }
 
     /* =========================================================================
-       11. GÜVENLİK BÖLGELERİ GİRİŞ / ÇIKIŞ VAKTİ VE BİLDİRİM
+       10. KAYITLI KONUMLAR (ÖN PLANDA OKUNAKLI YEŞİL KONUM İŞARETİ + KONUM ADI)
        ========================================================================= */
+    const ZONE_TRIGGER_RADIUS_M = 80;
+
     function renderZoneOnMap(zone) {
       const center = [zone.lat, zone.lng];
       if (mapLayersRegistry.zones[zone.id]) {
-        mapLayersRegistry.zones[zone.id].circle.setLatLng(center);
-        mapLayersRegistry.zones[zone.id].circle.setRadius(zone.radius);
-        mapLayersRegistry.zones[zone.id].label.setLatLng(center);
+        mapLayersRegistry.zones[zone.id].marker.setLatLng(center);
         return;
       }
 
-      const circle = L.circle(center, {
-        radius: zone.radius,
-        color: '#059669',
-        weight: 2,
-        dashArray: '6, 6',
-        fillColor: '#10B981',
-        fillOpacity: 0.14
-      }).addTo(map);
-
-      const labelIcon = L.divIcon({
+      const greenPinIcon = L.divIcon({
         className: 'geofence-label-div',
         iconSize: [0, 0],
+        iconAnchor: [0, 0],
         html: `
-          <div style="transform: translate(-50%, -50%);" class="px-2.5 py-1 rounded-xl bg-forestDeep-900 text-white border border-emerald-300 shadow-md flex items-center gap-1.5 whitespace-nowrap">
-            <svg class="w-3 h-3 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <div style="transform: translate(-50%, -32px); transform-origin: 50% 32px; position: relative; z-index: 1500;" class="flex flex-col items-center pointer-events-auto cursor-pointer">
+            <svg width="30" height="36" viewBox="0 0 30 36" style="filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45));">
+              <path d="M15 1.5C7.9 1.5 2.2 7 2.2 13.8C2.2 22.1 12.7 32.3 14.3 33.8C14.7 34.2 15.3 34.2 15.7 33.8C17.3 32.3 27.8 22.1 27.8 13.8C27.8 7 22.1 1.5 15 1.5Z"
+                    fill="#059669" stroke="#FFFFFF" stroke-width="2.5" />
+              <circle cx="15" cy="13.5" r="4.5" fill="#FFFFFF" />
             </svg>
-            <span class="text-[10px] font-bold">${escapeHtml(zone.name)}</span>
-            <span class="text-[9px] font-mono text-emerald-200">(${zone.radius}m)</span>
+            <div class="zone-foreground-pill mt-1 px-3 py-1 rounded-full flex items-center gap-1.5 whitespace-nowrap">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 border border-white shrink-0"></span>
+              <span class="text-xs font-extrabold tracking-wide" style="color: #FFFFFF; text-shadow: 0 1px 2px rgba(0,0,0,0.9);">${escapeHtml(zone.name)}</span>
+            </div>
           </div>
         `
       });
 
-      const label = L.marker(center, { icon: labelIcon, interactive: false }).addTo(map);
-      mapLayersRegistry.zones[zone.id] = { circle, label };
+      const marker = L.marker(center, {
+        icon: greenPinIcon,
+        pane: 'orbisZonesPane',
+        zIndexOffset: 1500
+      }).addTo(map);
+
+      marker.on('click', () => {
+        const me = state.usersByCode[state.personalCode];
+        const distInfo = me && typeof me.lat === 'number'
+          ? ` (${formatDistanceText(haversineMeters(me.lat, me.lng, zone.lat, zone.lng))} mesafede)`
+          : '';
+        map.flyTo([zone.lat, zone.lng], 17, { duration: 0.75 });
+        showToast(`${zone.name} kayıtlı konumu${distInfo}`, 'emerald');
+      });
+
+      mapLayersRegistry.zones[zone.id] = { marker };
     }
 
     function removeZoneFromMap(zoneId) {
       if (mapLayersRegistry.zones[zoneId]) {
-        map.removeLayer(mapLayersRegistry.zones[zoneId].circle);
-        map.removeLayer(mapLayersRegistry.zones[zoneId].label);
+        map.removeLayer(mapLayersRegistry.zones[zoneId].marker);
         delete mapLayersRegistry.zones[zoneId];
       }
     }
@@ -2274,8 +2311,9 @@
       const todayKey = getTodayDateKey();
 
       Object.values(state.geofences).forEach((zone) => {
+        const triggerRadius = zone.radius || ZONE_TRIGGER_RADIUS_M;
         const dist = haversineMeters(user.lat, user.lng, zone.lat, zone.lng);
-        const inside = dist <= zone.radius;
+        const inside = dist <= triggerRadius;
         const key = `${user.code}_${zone.id}`;
         const prev = state.zonePresence[key];
 
@@ -2322,7 +2360,7 @@
     }
 
     /* =========================================================================
-       12. FIREBASE FIRESTORE HESAP, ONAYLI ARKADAŞLIK & CANLI SENKRONİZASYON
+       11. FIREBASE FIRESTORE HESAP, ONAYLI ARKADAŞLIK & CANLI SENKRONİZASYON
        ========================================================================= */
     async function initFirebaseEngine() {
       try {
@@ -2389,18 +2427,18 @@
       if (!state.firebaseReady || !state.db || !state.auth?.currentUser) return;
 
       const userDocRef = doc(state.db, getCollectionPath('users'), state.personalCode);
-      setDoc(userDocRef, {
+      const payload = {
         uid: state.userId,
         code: state.personalCode,
         name: me.name,
         color: me.color,
         symbol: me.symbol,
-        lat: me.lat,
-        lng: me.lng,
         speedKmh: me.speedKmh,
         totalDistanceM: me.totalDistanceM,
         accuracy: me.accuracy,
         paused: me.paused,
+        online: true,
+        signedOut: false,
         batteryLevel: me.batteryLevel,
         batteryCharging: me.batteryCharging,
         groupShareEnabled: state.groupShareEnabled,
@@ -2409,7 +2447,14 @@
         trail: me.trail.slice(-120),
         dwellStops: me.dwellStops.slice(-30),
         zoneEvents: (me.zoneEvents || []).slice(-40)
-      }, { merge: true }).catch(() => {});
+      };
+
+      if (typeof me.lat === 'number' && typeof me.lng === 'number') {
+        payload.lat = me.lat;
+        payload.lng = me.lng;
+      }
+
+      setDoc(userDocRef, payload, { merge: true }).catch(() => {});
     }
 
     function listenToMyConnectionsDoc() {
@@ -2422,6 +2467,18 @@
       state.myDocUnsubscriber = onSnapshot(myDocRef, (snap) => {
         if (!snap.exists()) return;
         const data = snap.data();
+
+        const me = state.usersByCode[state.personalCode];
+        if (me && me.lat === null && typeof data.lat === 'number' && typeof data.lng === 'number') {
+          me.lat = data.lat;
+          me.lng = data.lng;
+          if (Array.isArray(data.trail) && data.trail.length > 0) me.trail = data.trail;
+          renderUserOnMap(me);
+          if (!initialMapCentered) {
+            map.setView([me.lat, me.lng], 16);
+            initialMapCentered = true;
+          }
+        }
 
         if (Array.isArray(data.trackedCodes)) {
           let changed = false;
@@ -2460,7 +2517,6 @@
 
       const targetRef = doc(state.db, getCollectionPath('users'), targetCode);
       state.userUnsubscribers[targetCode] = onSnapshot(targetRef, (docSnap) => {
-        // Karşı taraf hesabını kalıcı olarak sildiyse veya belge kaldırıldıysa haritadan anında sil
         if (!docSnap.exists() || docSnap.data()?.deleted === true) {
           removeTrackedPerson(targetCode);
           return;
@@ -2663,7 +2719,7 @@
     }
 
     /* =========================================================================
-       13. SÜRÜKLENEBİLİR ALT DURUM ÇUBUĞU
+       12. SÜRÜKLENEBİLİR ALT / YAN KONTROL ÇUBUĞU
        ========================================================================= */
     const bottomSheet = document.getElementById('bottom-sheet');
     const dragZone = document.getElementById('sheet-drag-zone');
@@ -2702,7 +2758,7 @@
       const deltaY = dragStartY - clientY;
       if (Math.abs(deltaY) > 5) dragMoved = true;
       const minH = 68;
-      const maxH = window.innerHeight * 0.82;
+      const maxH = window.innerHeight * 0.84;
       bottomSheet.style.height = `${Math.min(maxH, Math.max(minH, dragStartHeight + deltaY))}px`;
     }
 
@@ -2749,7 +2805,7 @@
     });
 
     /* =========================================================================
-       14. LİSTELER VE DETAY MODALI
+       13. LİSTELER VE DETAY MODALI
        ========================================================================= */
     function renderAllLists() {
       renderPeopleList();
@@ -2787,6 +2843,9 @@
         if (!hasCoords) {
           statusLabel = 'GPS Bekleniyor';
           statusClass = 'bg-amber-50 text-amber-700';
+        } else if (u.signedOut) {
+          statusLabel = 'Hesaptan Çıktı';
+          statusClass = 'bg-rose-50 text-rose-700';
         } else if (u.paused) {
           statusLabel = 'Duraklatıldı';
           statusClass = 'bg-amber-100 text-amber-800';
@@ -2795,9 +2854,12 @@
           statusClass = 'bg-forestDeep-100 text-forestDeep-700';
         }
 
-        const batteryBadge = typeof u.batteryLevel === 'number'
-          ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">%${u.batteryLevel}${u.batteryCharging ? ' Şarjda' : ''}</span>`
-          : '';
+        let batteryBadge = '';
+        if (typeof u.batteryLevel === 'number') {
+          batteryBadge = u.batteryCharging
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-amber-50 text-amber-800 border border-amber-300 inline-flex items-center gap-1">${getChargingLightningSvg('w-3 h-3', 'text-amber-500')} %${u.batteryLevel} Şarj oluyor</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200">%${u.batteryLevel}</span>`;
+        }
 
         return `
           <div data-person-code="${u.code}" class="person-row-card bg-white hover:bg-sky-50/60 border border-slate-200/90 rounded-2xl p-3 flex items-center justify-between gap-3 cursor-pointer transition active:scale-[0.99] shadow-sm">
@@ -2820,7 +2882,7 @@
 
             <div class="text-right shrink-0">
               <div class="font-mono text-xs font-extrabold text-slate-900">
-                ${!hasCoords || u.paused ? '--' : `${Math.round(u.speedKmh || 0)} km/s`}
+                ${!hasCoords || u.paused || u.signedOut ? '--' : `${Math.round(u.speedKmh || 0)} km/s`}
               </div>
               <div class="text-[10px] font-semibold text-slate-400 mt-0.5">
                 ${formatRelativeTime(u.updatedAt)}
@@ -2842,20 +2904,23 @@
       if (zones.length === 0) {
         container.innerHTML = `
           <p class="text-[11px] text-slate-400 text-center py-2">
-            Henüz güvenlik bölgesi eklenmedi. "+ Bölge Ekle" ile Ev veya İş alanı oluşturabilirsiniz.
+            Henüz işaretli konum yok. "+ Konum İşaretle" ile Ev veya İş noktanızı ekleyebilirsiniz.
           </p>
         `;
         return;
       }
 
       container.innerHTML = zones.map((z) => `
-        <div class="bg-sky-50/60 border border-sky-100 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
-          <div class="min-w-0">
-            <span class="text-xs font-extrabold text-slate-800 block truncate">${escapeHtml(z.name)}</span>
-            <span class="font-mono text-[10px] text-slate-500">Yarıçap: ${z.radius}m</span>
+        <div class="bg-forestDeep-50/70 border border-forestDeep-100 rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full bg-forestDeep-600 shrink-0"></span>
+            <div class="min-w-0">
+              <span class="text-xs font-extrabold text-slate-800 block truncate">${escapeHtml(z.name)}</span>
+              <span class="font-mono text-[10px] text-slate-500">${z.lat.toFixed(4)}, ${z.lng.toFixed(4)}</span>
+            </div>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button data-fly-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-sky-700 text-[10px] font-bold">Odakla</button>
+            <button data-fly-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-white border border-slate-200 text-forestDeep-700 text-[10px] font-bold">Odakla</button>
             <button data-del-zone="${z.id}" type="button" class="px-2 py-1 rounded-lg bg-rose-50 text-rose-600 text-[10px] font-bold">Sil</button>
           </div>
         </div>
@@ -2864,7 +2929,7 @@
       container.querySelectorAll('[data-fly-zone]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const z = state.geofences[btn.dataset.flyZone];
-          if (z) map.flyTo([z.lat, z.lng], 16, { duration: 0.8 });
+          if (z) map.flyTo([z.lat, z.lng], 17, { duration: 0.8 });
         });
       });
 
@@ -2902,13 +2967,21 @@
       }
 
       document.getElementById('history-person-name').textContent = user.name;
-      document.getElementById('history-battery-pill').textContent = formatBatteryBadgeText(user);
+      const batPillEl = document.getElementById('history-battery-pill');
+      batPillEl.innerHTML = formatBatteryBadgeHtml(user);
+      batPillEl.className = user.batteryCharging
+        ? 'px-2 py-0.5 rounded-full text-[10px] font-mono font-extrabold bg-amber-50 text-amber-800 border border-amber-300 inline-flex items-center gap-1'
+        : 'px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-sky-50 text-sky-700 border border-sky-200 inline-flex items-center gap-1';
+
       document.getElementById('history-last-update').textContent = hasCoords
         ? `Son güncelleme: ${formatRelativeTime(user.updatedAt)} (${user.lat.toFixed(5)}, ${user.lng.toFixed(5)})`
         : 'Henüz geçerli GPS konumu alınmadı';
 
       const pill = document.getElementById('history-status-pill');
-      if (user.paused) {
+      if (user.signedOut) {
+        pill.textContent = 'Hesaptan Çıktı';
+        pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800';
+      } else if (user.paused) {
         pill.textContent = 'Duraklatıldı';
         pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800';
       } else if ((user.speedKmh || 0) >= 2) {
@@ -2919,7 +2992,7 @@
         pill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
       }
 
-      document.getElementById('history-speed').textContent = !hasCoords || user.paused ? '--' : `${Math.round(user.speedKmh || 0)} km/s`;
+      document.getElementById('history-speed').textContent = !hasCoords || user.paused || user.signedOut ? '--' : `${Math.round(user.speedKmh || 0)} km/s`;
       document.getElementById('history-distance-apart').textContent = isMe
         ? 'Siz'
         : hasCoords && me && typeof me.lat === 'number'
@@ -2958,8 +3031,8 @@
       if (combined.length === 0) {
         timelineContainer.innerHTML = `
           <div class="bg-slate-50 border border-dashed border-slate-200 rounded-2xl p-4 text-center">
-            <p class="text-xs font-bold text-slate-600">Bugün henüz bölge giriş/çıkış veya bekleme kaydı oluşmadı</p>
-            <p class="text-[11px] text-slate-400 mt-1">Ev veya İş gibi bölgelere giriş/çıkış vakitleri burada saat bilgisiyle görünür.</p>
+            <p class="text-xs font-bold text-slate-600">Bugün henüz konum giriş/çıkış veya bekleme kaydı oluşmadı</p>
+            <p class="text-[11px] text-slate-400 mt-1">Ev veya İş gibi işaretli konumlara giriş/çıkış vakitleri burada saat bilgisiyle görünür.</p>
           </div>
         `;
       } else {
@@ -2998,7 +3071,7 @@
     }
 
     /* =========================================================================
-       15. GİRİŞ / KAYIT EKRANI & CİHAZ İZİNLERİ
+       14. GİRİŞ / KAYIT EKRANI & CİHAZ İZİNLERİ
        ========================================================================= */
     function updateAuthTabUI() {
       const tabLogin = document.getElementById('tab-login');
@@ -3057,7 +3130,7 @@
       Object.values(state.geofences).forEach((z) => renderZoneOnMap(z));
       renderAllLists();
 
-      setTimeout(() => map.invalidateSize(), 120);
+      setTimeout(() => map.invalidateSize({ animate: false }), 120);
 
       requestPermissionsAfterAuth().then(() => {
         syncMyProfileToCloud();
@@ -3159,7 +3232,7 @@
     });
 
     /* =========================================================================
-       16. İŞARETÇİ ÖZELLEŞTİRME, ŞİFRE ONAYI, ÇIKIŞ ONAYI & HESABI KALICI SİL
+       15. İŞARETÇİ ÖZELLEŞTİRME, ŞİFRE ONAYI, ÇIKIŞ ONAYI & HESABI KALICI SİL
        ========================================================================= */
     function renderProfileModalPickers() {
       const previewBadge = document.getElementById('pin-live-preview-badge');
@@ -3348,7 +3421,16 @@
       }
     });
 
-    function cleanupSessionAndReturnToAuth() {
+    async function cleanupSessionAndReturnToAuth() {
+      if (state.firebaseReady && state.db && state.auth?.currentUser && state.personalCode) {
+        await setDoc(doc(state.db, getCollectionPath('users'), state.personalCode), {
+          signedOut: true,
+          online: false,
+          speedKmh: 0,
+          updatedAt: Date.now()
+        }, { merge: true }).catch(() => {});
+      }
+
       Object.values(state.userUnsubscribers).forEach((unsub) => {
         try { unsub(); } catch {}
       });
@@ -3364,6 +3446,10 @@
       if (state.backgroundTimerId) {
         clearInterval(state.backgroundTimerId);
         state.backgroundTimerId = null;
+      }
+      if (state.backgroundWorker) {
+        try { state.backgroundWorker.terminate(); } catch {}
+        state.backgroundWorker = null;
       }
       if (state.wakeLockSentinel) {
         state.wakeLockSentinel.release().catch(() => {});
@@ -3389,12 +3475,11 @@
       document.getElementById('modal-confirm-logout').classList.add('hidden');
     });
 
-    document.getElementById('btn-confirm-logout').addEventListener('click', () => {
+    document.getElementById('btn-confirm-logout').addEventListener('click', async () => {
       document.getElementById('modal-confirm-logout').classList.add('hidden');
-      cleanupSessionAndReturnToAuth();
+      await cleanupSessionAndReturnToAuth();
     });
 
-    // Hesabı Kalıcı Sil — Şifre onayıyla hem kendi kaydını hem karşı tarafın haritasındaki işaretçiyi siler
     document.getElementById('btn-open-delete-account-modal').addEventListener('click', () => {
       document.getElementById('delete-account-password').value = '';
       document.getElementById('delete-account-error').classList.add('hidden');
@@ -3432,14 +3517,12 @@
       saveAccountsMap(accounts);
 
       if (state.firebaseReady && state.db && state.auth?.currentUser) {
-        // 1. Karşı taraftaki kullanıcıların takip listelerinden kendi kodumuzu çıkar
         for (const peerCode of peersToNotify) {
           const peerRef = doc(state.db, getCollectionPath('users'), peerCode);
           await updateDoc(peerRef, {
             trackedCodes: arrayRemove(codeToDelete)
           }).catch(() => {});
         }
-        // 2. Hesap ve kullanıcı konum belgelerini kalıcı sil
         await deleteDoc(doc(state.db, getCollectionPath('accounts'), usernameToDelete)).catch(() => {});
         await deleteDoc(doc(state.db, getCollectionPath('users'), codeToDelete)).catch(() => {});
       }
@@ -3447,11 +3530,11 @@
       confirmBtn.disabled = false;
       document.getElementById('modal-confirm-delete-account').classList.add('hidden');
       document.getElementById('modal-account-settings').classList.add('hidden');
-      cleanupSessionAndReturnToAuth();
+      await cleanupSessionAndReturnToAuth();
     });
 
     /* =========================================================================
-       17. DİĞER BUTON VE ETKİLEŞİM OLAYLARI
+       16. DİĞER BUTON VE ETKİLEŞİM OLAYLARI
        ========================================================================= */
     function showToast(message, tone = 'sky') {
       const container = document.getElementById('toast-container');
@@ -3520,7 +3603,7 @@
     document.getElementById('btn-focus-me').addEventListener('click', () => {
       const me = state.usersByCode[state.personalCode];
       if (me && typeof me.lat === 'number') {
-        map.flyTo([me.lat, me.lng], 16, { duration: 0.85 });
+        map.flyTo([me.lat, me.lng], 17, { duration: 0.85 });
       } else {
         showToast('Henüz GPS konumu alınmadı, lütfen konum izni verin', 'amber');
       }
@@ -3532,9 +3615,9 @@
         .map((u) => [u.lat, u.lng]);
 
       if (validPoints.length > 1) {
-        map.fitBounds(L.latLngBounds(validPoints), { padding: [65, 65], maxZoom: 16 });
+        map.fitBounds(L.latLngBounds(validPoints), { padding: [65, 65], maxZoom: 17 });
       } else if (validPoints.length === 1) {
-        map.flyTo(validPoints[0], 16, { duration: 0.85 });
+        map.flyTo(validPoints[0], 17, { duration: 0.85 });
       }
     });
 
@@ -3629,7 +3712,7 @@
       syncMyProfileToCloud();
       renderAllLists();
       document.getElementById('modal-confirm-clear').classList.add('hidden');
-      showToast('Tüm rota izleri ve bölge/bekleme kayıtları temizlendi', 'sky');
+      showToast('Tüm rota izleri ve konum/bekleme kayıtları temizlendi', 'sky');
     });
 
     document.getElementById('btn-close-history-modal').addEventListener('click', () => {
@@ -3676,10 +3759,6 @@
       });
     });
 
-    document.getElementById('input-zone-radius').addEventListener('input', (e) => {
-      document.getElementById('zone-radius-readout').textContent = `${e.target.value} m`;
-    });
-
     document.getElementById('btn-zone-my-gps').addEventListener('click', () => {
       const me = state.usersByCode[state.personalCode];
       const base = me && typeof me.lat === 'number' ? { lat: me.lat, lng: me.lng } : map.getCenter();
@@ -3708,31 +3787,30 @@
     });
 
     document.getElementById('btn-save-zone').addEventListener('click', () => {
-      const name = document.getElementById('input-zone-name').value.trim() || 'Güvenlik Bölgesi';
-      const radius = parseInt(document.getElementById('input-zone-radius').value, 10) || 150;
+      const name = document.getElementById('input-zone-name').value.trim() || 'Ev';
       const coords = state.pendingZoneCoords || map.getCenter();
 
       const id = 'zone_' + Date.now();
-      const zoneObj = { id, name, lat: coords.lat, lng: coords.lng, radius };
+      const zoneObj = { id, name, lat: coords.lat, lng: coords.lng, radius: ZONE_TRIGGER_RADIUS_M };
       state.geofences[id] = zoneObj;
       renderZoneOnMap(zoneObj);
       persistAccountState();
 
       Object.values(state.usersByCode).forEach((u) => {
         if (typeof u.lat === 'number') {
-          state.zonePresence[`${u.code}_${id}`] = haversineMeters(u.lat, u.lng, zoneObj.lat, zoneObj.lng) <= radius;
+          state.zonePresence[`${u.code}_${id}`] = haversineMeters(u.lat, u.lng, zoneObj.lat, zoneObj.lng) <= ZONE_TRIGGER_RADIUS_M;
         }
       });
 
       document.getElementById('input-zone-name').value = '';
       document.getElementById('modal-create-zone').classList.add('hidden');
       renderZonesCompactList();
-      map.flyTo([coords.lat, coords.lng], 16, { duration: 0.8 });
-      showToast(`"${name}" (${radius}m) güvenlik bölgesi eklendi`, 'emerald');
+      map.flyTo([coords.lat, coords.lng], 17, { duration: 0.8 });
+      showToast(`"${name}" yeşil konum işareti haritaya eklendi`, 'emerald');
     });
 
     /* =========================================================================
-       18. BAŞLANGIÇ YÜKLEMESİ
+       17. BAŞLANGIÇ YÜKLEMESİ
        ========================================================================= */
     window.addEventListener('DOMContentLoaded', async () => {
       updateAuthTabUI();
