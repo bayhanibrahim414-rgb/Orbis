@@ -272,7 +272,7 @@
       </form>
 
       <p class="text-[11px] text-center text-slate-400 leading-relaxed">
-        Uygulamadan çıksanız bile konum adımlarınız ve Web Push bildirim senkronizasyonu aktif kalır.
+        Uygulamadan çıksanız bile konum adımlarınız ve bildirim senkronizasyonu aktif kalır.
       </p>
     </div>
   </div>
@@ -298,7 +298,7 @@
       </div>
     </div>
 
-    <!-- ÜST YÜZEN GELEN İSTEK KARTI (KARŞI TARAFA ANINDA GÖRÜNÜR) -->
+    <!-- ÜST YÜZEN GELEN İSTEK KARTI -->
     <div id="floating-request-banner" class="hidden fixed top-16 sm:top-20 left-3 right-3 z-35 pointer-events-none flex flex-col items-center gap-2"></div>
 
     <div id="toast-container" class="fixed top-20 left-3 right-3 z-40 pointer-events-none flex flex-col items-center gap-2"></div>
@@ -393,7 +393,7 @@
         <!-- BİLDİRİM İZNİ UYARI ÇUBUĞU -->
         <div id="notif-permission-banner" class="hidden bg-sky-600 text-white rounded-2xl p-3 shadow-sm flex items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <p class="text-xs font-extrabold">Web Push Bildirimleri Kapalı</p>
+            <p class="text-xs font-extrabold">Bildirim Paneli Uyarıları Kapalı</p>
             <p class="text-[10px] text-sky-100">Arkadaşlık istekleri ve konum ayrılışlarının bildirimi için izin verin</p>
           </div>
           <button id="btn-banner-enable-notif" type="button" class="px-3 py-1.5 rounded-xl bg-white text-sky-900 hover:bg-sky-50 text-[11px] font-extrabold transition shrink-0">
@@ -476,7 +476,7 @@
                 İstek Gönder
               </button>
             </div>
-            <p class="text-[10px] text-slate-400 mt-1 px-0.5">İstek gönderildiğinde karşı tarafa anında arkadaşlık isteği ve Web Push bildirimi gider.</p>
+            <p class="text-[10px] text-slate-400 mt-1 px-0.5">İstek gönderildiğinde karşı tarafa anında arkadaşlık isteği ve push bildirimi gider.</p>
           </div>
 
           <!-- PİL İZNİ VE ANLIK ŞARJ DURUMU -->
@@ -853,7 +853,7 @@
       <div class="flex items-center justify-between">
         <div>
           <h3 class="text-base font-extrabold text-slate-900">Ayarlar</h3>
-          <p class="text-xs text-slate-500">Web Push bildirimleri, özel uyarı sesi, pil izni ve hesap</p>
+          <p class="text-xs text-slate-500">Ana ekran bildirimleri, özel uyarı sesi, pil izni ve hesap</p>
         </div>
         <button id="btn-close-settings-modal" type="button" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
@@ -864,8 +864,8 @@
       <div class="bg-sky-50/75 border border-sky-200/80 rounded-2xl p-3.5 space-y-3">
         <div class="flex items-center justify-between">
           <div>
-            <h4 class="text-xs font-extrabold text-slate-900">Web Push Bildirim & Özel Ses Ayarları</h4>
-            <p class="text-[10px] text-slate-500">Uygulama kapalıyken bile istek ve konum bildirimleri cihazınıza düşer</p>
+            <h4 class="text-xs font-extrabold text-slate-900">Bildirim & Özel Ses Ayarları</h4>
+            <p class="text-[10px] text-slate-500">Arkadaş istekleri ve konum ayrılış/varışları bildirim paneline düşer</p>
           </div>
           <button id="btn-toggle-notif-master" type="button" class="px-3 py-1.5 rounded-xl text-xs font-extrabold transition">Tümü Açık</button>
         </div>
@@ -873,7 +873,7 @@
         <div id="notif-sub-controls" class="space-y-2 pt-2 border-t border-sky-200/60">
           <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2.5 border border-sky-100">
             <div class="min-w-0">
-              <p class="text-xs font-bold text-slate-800">Sistem Bildirim Çubuğu & Push</p>
+              <p class="text-xs font-bold text-slate-800">Sistem Bildirim Çubuğu</p>
               <p id="settings-os-notif-status" class="text-[10px] text-slate-500">Bildirim panelinden uyarı almak için izin verin</p>
             </div>
             <button id="btn-request-os-notif-in-settings" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-600 text-white text-[11px] font-extrabold shrink-0 transition">İzin Ver</button>
@@ -890,7 +890,7 @@
           <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-3 py-2 border border-sky-100">
             <div class="min-w-0">
               <p class="text-xs font-bold text-slate-800">Karşı Tarafa Bildirim Gitsin</p>
-              <p class="text-[10px] text-slate-500">Konumdan ayrıldığınızda karşı tarafa anında Push gönderilir</p>
+              <p class="text-[10px] text-slate-500">Konumdan ayrıldığınızda karşı tarafa anında push bildirimi gönderilir</p>
             </div>
             <button id="btn-toggle-notif-peer" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-extrabold shrink-0 transition">Açık</button>
           </div>
@@ -1063,7 +1063,7 @@
     </div>
   </div>
 
-  <!-- ORBIS FIREBASE & CLOUDFLARE WORKER WEB PUSH AYARLARI -->
+  <!-- ORBIS FIREBASE & CLOUDFLARE WORKER AYARLARI -->
   <script>
     window.__FIREBASE_CONFIG__ = {
       apiKey: "AIzaSyCE7mAHzoE0N0sYH2J9_eje9cJgpac6sbE",
@@ -1106,160 +1106,11 @@
     const SEEN_ALERTS_KEY = 'orbis_seen_alerts_v1';
 
     /* =========================================================================
-       1. PWA MANIFEST, CLOUDFLARE WEB PUSH ABONELİĞİ VE SERVICE WORKER
+       1. PWA MANIFEST, GERÇEK sw.js KAYDI VE WEB PUSH ABONELİK YÖNETİMİ
        ========================================================================= */
     let swRegistrationRef = null;
     let deferredInstallPrompt = null;
-    let activePushSubscriptionJson = null;
-
-    function urlBase64ToUint8Array(base64String) {
-      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
-      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
-      const rawData = window.atob(base64);
-      const outputArray = new Uint8Array(rawData.length);
-      for (let i = 0; i < rawData.length; ++i) {
-        outputArray[i] = rawData.charCodeAt(i);
-      }
-      return outputArray;
-    }
-
-    function getPushWorkerBaseUrl() {
-      return (window.__ORBIS_PUSH_WORKER_URL__ || 'https://orbis-push.bayhanibrahim414.workers.dev').replace(/\/+$/, '');
-    }
-
-    async function registerWebPushSubscriptionWithWorker(forceResubscribe = false) {
-      try {
-        if (!state.authenticated || !state.personalCode) return null;
-        if (!('serviceWorker' in navigator) || !('PushManager' in window)) return null;
-        if ('Notification' in window && Notification.permission !== 'granted') return null;
-        if (!state.notifMasterEnabled || !state.notifToSelfEnabled) return null;
-
-        const vapidKey = (window.__FIREBASE_VAPID_KEY__ || '').trim();
-        if (!vapidKey) return null;
-
-        const reg = swRegistrationRef || (await navigator.serviceWorker.ready.catch(() => null));
-        if (!reg || !reg.pushManager) return null;
-
-        let subscription = await reg.pushManager.getSubscription();
-        if (subscription && forceResubscribe) {
-          try { await subscription.unsubscribe(); } catch {}
-          subscription = null;
-        }
-
-        if (!subscription) {
-          subscription = await reg.pushManager.subscribe({
-            userVisibleOnly: true,
-            applicationServerKey: urlBase64ToUint8Array(vapidKey)
-          });
-        }
-
-        const subJson = subscription.toJSON();
-        activePushSubscriptionJson = subJson;
-
-        const workerBase = getPushWorkerBaseUrl();
-        const subscribePayload = {
-          action: 'subscribe',
-          personalCode: state.personalCode,
-          userId: state.userId,
-          userName: state.userName,
-          subscription: subJson,
-          updatedAt: Date.now()
-        };
-
-        fetch(`${workerBase}/subscribe`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(subscribePayload),
-          keepalive: true
-        }).catch(() => {});
-
-        if (state.firebaseReady && state.db && state.auth?.currentUser) {
-          setDoc(doc(state.db, getCollectionPath('users'), state.personalCode), {
-            pushSubscription: subJson,
-            pushEndpoint: subJson.endpoint || '',
-            pushUpdatedAt: Date.now()
-          }, { merge: true }).catch(() => {});
-        }
-
-        updateNotificationSettingsUI();
-        return subJson;
-      } catch {
-        return null;
-      }
-    }
-
-    async function unregisterWebPushSubscriptionFromWorker(targetCode = state.personalCode) {
-      try {
-        const reg = swRegistrationRef || (await navigator.serviceWorker?.ready?.catch(() => null));
-        let endpoint = activePushSubscriptionJson?.endpoint || '';
-        if (reg && reg.pushManager) {
-          const existingSub = await reg.pushManager.getSubscription();
-          if (existingSub) {
-            endpoint = existingSub.endpoint || endpoint;
-            await existingSub.unsubscribe().catch(() => {});
-          }
-        }
-        activePushSubscriptionJson = null;
-
-        if (targetCode) {
-          const workerBase = getPushWorkerBaseUrl();
-          fetch(`${workerBase}/unsubscribe`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              action: 'unsubscribe',
-              personalCode: targetCode,
-              endpoint
-            }),
-            keepalive: true
-          }).catch(() => {});
-
-          if (state.firebaseReady && state.db && state.auth?.currentUser) {
-            setDoc(doc(state.db, getCollectionPath('users'), targetCode), {
-              pushSubscription: null,
-              pushEndpoint: ''
-            }, { merge: true }).catch(() => {});
-          }
-        }
-      } catch {}
-    }
-
-    async function sendPushNotificationViaWorker({ toCode, title, body, type = 'alert', tag = '' }) {
-      if (!toCode || toCode === state.personalCode) return;
-      const workerBase = getPushWorkerBaseUrl();
-      let targetSubscription = state.usersByCode[toCode]?.pushSubscription || null;
-
-      if (!targetSubscription && state.firebaseReady && state.db && state.auth?.currentUser) {
-        try {
-          const snap = await readDocStrict(doc(state.db, getCollectionPath('users'), toCode));
-          if (snap.exists() && snap.data()?.pushSubscription) {
-            targetSubscription = snap.data().pushSubscription;
-          }
-        } catch {}
-      }
-
-      const payload = {
-        action: 'send',
-        toCode,
-        fromCode: state.personalCode,
-        fromName: state.userName,
-        title,
-        body,
-        type,
-        tag: tag || `orbis_${type}_${Date.now()}`,
-        icon: renderAppLogoDataUrl(192),
-        url: window.location.origin + window.location.pathname,
-        subscription: targetSubscription,
-        timestamp: Date.now()
-      };
-
-      fetch(`${workerBase}/send`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-        keepalive: true
-      }).catch(() => {});
-    }
+    let currentPushSubscription = null;
 
     function isRunningAsInstalledApp() {
       return (
@@ -1325,6 +1176,111 @@
       return canvas.toDataURL('image/png');
     }
 
+    function urlBase64ToUint8Array(base64String) {
+      const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+      const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+      const rawData = window.atob(base64);
+      const outputArray = new Uint8Array(rawData.length);
+      for (let i = 0; i < rawData.length; ++i) {
+        outputArray[i] = rawData.charCodeAt(i);
+      }
+      return outputArray;
+    }
+
+    async function syncPushSubscriptionToWorkerAndFirestore(sub) {
+      if (!sub) return;
+      const subJson = typeof sub.toJSON === 'function' ? sub.toJSON() : sub;
+      currentPushSubscription = subJson;
+
+      const workerUrl = (window.__ORBIS_PUSH_WORKER_URL__ || '').replace(/\/+$/, '');
+      if (workerUrl && state.personalCode) {
+        try {
+          await fetch(`${workerUrl}/subscribe`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              code: state.personalCode,
+              userName: state.userName,
+              subscription: subJson,
+              updatedAt: Date.now()
+            })
+          });
+        } catch {}
+      }
+
+      if (state.firebaseReady && state.db && state.auth?.currentUser && state.personalCode) {
+        try {
+          await setDoc(
+            doc(state.db, getCollectionPath('users'), state.personalCode),
+            { pushSubscription: subJson },
+            { merge: true }
+          );
+        } catch {}
+      }
+    }
+
+    async function ensurePushSubscription() {
+      const vapidKey = window.__FIREBASE_VAPID_KEY__;
+      if (!vapidKey || !('PushManager' in window)) return null;
+      if (!('Notification' in window) || Notification.permission !== 'granted') return null;
+
+      try {
+        const reg = swRegistrationRef || (await navigator.serviceWorker.ready);
+        if (!reg || !reg.pushManager) return null;
+        swRegistrationRef = reg;
+
+        let sub = await reg.pushManager.getSubscription();
+        if (!sub) {
+          sub = await reg.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(vapidKey)
+          });
+        }
+
+        if (sub) {
+          await syncPushSubscriptionToWorkerAndFirestore(sub);
+        }
+        return sub;
+      } catch {
+        return null;
+      }
+    }
+
+    async function sendWebPushToPeer(targetCode, title, body, tag = '') {
+      if (!targetCode || targetCode === state.personalCode) return;
+      if (!state.notifMasterEnabled || !state.notifToPeerEnabled) return;
+
+      const workerUrl = (window.__ORBIS_PUSH_WORKER_URL__ || '').replace(/\/+$/, '');
+      if (!workerUrl) return;
+
+      let targetSubscription = null;
+      if (state.firebaseReady && state.db && state.auth?.currentUser) {
+        try {
+          const snap = await readDocStrict(doc(state.db, getCollectionPath('users'), targetCode));
+          if (snap.exists() && snap.data()?.pushSubscription) {
+            targetSubscription = snap.data().pushSubscription;
+          }
+        } catch {}
+      }
+
+      try {
+        await fetch(`${workerUrl}/send`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            toCode: targetCode,
+            fromCode: state.personalCode,
+            fromName: state.userName,
+            title,
+            body,
+            tag: tag || `orbis-${Date.now()}`,
+            url: './',
+            subscription: targetSubscription
+          })
+        });
+      } catch {}
+    }
+
     function setupPwaManifestAndServiceWorker() {
       const icon192 = renderAppLogoDataUrl(192);
       const icon512 = renderAppLogoDataUrl(512);
@@ -1346,7 +1302,7 @@
         name: 'Orbis — Canlı Konum Takip Ağı',
         short_name: 'Orbis',
         description: 'Canlı konum paylaşımı, aile çemberi ve anlık bölge bildirim uygulaması',
-        start_url: window.location.href,
+        start_url: './',
         scope: './',
         display: 'standalone',
         display_override: ['window-controls-overlay', 'standalone', 'minimal-ui'],
@@ -1365,14 +1321,14 @@
             name: 'Canlı Konumumu Gör',
             short_name: 'Konumum',
             description: 'Haritada kendi konumuna odaklan',
-            url: window.location.href + '#focus-me',
+            url: './#focus-me',
             icons: [{ src: icon192, sizes: '192x192', type: 'image/png' }]
           },
           {
             name: 'Aile Çemberi Haritası',
             short_name: 'Çember',
             description: 'Tüm aile ve arkadaşları haritada gör',
-            url: window.location.href + '#fit-all',
+            url: './#fit-all',
             icons: [{ src: icon192, sizes: '192x192', type: 'image/png' }]
           }
         ],
@@ -1397,179 +1353,16 @@
       document.getElementById('dynamic-manifest').href = URL.createObjectURL(blob);
 
       if ('serviceWorker' in navigator) {
-        const swCode = `
-          let bgPollConfig = null;
-          let bgSeenIds = {};
-          let bgInterval = null;
-
-          self.addEventListener('install', () => self.skipWaiting());
-          self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
-          self.addEventListener('fetch', () => {});
-
-          self.addEventListener('push', (event) => {
-            let payload = {
-              title: 'Orbis — Canlı Konum Bildirimi',
-              body: 'Yeni bir konum veya arkadaşlık bildiriminiz var.',
-              icon: (bgPollConfig && bgPollConfig.icon) || '',
-              badge: (bgPollConfig && bgPollConfig.icon) || '',
-              tag: 'orbis-push-' + Date.now(),
-              url: './'
-            };
-
-            if (event.data) {
-              try {
-                const parsed = event.data.json();
-                payload = {
-                  title: parsed.title || parsed.notification?.title || payload.title,
-                  body: parsed.body || parsed.notification?.body || payload.body,
-                  icon: parsed.icon || parsed.notification?.icon || payload.icon,
-                  badge: parsed.badge || payload.badge,
-                  tag: parsed.tag || payload.tag,
-                  url: parsed.url || parsed.data?.url || payload.url,
-                  data: parsed.data || parsed
-                };
-              } catch (e) {
-                try {
-                  payload.body = event.data.text() || payload.body;
-                } catch {}
-              }
-            }
-
-            if (payload.tag) bgSeenIds[payload.tag] = Date.now();
-
-            event.waitUntil(
-              self.registration.showNotification(payload.title, {
-                body: payload.body,
-                icon: payload.icon,
-                badge: payload.badge,
-                tag: payload.tag,
-                renotify: true,
-                requireInteraction: true,
-                vibrate: [240, 100, 240],
-                data: { url: payload.url, raw: payload.data }
-              })
-            );
-          });
-
-          async function checkCloudInBackground() {
-            if (!bgPollConfig || !bgPollConfig.projectId || !bgPollConfig.apiKey || !bgPollConfig.personalCode) return;
-            try {
-              const url = 'https://firestore.googleapis.com/v1/projects/' + bgPollConfig.projectId +
-                '/databases/(default)/documents/' + bgPollConfig.collectionPrefix + '_users/' + bgPollConfig.personalCode +
-                '?key=' + bgPollConfig.apiKey;
-              const resp = await fetch(url);
-              if (resp.ok) {
-                const docData = await resp.json();
-                const fields = docData.fields || {};
-
-                const alertsArr = fields.incomingAlerts && fields.incomingAlerts.arrayValue && fields.incomingAlerts.arrayValue.values
-                  ? fields.incomingAlerts.arrayValue.values : [];
-
-                for (const item of alertsArr) {
-                  const m = item.mapValue && item.mapValue.fields ? item.mapValue.fields : null;
-                  if (!m) continue;
-                  const aId = m.alertId && m.alertId.stringValue ? m.alertId.stringValue : '';
-                  if (!aId || bgSeenIds[aId]) continue;
-                  bgSeenIds[aId] = Date.now();
-
-                  const title = (m.title && m.title.stringValue) || 'Orbis • Konum Bildirimi';
-                  const body = (m.body && m.body.stringValue) || 'Yeni bildirim alındı.';
-                  await self.registration.showNotification(title, {
-                    body,
-                    icon: bgPollConfig.icon || '',
-                    badge: bgPollConfig.icon || '',
-                    tag: aId,
-                    renotify: true,
-                    requireInteraction: true,
-                    vibrate: [240, 100, 240]
-                  });
-                }
-              }
-
-              const queryUrl = 'https://firestore.googleapis.com/v1/projects/' + bgPollConfig.projectId +
-                '/databases/(default)/documents:runQuery?key=' + bgPollConfig.apiKey;
-              const qResp = await fetch(queryUrl, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  structuredQuery: {
-                    from: [{ collectionId: bgPollConfig.collectionPrefix + '_friend_requests' }],
-                    where: {
-                      fieldFilter: {
-                        field: { fieldPath: 'toCode' },
-                        op: 'EQUAL',
-                        value: { stringValue: bgPollConfig.personalCode }
-                      }
-                    }
-                  }
-                })
-              });
-              if (qResp.ok) {
-                const rows = await qResp.json();
-                for (const row of rows) {
-                  if (!row.document || !row.document.fields) continue;
-                  const rf = row.document.fields;
-                  const fromCode = rf.fromCode && rf.fromCode.stringValue ? rf.fromCode.stringValue : '';
-                  const sentAt = rf.sentAt && rf.sentAt.integerValue ? rf.sentAt.integerValue : '0';
-                  const rKey = 'req_' + fromCode + '_' + sentAt;
-                  if (!fromCode || bgSeenIds[rKey]) continue;
-                  bgSeenIds[rKey] = Date.now();
-
-                  const fromName = (rf.fromName && rf.fromName.stringValue) || fromCode;
-                  const isCircle = rf.isFamilyCircle && rf.isFamilyCircle.booleanValue;
-                  await self.registration.showNotification(
-                    isCircle ? 'Orbis • Aile Çemberi Daveti' : 'Orbis • Yeni Arkadaşlık İsteği',
-                    {
-                      body: fromName + ' (' + fromCode + ') ' + (isCircle ? 'sizi Ortak Aile Çemberine davet etti.' : 'size arkadaşlık ve konum takip isteği gönderdi.'),
-                      icon: bgPollConfig.icon || '',
-                      badge: bgPollConfig.icon || '',
-                      tag: rKey,
-                      renotify: true,
-                      requireInteraction: true,
-                      vibrate: [200, 90, 200]
-                    }
-                  );
-                }
-              }
-            } catch (e) {}
-          }
-
-          self.addEventListener('message', (event) => {
-            if (event.data && event.data.type === 'ORBIS_SYNC_CONFIG') {
-              bgPollConfig = event.data.payload;
-              if (!bgInterval) {
-                bgInterval = setInterval(checkCloudInBackground, 4000);
-              }
-              checkCloudInBackground();
-            } else if (event.data && event.data.type === 'ORBIS_CLEAR_CONFIG') {
-              bgPollConfig = null;
-            }
-          });
-
-          self.addEventListener('notificationclick', (event) => {
-            event.notification.close();
-            const targetUrl = (event.notification.data && event.notification.data.url) || './';
-            event.waitUntil(
-              self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
-                for (const client of clientList) {
-                  if ('focus' in client) return client.focus();
-                }
-                if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
-              })
-            );
-          });
-        `;
-        try {
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          const swUrl = URL.createObjectURL(swBlob);
-          navigator.serviceWorker.register(swUrl).then(async (reg) => {
+        navigator.serviceWorker
+          .register('./sw.js', { scope: './' })
+          .then(async (reg) => {
             swRegistrationRef = reg;
             pushConfigToServiceWorker();
-            if (state.authenticated) {
-              await registerWebPushSubscriptionWithWorker(false);
+            if ('Notification' in window && Notification.permission === 'granted') {
+              await ensurePushSubscription();
             }
-          }).catch(() => {});
-        } catch {}
+          })
+          .catch(() => {});
       }
     }
 
@@ -1583,8 +1376,6 @@
           apiKey: cfg.apiKey,
           collectionPrefix: state.collectionPrefix,
           personalCode: state.personalCode,
-          pushWorkerUrl: getPushWorkerBaseUrl(),
-          vapidPublicKey: window.__FIREBASE_VAPID_KEY__ || '',
           icon: renderAppLogoDataUrl(192)
         }
       };
@@ -1882,13 +1673,6 @@
       return activeCodes;
     }
 
-    function canPeerSeeMyLocation(peerCode) {
-      if (!peerCode || peerCode === state.personalCode) return true;
-      if (state.isPaused) return false;
-      if (state.familyCircleCodes.includes(peerCode)) return true;
-      return Boolean(getActiveShareGrant(peerCode));
-    }
-
     function canISeePeerLocation(remoteUser) {
       if (!remoteUser || remoteUser.code === state.personalCode) return true;
       if (remoteUser.paused || remoteUser.signedOut) return false;
@@ -2154,7 +1938,7 @@
     }
 
     /* =========================================================================
-       5. DOĞRUDAN SİSTEM BİLDİRİM PANELİ, WEB PUSH & ÖZEL SES MOTORU
+       5. DOĞRUDAN SİSTEM BİLDİRİM PANELİ & ÖZEL SES MOTORU
        ========================================================================= */
     function updateNotificationSettingsUI() {
       const masterBtn = document.getElementById('btn-toggle-notif-master');
@@ -2168,13 +1952,9 @@
       if ('Notification' in window) {
         if (Notification.permission === 'granted') {
           if (topBanner) topBanner.classList.add('hidden');
-          if (osStatusEl) {
-            osStatusEl.textContent = activePushSubscriptionJson
-              ? 'Web Push Aktif (Worker Bağlı) • Uygulama kapalıyken bile bildirim gelir'
-              : 'Bildirim Aktif • Web Push aboneliği senkronize ediliyor';
-          }
+          if (osStatusEl) osStatusEl.textContent = 'Bildirim Aktif • Push ve panel uyarıları açık';
           if (osReqBtn) {
-            osReqBtn.textContent = 'Web Push Aktif';
+            osReqBtn.textContent = 'Bildirim Aktif';
             osReqBtn.className = 'px-2.5 py-1.5 rounded-lg bg-forestDeep-600 text-white text-[11px] font-extrabold shrink-0';
           }
         } else if (Notification.permission === 'denied') {
@@ -2230,10 +2010,10 @@
         return false;
       }
       if (Notification.permission === 'granted') {
-        await registerWebPushSubscriptionWithWorker(false);
+        await ensurePushSubscription();
         updateNotificationSettingsUI();
         playNotificationTone('enter', true);
-        showToast('Web Push bildirim sistemi aktif', 'emerald');
+        showToast('Sistem bildirim çubuğu ve Push aboneliği aktif', 'emerald');
         return true;
       }
       if (Notification.permission === 'denied') {
@@ -2244,12 +2024,12 @@
       try {
         const res = await Notification.requestPermission();
         if (res === 'granted') {
-          await registerWebPushSubscriptionWithWorker(false);
+          await ensurePushSubscription();
           updateNotificationSettingsUI();
           playNotificationTone('enter', true);
           triggerSystemOrToastAlert(
-            'Orbis Web Push Aktif',
-            'Arkadaşlık istekleri ve konum ayrılış/varış bildirimleri uygulama kapalıyken bile cihazınıza düşecek.',
+            'Orbis Bildirimleri Aktif',
+            'Arkadaşlık istekleri ve konum ayrılış/varış bildirimleri anında bildirim paneline düşecek.',
             'emerald'
           );
           return true;
@@ -3384,7 +3164,7 @@
     }
 
     /* =========================================================================
-       9. KİŞİYE ÖZEL KONUMLAR & ANLIK BİLDİRİM PANELİ / WEB PUSH UYARILARI
+       9. KİŞİYE ÖZEL KONUMLAR & ANLIK BİLDİRİM PANELİ + WEB PUSH UYARILARI
        ========================================================================= */
     const ZONE_TRIGGER_RADIUS_M = 80;
 
@@ -3480,14 +3260,6 @@
     async function dispatchAlertDirectlyToPeers(alertPayload) {
       const peers = getActiveShareRecipientsList();
       for (const peerCode of peers) {
-        sendPushNotificationViaWorker({
-          toCode: peerCode,
-          title: alertPayload.title || 'Orbis • Konum Bildirimi',
-          body: alertPayload.body || 'Yeni konum hareketi algılandı.',
-          type: `zone_${alertPayload.type || 'alert'}`,
-          tag: alertPayload.alertId
-        });
-
         if (state.firebaseReady && state.db && state.auth?.currentUser) {
           try {
             await setDoc(doc(state.db, getCollectionPath('users'), peerCode), {
@@ -3495,6 +3267,12 @@
             }, { merge: true });
           } catch {}
         }
+        await sendWebPushToPeer(
+          peerCode,
+          alertPayload.title || 'Orbis • Konum Bildirimi',
+          alertPayload.body || 'Yeni konum uyarısı',
+          alertPayload.alertId || ''
+        );
       }
     }
 
@@ -3683,7 +3461,7 @@
           persistAccountState();
           syncMyProfileToCloud();
           pushConfigToServiceWorker();
-          await registerWebPushSubscriptionWithWorker(false);
+          await ensurePushSubscription();
           listenToMyConnectionsDoc();
           listenToIncomingFriendRequests();
           getAllVisibleCodes().forEach((code) => subscribeToTrackedPerson(code));
@@ -3773,9 +3551,8 @@
         zoneEvents: (me.zoneEvents || []).slice(-40)
       };
 
-      if (activePushSubscriptionJson) {
-        payload.pushSubscription = activePushSubscriptionJson;
-        payload.pushEndpoint = activePushSubscriptionJson.endpoint || '';
+      if (currentPushSubscription) {
+        payload.pushSubscription = currentPushSubscription;
       }
 
       if (me.paused) {
@@ -3819,11 +3596,10 @@
 
         const inviteTitle = 'Orbis • Aile Çemberi Daveti';
         const inviteBody = `${inviterName} (${state.personalCode}) sizi Ortak Aile Çemberine davet etti.`;
-        const alertTag = `req_alert_${state.personalCode}_${sentAt}`;
 
         await setDoc(peerRef, {
           incomingAlerts: arrayUnion({
-            alertId: alertTag,
+            alertId: `req_alert_${state.personalCode}_${sentAt}`,
             userCode: state.personalCode,
             userName: inviterName,
             type: 'enter',
@@ -3833,13 +3609,7 @@
           })
         }, { merge: true }).catch(() => {});
 
-        sendPushNotificationViaWorker({
-          toCode: peerCode,
-          title: inviteTitle,
-          body: inviteBody,
-          type: 'family_invite',
-          tag: alertTag
-        });
+        await sendWebPushToPeer(peerCode, inviteTitle, inviteBody, `circle_invite_${state.personalCode}_${sentAt}`);
       } catch {}
     }
 
@@ -4054,7 +3824,7 @@
     }
 
     /* =========================================================================
-       ORB- OTOMATİK TİRE VE SUNUCU + WORKER WEB PUSH DOĞRULAMALI ARKADAŞ İSTEĞİ
+       ORB- OTOMATİK TİRE VE SUNUCU DOĞRULAMALI ARKADAŞ İSTEĞİ + PUSH GÖNDERİMİ
        ========================================================================= */
     function formatOrbisCodeInput(raw) {
       let clean = raw.toUpperCase().replace(/[^A-Z0-9-]/g, '');
@@ -4129,35 +3899,27 @@
 
         await setDoc(reqDocRef, requestPayload);
 
-        const reqTitle = 'Orbis • Yeni Arkadaşlık İsteği';
-        const reqBody = `${state.userName} (${state.personalCode}) size arkadaşlık ve konum takip isteği gönderdi.`;
-        const alertTag = `friend_req_${state.personalCode}_${sentAt}`;
-
-        const alertObj = {
-          alertId: alertTag,
-          userCode: state.personalCode,
-          userName: state.userName,
-          type: 'enter',
-          title: reqTitle,
-          body: reqBody,
-          timestamp: sentAt
-        };
+        const alertTitle = 'Orbis • Yeni Arkadaşlık İsteği';
+        const alertBody = `${state.userName} (${state.personalCode}) size arkadaşlık ve konum takip isteği gönderdi.`;
+        const alertId = `friend_req_${state.personalCode}_${sentAt}`;
 
         await setDoc(targetRef, {
-          incomingAlerts: arrayUnion(alertObj)
+          incomingAlerts: arrayUnion({
+            alertId,
+            userCode: state.personalCode,
+            userName: state.userName,
+            type: 'enter',
+            title: alertTitle,
+            body: alertBody,
+            timestamp: sentAt
+          })
         }, { merge: true }).catch(() => {});
 
-        sendPushNotificationViaWorker({
-          toCode: formattedCode,
-          title: reqTitle,
-          body: reqBody,
-          type: 'friend_request',
-          tag: alertTag
-        });
+        await sendWebPushToPeer(formattedCode, alertTitle, alertBody, alertId);
 
         const verifySnap = await readDocStrict(reqDocRef);
         if (verifySnap.exists()) {
-          showToast(`${targetData.name || formattedCode} (${formattedCode}) kullanıcısına arkadaş isteği ve bildirim iletildi`, 'emerald');
+          showToast(`${targetData.name || formattedCode} (${formattedCode}) kullanıcısına arkadaş isteği ve push bildirimi iletildi`, 'emerald');
         } else {
           showToast('İstek sunucuda doğrulanamadı; Firestore yazma izinlerini kontrol edin', 'amber');
         }
@@ -4298,14 +4060,6 @@
         subscribeToTrackedPerson(reqObj.fromCode);
         renderAllLists();
 
-        sendPushNotificationViaWorker({
-          toCode: reqObj.fromCode,
-          title: 'Orbis • İsteğiniz Onaylandı',
-          body: `${state.userName} (${state.personalCode}) takip isteğinizi onayladı.`,
-          type: 'request_accepted',
-          tag: `req_accepted_${state.personalCode}_${Date.now()}`
-        });
-
         if (!shareBackToo) {
           showToast(
             `${reqObj.fromName || reqObj.fromCode} (${reqObj.fromCode}) onaylandı (Konumunuzu paylaşmak için kişi üzerindeki "Konum Paylaş" butonunu kullanabilirsiniz)`,
@@ -4381,1136 +4135,169 @@
         loginTab.className = 'py-2 rounded-xl text-xs font-extrabold text-slate-600 hover:text-slate-900 transition';
         nameGroup.classList.remove('hidden');
         pwdHint.classList.remove('hidden');
-        submitBtn.textContent = 'Hesap Oluştur';
+        submitBtn.textContent = 'Hesap Oluştur ve Başla';
       }
     }
 
-    function showAuthError(msg) {
-      const el = document.getElementById('auth-error-msg');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-    }
+    document.getElementById('tab-login').addEventListener('click', () => switchAuthTab('login'));
+    document.getElementById('tab-register').addEventListener('click', () => switchAuthTab('register'));
 
-    async function completeAuthentication(acc) {
-      applyAccountToState(acc);
-      saveActiveSessionUsername(acc.username);
-      persistAccountState();
+    function enterAuthenticatedApp(accountData, isNewRegistration = false) {
+      applyAccountToState(accountData);
+      saveActiveSessionUsername(accountData.username);
 
       document.getElementById('auth-screen').classList.add('hidden');
       document.getElementById('app-shell').classList.remove('hidden');
+      document.getElementById('app-shell').style.display = 'block';
 
       document.getElementById('header-personal-code').textContent = state.personalCode;
       document.getElementById('sheet-personal-code').textContent = state.personalCode;
       document.getElementById('header-layer-label').textContent = MAP_LAYERS[state.activeLayer].shortLabel;
       document.getElementById('active-layer-badge').textContent = MAP_LAYERS[state.activeLayer].fullLabel;
       updateMapLayerButtons();
-      updateSoundButtonUI();
+      updateBatteryUI();
       updateNotificationSettingsUI();
       updatePwaInstallBannerVisibility();
-      updateBatteryUI();
 
-      map.setStyle(MAP_LAYERS[state.activeLayer].style);
-      setTimeout(() => map.resize(), 80);
-
-      initSelfProfile();
-      Object.values(state.geofences).forEach((z) => renderZoneOnMap(z));
-
-      if (state.batteryPermissionGranted) {
-        await initBatteryMonitor();
-      } else {
-        setTimeout(() => openBatteryPermissionModal(), 650);
-      }
+      setTimeout(() => map.resize(), 60);
 
       startRealGpsTracking();
+      initBatteryMonitor();
+
+      Object.values(state.geofences).forEach((z) => renderZoneOnMap(z));
+      renderAllLists();
+      renderFloatingRequestBanner();
+      renderIncomingRequestsList();
 
       if (state.firebaseReady) {
         syncMyProfileToCloud();
         pushConfigToServiceWorker();
-        await registerWebPushSubscriptionWithWorker(false);
+        ensurePushSubscription();
         listenToMyConnectionsDoc();
         listenToIncomingFriendRequests();
         getAllVisibleCodes().forEach((code) => subscribeToTrackedPerson(code));
-        await runForegroundDeltaSync(true);
+        runForegroundDeltaSync(true);
       }
 
-      renderAllLists();
+      if (isNewRegistration) {
+        requestSystemNotificationPermission();
+        if (!state.batteryPermissionGranted) {
+          openBatteryPermissionModal();
+        }
+      }
     }
 
-    async function logoutFromAccount() {
+    function logoutFromAccount() {
+      const myCode = state.personalCode;
+      if (state.firebaseReady && state.db && state.auth?.currentUser && myCode) {
+        setDoc(doc(state.db, getCollectionPath('users'), myCode), {
+          paused: true, online: false, signedOut: true, lat: null, lng: null, speedKmh: 0, updatedAt: Date.now()
+        }, { merge: true }).catch(() => {});
+      }
+
+      if (navigator.serviceWorker?.controller) navigator.serviceWorker.controller.postMessage({ type: 'ORBIS_CLEAR_CONFIG' });
       if (state.gpsWatchId !== null) { navigator.geolocation.clearWatch(state.gpsWatchId); state.gpsWatchId = null; }
       if (state.backgroundTimerId) { clearInterval(state.backgroundTimerId); state.backgroundTimerId = null; }
       if (state.backgroundWorker) { try { state.backgroundWorker.terminate(); } catch {} state.backgroundWorker = null; }
 
-      await unregisterWebPushSubscriptionFromWorker(state.personalCode);
-
-      if (state.firebaseReady && state.db && state.auth?.currentUser && state.personalCode) {
-        setDoc(doc(state.db, getCollectionPath('users'), state.personalCode), {
-          online: false,
-          signedOut: true,
-          lat: null,
-          lng: null,
-          updatedAt: Date.now()
-        }, { merge: true }).catch(() => {});
-      }
-
-      if (state.myDocUnsubscriber) { try { state.myDocUnsubscriber(); } catch {} state.myDocUnsubscriber = null; }
-      if (state.friendRequestsUnsubscriber) { try { state.friendRequestsUnsubscriber(); } catch {} state.friendRequestsUnsubscriber = null; }
       Object.values(state.userUnsubscribers).forEach((unsub) => { try { unsub(); } catch {} });
       state.userUnsubscribers = {};
-
-      if (navigator.serviceWorker?.controller) {
-        navigator.serviceWorker.controller.postMessage({ type: 'ORBIS_CLEAR_CONFIG' });
-      } else if (swRegistrationRef?.active) {
-        swRegistrationRef.active.postMessage({ type: 'ORBIS_CLEAR_CONFIG' });
-      }
+      if (state.myDocUnsubscriber) { try { state.myDocUnsubscriber(); } catch {} state.myDocUnsubscriber = null; }
+      if (state.friendRequestsUnsubscriber) { try { state.friendRequestsUnsubscriber(); } catch {} state.friendRequestsUnsubscriber = null; }
 
       clearAllMapEntities();
-      saveActiveSessionUsername(null);
       state.authenticated = false;
-      state.hasRealGpsFix = false;
       state.usersByCode = {};
-      state.geofences = {};
-      state.trackedCodes = [];
-      state.shareGrantsByCode = {};
-      state.visibleStepTrailsForCode = {};
-      state.familyCircleCodes = [];
       state.incomingRequests = [];
       state.collectionRequests = [];
       state.legacyDocRequests = [];
-      state.announcedRequestKeys = {};
       renderFloatingRequestBanner();
+      saveActiveSessionUsername(null);
 
-      document.getElementById('modal-confirm-logout').classList.add('hidden');
-      document.getElementById('modal-account-settings').classList.add('hidden');
       document.getElementById('app-shell').classList.add('hidden');
+      document.getElementById('app-shell').style.display = 'none';
       document.getElementById('auth-screen').classList.remove('hidden');
       document.getElementById('auth-password').value = '';
       switchAuthTab('login');
-      showToast('Hesaptan çıkış yapıldı', 'sky');
     }
 
-    async function deleteAccountPermanently() {
+    async function permanentlyDeleteAccount(plainPassword) {
+      const errEl = document.getElementById('delete-account-error');
+      errEl.classList.add('hidden');
+
       const accounts = loadAccountsMap();
-      if (state.username && accounts[state.username]) {
-        delete accounts[state.username];
-        saveAccountsMap(accounts);
+      const localAcc = accounts[state.username];
+      const expectedHash = localAcc?.passwordHash || state.passwordHash;
+
+      if (!plainPassword || hashPassword(plainPassword) !== expectedHash) {
+        errEl.textContent = 'Girilen şifre hatalı.';
+        errEl.classList.remove('hidden');
+        return;
       }
 
-      await unregisterWebPushSubscriptionFromWorker(state.personalCode);
+      const uname = state.username;
+      const myCode = state.personalCode;
 
       if (state.firebaseReady && state.db && state.auth?.currentUser) {
         try {
-          if (state.personalCode) {
-            await setDoc(doc(state.db, getCollectionPath('users'), state.personalCode), {
-              deleted: true,
-              online: false,
-              signedOut: true,
-              lat: null,
-              lng: null,
-              updatedAt: Date.now()
-            }, { merge: true }).catch(() => {});
-            await deleteDoc(doc(state.db, getCollectionPath('users'), state.personalCode)).catch(() => {});
-          }
-          if (state.username) {
-            await deleteDoc(doc(state.db, getCollectionPath('accounts'), state.username)).catch(() => {});
-          }
+          if (myCode) await setDoc(doc(state.db, getCollectionPath('users'), myCode), { deleted: true, paused: true, online: false, lat: null, lng: null }, { merge: true }).catch(() => {});
+          if (myCode) await deleteDoc(doc(state.db, getCollectionPath('users'), myCode)).catch(() => {});
+          if (uname) await deleteDoc(doc(state.db, getCollectionPath('accounts'), uname)).catch(() => {});
         } catch {}
       }
 
-      await logoutFromAccount();
+      if (uname && accounts[uname]) { delete accounts[uname]; saveAccountsMap(accounts); }
+      try { localStorage.removeItem(LAST_KNOWN_GPS_KEY); } catch {}
+
       document.getElementById('modal-confirm-delete-account').classList.add('hidden');
-      showToast('Hesabınız ve karşı taraftaki konum işaretiniz kalıcı olarak silindi', 'rose');
-    }
-
-    /* =========================================================================
-       12. ARKA PLAN UYGULAMA VE WIDGET YÜKLEME TETİKLEYİCİSİ
-       ========================================================================= */
-    document.getElementById('btn-install-pwa-app').addEventListener('click', async () => {
-      if (deferredInstallPrompt) {
-        try {
-          deferredInstallPrompt.prompt();
-          const choice = await deferredInstallPrompt.userChoice;
-          if (choice && choice.outcome === 'accepted') {
-            localStorage.setItem(PWA_INSTALLED_KEY, '1');
-            deferredInstallPrompt = null;
-            updatePwaInstallBannerVisibility();
-            showToast('Orbis ana ekranınıza uygulama ve widget olarak eklendi', 'emerald');
-            return;
-          }
-        } catch {}
-      }
-      document.getElementById('modal-install-pwa-guide').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-close-pwa-guide').addEventListener('click', () => document.getElementById('modal-install-pwa-guide').classList.add('hidden'));
-    document.getElementById('btn-ok-pwa-guide').addEventListener('click', () => document.getElementById('modal-install-pwa-guide').classList.add('hidden'));
-
-    /* =========================================================================
-       13. ÖZEL LİSTELER, ORTAK AİLE ÇEMBERİ VE CANLI KONUM LİSTESİ
-       ========================================================================= */
-    function getActiveCircleObj() {
-      return state.customCircles.find((c) => c.id === state.activeCircleId) || state.customCircles[0];
-    }
-
-    function renderCustomCirclesSection() {
-      const tabsEl = document.getElementById('custom-circles-tabs');
-      const titleEl = document.getElementById('active-circle-title');
-      const descEl = document.getElementById('active-circle-desc');
-      const badgeEl = document.getElementById('active-circle-count-badge');
-      const delBtn = document.getElementById('btn-delete-active-circle');
-      const listEl = document.getElementById('active-circle-members-list');
-      if (!tabsEl || !listEl) return;
-
-      tabsEl.innerHTML = '';
-      state.customCircles.forEach((circle) => {
-        const isActive = circle.id === state.activeCircleId;
-        const tabBtn = document.createElement('button');
-        tabBtn.type = 'button';
-        tabBtn.className = isActive
-          ? 'px-3 py-1.5 rounded-xl bg-forestDeep-600 text-white text-[11px] font-extrabold shrink-0 shadow-sm transition'
-          : 'px-3 py-1.5 rounded-xl bg-white hover:bg-forestDeep-100 text-forestDeep-900 border border-forestDeep-200 text-[11px] font-bold shrink-0 transition';
-        tabBtn.textContent = `${circle.name} (${circle.members.length})`;
-        tabBtn.addEventListener('click', () => {
-          state.activeCircleId = circle.id;
-          renderCustomCirclesSection();
-        });
-        tabsEl.appendChild(tabBtn);
-      });
-
-      const activeCircle = getActiveCircleObj();
-      if (!activeCircle) return;
-
-      titleEl.textContent = activeCircle.name;
-      descEl.textContent = activeCircle.isSharedCircle
-        ? 'Bu çemberdeki kişiler birbirinin konumunu ve çember üyelerini görebilir'
-        : 'Kişisel özel listenizdeki kişiler';
-      badgeEl.textContent = `${activeCircle.members.length} Kişi`;
-      delBtn.classList.toggle('hidden', activeCircle.id === DEFAULT_FAMILY_CIRCLE_ID);
-
-      listEl.innerHTML = '';
-      if (activeCircle.members.length === 0) {
-        listEl.innerHTML = `<p class="text-[11px] text-slate-500 py-1">Bu listede henüz kişi yok. <strong>"+ Kişilerden Seç"</strong> butonundan eklediğiniz kişileri seçebilirsiniz.</p>`;
-        return;
-      }
-
-      activeCircle.members.forEach((memberCode) => {
-        const user = state.usersByCode[memberCode];
-        const displayName = user ? user.name : memberCode;
-        const pinColor = user ? user.color : '#059669';
-        const pill = document.createElement('div');
-        pill.className = 'flex items-center justify-between gap-2 bg-forestDeep-50/60 border border-forestDeep-200/70 rounded-xl px-2.5 py-1.5';
-        pill.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-5 h-5 rounded-md flex items-center justify-center text-white text-[10px] font-extrabold shrink-0" style="background-color:${pinColor};">${escapeHtml(getInitials(displayName))}</span>
-            <span class="text-xs font-bold text-slate-800 truncate">${escapeHtml(displayName)}</span>
-            <span class="font-mono text-[10px] font-semibold text-slate-500">${escapeHtml(memberCode)}</span>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" class="circle-focus-btn px-2 py-0.5 rounded-md bg-sky-50 text-sky-700 text-[10px] font-bold">Konum</button>
-            <button type="button" class="circle-remove-btn px-2 py-0.5 rounded-md bg-rose-50 text-rose-600 text-[10px] font-bold">Çıkar</button>
-          </div>
-        `;
-        pill.querySelector('.circle-focus-btn').addEventListener('click', () => {
-          if (user && !user.paused && typeof user.lat === 'number' && canISeePeerLocation(user)) {
-            map.flyTo({ center: [user.lng, user.lat], zoom: 17, duration: 750 });
-          } else {
-            openPersonHistoryModal(memberCode);
-          }
-        });
-        pill.querySelector('.circle-remove-btn').addEventListener('click', () => {
-          activeCircle.members = activeCircle.members.filter((c) => c !== memberCode);
-          syncFamilyCircleFromCustomCircles();
-          persistAccountState();
-          syncMyProfileToCloud();
-          renderAllLists();
-          showToast(`${displayName} "${activeCircle.name}" listesinden çıkarıldı`, 'sky');
-        });
-        listEl.appendChild(pill);
-      });
-    }
-
-    function openPickCircleMembersModal() {
-      const activeCircle = getActiveCircleObj();
-      if (!activeCircle) return;
-      document.getElementById('pick-members-modal-title').textContent = `"${activeCircle.name}" Listesine Kişi Seç`;
-
-      const listEl = document.getElementById('pick-members-checkbox-list');
-      listEl.innerHTML = '';
-
-      const availableCodes = Array.from(new Set([...state.trackedCodes, ...activeCircle.members])).filter((c) => c && c !== state.personalCode);
-
-      if (availableCodes.length === 0) {
-        listEl.innerHTML = `
-          <div class="text-center py-6 space-y-1.5">
-            <p class="text-xs font-extrabold text-slate-700">Henüz Eklediğiniz Bir Kişi Yok</p>
-            <p class="text-[11px] text-slate-500">Önce yukarıdaki kod alanından takip kodu girerek arkadaş ekleyin.</p>
-          </div>
-        `;
-      } else {
-        availableCodes.forEach((code) => {
-          const u = state.usersByCode[code];
-          const name = u ? u.name : code;
-          const color = u ? u.color : '#0284C7';
-          const checked = activeCircle.members.includes(code);
-
-          const row = document.createElement('label');
-          row.className = 'flex items-center justify-between gap-3 p-3 rounded-2xl border border-slate-200 hover:bg-sky-50/50 cursor-pointer transition';
-          row.innerHTML = `
-            <div class="flex items-center gap-2.5 min-w-0">
-              <div class="w-9 h-9 rounded-xl flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background-color:${color};">
-                ${escapeHtml(getInitials(name))}
-              </div>
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(name)}</p>
-                <p class="font-mono text-[10px] font-semibold text-slate-500">${escapeHtml(code)}</p>
-              </div>
-            </div>
-            <input type="checkbox" value="${escapeHtml(code)}" ${checked ? 'checked' : ''} class="circle-member-checkbox w-5 h-5 accent-emerald-600 rounded-md cursor-pointer" />
-          `;
-          listEl.appendChild(row);
-        });
-      }
-
-      document.getElementById('modal-pick-circle-members').classList.remove('hidden');
-    }
-
-    document.getElementById('btn-open-pick-members-modal').addEventListener('click', openPickCircleMembersModal);
-    document.getElementById('btn-close-pick-members-modal').addEventListener('click', () => document.getElementById('modal-pick-circle-members').classList.add('hidden'));
-
-    document.getElementById('btn-save-picked-members').addEventListener('click', async () => {
-      const activeCircle = getActiveCircleObj();
-      if (!activeCircle) return;
-      const checkboxes = document.querySelectorAll('.circle-member-checkbox');
-      const selected = [];
-      checkboxes.forEach((cb) => { if (cb.checked) selected.push(cb.value); });
-
-      const newlyAdded = selected.filter((c) => !activeCircle.members.includes(c));
-      activeCircle.members = selected;
-      syncFamilyCircleFromCustomCircles();
-      persistAccountState();
-      syncMyProfileToCloud();
-
-      if (activeCircle.isSharedCircle && newlyAdded.length > 0) {
-        for (const peerCode of newlyAdded) {
-          await sendFamilyCircleInviteToPeer(peerCode);
-        }
-      }
-
-      document.getElementById('modal-pick-circle-members').classList.add('hidden');
-      renderAllLists();
-      showToast(`"${activeCircle.name}" listesi güncellendi`, 'emerald');
-    });
-
-    document.getElementById('btn-open-create-circle-modal').addEventListener('click', () => {
-      document.getElementById('input-new-circle-name').value = '';
-      document.getElementById('modal-create-custom-circle').classList.remove('hidden');
-    });
-    document.getElementById('btn-close-create-circle-modal').addEventListener('click', () => document.getElementById('modal-create-custom-circle').classList.add('hidden'));
-
-    document.getElementById('btn-confirm-create-circle').addEventListener('click', () => {
-      const rawName = document.getElementById('input-new-circle-name').value.trim();
-      if (!rawName) {
-        showToast('Lütfen liste için bir isim yazın', 'amber');
-        return;
-      }
-      const newId = 'circle_' + Date.now();
-      state.customCircles.push({ id: newId, name: rawName, isSharedCircle: false, members: [] });
-      state.activeCircleId = newId;
-      persistAccountState();
-      document.getElementById('modal-create-custom-circle').classList.add('hidden');
-      renderCustomCirclesSection();
-      openPickCircleMembersModal();
-    });
-
-    document.getElementById('btn-delete-active-circle').addEventListener('click', () => {
-      const activeCircle = getActiveCircleObj();
-      if (!activeCircle || activeCircle.id === DEFAULT_FAMILY_CIRCLE_ID) return;
-      state.customCircles = state.customCircles.filter((c) => c.id !== activeCircle.id);
-      state.activeCircleId = DEFAULT_FAMILY_CIRCLE_ID;
-      persistAccountState();
-      renderAllLists();
-      showToast(`"${activeCircle.name}" listesi silindi`, 'sky');
-    });
-
-    function renderAllLists() {
-      renderPeopleList();
-      renderCustomCirclesSection();
-      renderZonesCompactList();
-    }
-
-    function renderIncomingRequestsList() {
-      const box = document.getElementById('incoming-requests-box');
-      const list = document.getElementById('incoming-requests-list');
-      const count = document.getElementById('incoming-requests-count');
-      if (!state.incomingRequests.length) {
-        box.classList.add('hidden');
-        list.innerHTML = '';
-        return;
-      }
-
-      box.classList.remove('hidden');
-      count.textContent = String(state.incomingRequests.length);
-      list.innerHTML = '';
-
-      state.incomingRequests.forEach((req) => {
-        const isCircle = Boolean(req.isFamilyCircle);
-        const item = document.createElement('div');
-        item.className = 'bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 shadow-sm';
-        item.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(req.fromName || req.fromCode)}</p>
-                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px] font-bold">${escapeHtml(req.fromCode)}</span>
-              </div>
-              <p class="text-[10px] font-semibold ${isCircle ? 'text-forestDeep-700' : 'text-slate-600'}">
-                ${isCircle ? 'Ortak Aile Çemberi daveti gönderdi' : 'Arkadaşlık ve konum takip isteği gönderdi'}
-              </p>
-            </div>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" class="req-approve-only py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-extrabold transition">Sadece Onayla</button>
-            <button type="button" class="req-approve-share py-1.5 px-2 rounded-lg bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-[10px] font-extrabold transition">Onayla ve Paylaş</button>
-            <button type="button" class="req-reject py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-extrabold transition">Reddet</button>
-          </div>
-        `;
-        item.querySelector('.req-approve-only').addEventListener('click', () => respondToIncomingRequest(req, 'approve_only'));
-        item.querySelector('.req-approve-share').addEventListener('click', () => respondToIncomingRequest(req, 'approve_and_share'));
-        item.querySelector('.req-reject').addEventListener('click', () => respondToIncomingRequest(req, 'reject'));
-        list.appendChild(item);
-      });
-    }
-
-    function renderPeopleList() {
-      const container = document.getElementById('people-list-container');
-      container.innerHTML = '';
-      const allCodes = [state.personalCode, ...getAllVisibleCodes()];
-      const me = state.usersByCode[state.personalCode];
-      let activeCount = 0;
-
-      allCodes.forEach((code) => {
-        const isMe = code === state.personalCode;
-        const user = state.usersByCode[code] || {
-          code,
-          name: `${code} (Bağlanıyor...)`,
-          color: '#0284C7',
-          symbol: 'initials',
-          paused: false,
-          lat: null,
-          lng: null,
-          speedKmh: 0,
-          updatedAt: null
-        };
-
-        const peerVisible = canISeePeerLocation(user);
-        if (!user.paused && !user.signedOut && peerVisible && typeof user.lat === 'number') activeCount++;
-
-        const distText = isMe
-          ? (typeof user.lat === 'number' ? 'Canlı GPS' : 'Bekleniyor')
-          : (me && typeof me.lat === 'number' && typeof user.lat === 'number' && !user.paused && peerVisible
-            ? formatDistanceText(haversineMeters(me.lat, me.lng, user.lat, user.lng))
-            : '—');
-
-        const statusText = user.signedOut
-          ? 'Çıkış Yaptı'
-          : user.paused
-          ? 'Konum Duraklatıldı'
-          : !peerVisible
-          ? 'Konum Paylaşmıyor'
-          : (user.speedKmh || 0) >= 2.5
-          ? `${Math.round(user.speedKmh)} km/s Hızda`
-          : typeof user.lat === 'number'
-          ? 'Sabit'
-          : 'Bağlanıyor...';
-
-        const isFamily = state.familyCircleCodes.includes(code);
-        const symKey = user.symbol || 'initials';
-        const avatarInner = symKey !== 'initials' && CUSTOM_SYMBOLS[symKey]
-          ? CUSTOM_SYMBOLS[symKey].svg
-          : escapeHtml(getInitials(user.name));
-
-        let batteryHtml = '';
-        if (typeof user.batteryLevel === 'number') {
-          batteryHtml = user.batteryCharging
-            ? `<span class="inline-flex items-center gap-0.5 text-amber-600 font-bold">• ${getChargingLightningSvg('w-3 h-3', 'text-amber-500')} %${user.batteryLevel}</span>`
-            : `<span class="text-sky-700 font-bold">• %${user.batteryLevel}</span>`;
-        }
-
-        const trailsVisible = Boolean(state.visibleStepTrailsForCode[code]);
-        const myShareGrant = !isMe ? getActiveShareGrant(code) : null;
-        const shareBadgeText = !isMe
-          ? (isFamily ? 'Çember Paylaşımı' : myShareGrant ? formatRemainingShareLabel(myShareGrant) : 'Konum Paylaş')
-          : '';
-
-        const card = document.createElement('div');
-        card.className = 'bg-white hover:bg-sky-50/40 border border-slate-200/90 rounded-2xl p-3 flex items-center justify-between gap-2 shadow-sm transition cursor-pointer';
-        card.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-xl flex items-center justify-center text-white text-xs font-extrabold shrink-0 shadow-sm" style="background-color: ${user.color};">
-              ${avatarInner}
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(user.name)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 font-mono text-[9px] font-bold">${escapeHtml(code)}</span>
-                ${isMe ? '<span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-700 text-[9px] font-extrabold">Siz</span>' : ''}
-                ${isFamily ? '<span class="px-1.5 py-0.5 rounded bg-forestDeep-100 text-forestDeep-800 text-[9px] font-extrabold">Aile</span>' : ''}
-              </div>
-              <p class="text-[11px] font-semibold text-slate-500 truncate mt-0.5">
-                ${statusText} ${batteryHtml} &bull; ${formatRelativeTime(user.updatedAt)}
-              </p>
-              <div class="flex items-center gap-1.5 mt-1.5 flex-wrap">
-                <button type="button" class="card-trails-toggle-btn px-2 py-0.5 rounded-lg border text-[10px] font-extrabold transition ${
-                  trailsVisible
-                    ? 'bg-forestDeep-600 text-white border-forestDeep-600'
-                    : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-sky-50'
-                }">
-                  ${trailsVisible ? 'İzleri Gizle' : 'İzleri Gör'}
-                </button>
-                ${!isMe ? `
-                  <button type="button" class="card-share-duration-btn px-2 py-0.5 rounded-lg border text-[10px] font-extrabold transition ${
-                    myShareGrant || isFamily
-                      ? 'bg-sky-600 text-white border-sky-600'
-                      : 'bg-sky-50 text-sky-800 border-sky-200 hover:bg-sky-100'
-                  }">
-                    ${escapeHtml(shareBadgeText)}
-                  </button>
-                ` : ''}
-              </div>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span class="font-mono text-xs font-extrabold text-slate-800">${distText}</span>
-            <button type="button" class="btn-card-fly w-8 h-8 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 flex items-center justify-center transition" title="Konuma Odaklan">
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /></svg>
-            </button>
-          </div>
-        `;
-
-        card.addEventListener('click', () => openPersonHistoryModal(code));
-        card.querySelector('.card-trails-toggle-btn').addEventListener('click', (e) => {
-          e.stopPropagation();
-          toggleStepTrailsForPerson(code);
-        });
-        const shareBtn = card.querySelector('.card-share-duration-btn');
-        if (shareBtn) {
-          shareBtn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            openShareDurationModal(code, user.name);
-          });
-        }
-        card.querySelector('.btn-card-fly').addEventListener('click', (e) => {
-          e.stopPropagation();
-          if (typeof user.lat === 'number' && !user.paused && peerVisible) {
-            map.flyTo({ center: [user.lng, user.lat], zoom: 17, duration: 750 });
-          } else {
-            openPersonHistoryModal(code);
-          }
-        });
-        container.appendChild(card);
-      });
-
-      document.getElementById('active-members-count').textContent = String(activeCount);
-    }
-
-    function toggleStepTrailsForPerson(code) {
-      const nextState = !state.visibleStepTrailsForCode[code];
-      state.visibleStepTrailsForCode[code] = nextState;
-      const targetUser = state.usersByCode[code];
-      if (targetUser) renderStepMarkersForUser(targetUser);
-      renderAllLists();
-      if (state.selectedDetailCode === code) renderPersonHistoryModalContent(code);
-
-      const name = targetUser?.name || code;
-      showToast(
-        nextState
-          ? `${name} kullanıcısının adım izleri haritada açıldı`
-          : `${name} kullanıcısının adım izleri haritadan gizlendi`,
-        nextState ? 'emerald' : 'sky'
-      );
-    }
-
-    function renderZonesCompactList() {
-      const container = document.getElementById('zones-compact-list');
-      container.innerHTML = '';
-      const zones = Object.values(state.geofences);
-      if (!zones.length) {
-        container.innerHTML = `<p class="text-[11px] text-slate-400">Henüz kayıtlı konum yok. <strong>"+ Konum İşaretle"</strong> ile bir kişi için Ev, İş veya Okul belirleyebilirsiniz.</p>`;
-        return;
-      }
-
-      zones.forEach((zone) => {
-        const ownerName = getZoneOwnerDisplayName(zone);
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between gap-2 bg-forestDeep-50/60 border border-forestDeep-600/20 rounded-xl px-2.5 py-2';
-        row.innerHTML = `
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full bg-forestDeep-600 shrink-0"></span>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5 flex-wrap">
-                <span class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(zone.name)}</span>
-                <span class="px-1.5 py-0.5 rounded bg-sky-100 text-sky-800 text-[9px] font-extrabold">${escapeHtml(ownerName)}</span>
-              </div>
-              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(zone.address || `${zone.lat.toFixed(4)}, ${zone.lng.toFixed(4)}`)}</p>
-            </div>
-          </div>
-          <div class="flex items-center gap-1 shrink-0">
-            <button type="button" class="btn-focus-zone px-2 py-1 rounded-lg bg-white hover:bg-sky-50 text-sky-700 text-[10px] font-bold border border-slate-200 transition">Göster</button>
-            <button type="button" class="btn-del-zone px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold transition">Sil</button>
-          </div>
-        `;
-        row.querySelector('.btn-focus-zone').addEventListener('click', () => map.flyTo({ center: [zone.lng, zone.lat], zoom: 17, duration: 700 }));
-        row.querySelector('.btn-del-zone').addEventListener('click', () => {
-          delete state.geofences[zone.id];
-          removeZoneFromMap(zone.id);
-          persistAccountState();
-          syncMyProfileToCloud();
-          renderZonesCompactList();
-          showToast(`"${zone.name}" konumu kaldırıldı`, 'sky');
-        });
-        container.appendChild(row);
-      });
-    }
-
-    /* =========================================================================
-       14. KİŞİ DETAY MODALI, İZLERİ TEMİZLE VE KONUM İŞARETLEME
-       ========================================================================= */
-    function openPersonHistoryModal(code) {
-      state.selectedDetailCode = code;
-      renderPersonHistoryModalContent(code);
-      document.getElementById('modal-person-history').classList.remove('hidden');
-    }
-
-    function renderPersonHistoryModalContent(code) {
-      const user = state.usersByCode[code];
-      if (!user) return;
-      const isMe = code === state.personalCode;
-      const me = state.usersByCode[state.personalCode];
-      const peerVisible = canISeePeerLocation(user);
-
-      const avatar = document.getElementById('history-avatar-badge');
-      avatar.style.backgroundColor = user.color || '#0284C7';
-      const symKey = user.symbol || 'initials';
-      avatar.innerHTML = symKey !== 'initials' && CUSTOM_SYMBOLS[symKey]
-        ? CUSTOM_SYMBOLS[symKey].svg
-        : `<span class="text-sm font-extrabold">${escapeHtml(getInitials(user.name))}</span>`;
-
-      document.getElementById('history-person-name').textContent = user.name;
-      document.getElementById('history-person-code-pill').textContent = code;
-      document.getElementById('history-last-update').textContent = `Son güncelleme: ${formatRelativeTime(user.updatedAt)}`;
-
-      const statusPill = document.getElementById('history-status-pill');
-      if (user.signedOut) {
-        statusPill.textContent = 'Çıkış Yaptı';
-        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-200 text-slate-700';
-      } else if (user.paused || !peerVisible) {
-        statusPill.textContent = user.paused ? 'Duraklatıldı' : 'Paylaşmıyor';
-        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700';
-      } else if ((user.speedKmh || 0) >= 2.5) {
-        statusPill.textContent = 'Hareket Halinde';
-        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700';
-      } else {
-        statusPill.textContent = 'Sabit';
-        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-forestDeep-100 text-forestDeep-700';
-      }
-
-      const batPill = document.getElementById('history-battery-pill');
-      if (typeof user.batteryLevel === 'number') {
-        batPill.classList.remove('hidden');
-        batPill.innerHTML = formatBatteryBadgeHtml(user);
-      } else {
-        batPill.classList.add('hidden');
-      }
-
-      const trailsBtn = document.getElementById('btn-history-toggle-step-trails');
-      const trailsLabel = document.getElementById('btn-history-trails-label');
-      const trailsOn = Boolean(state.visibleStepTrailsForCode[code]);
-      trailsLabel.textContent = trailsOn ? 'İzleri Gizle' : 'İzleri Gör';
-      trailsBtn.className = trailsOn
-        ? 'py-2.5 px-3 rounded-2xl bg-forestDeep-600 text-white border border-forestDeep-600 text-xs font-extrabold flex items-center justify-center gap-1.5 transition'
-        : 'py-2.5 px-3 rounded-2xl bg-slate-50 hover:bg-sky-50 text-slate-800 border border-slate-200 text-xs font-extrabold flex items-center justify-center gap-1.5 transition';
-
-      const shareBtn = document.getElementById('btn-history-share-location');
-      const shareLabel = document.getElementById('btn-history-share-label');
-      if (isMe) {
-        shareBtn.classList.add('hidden');
-      } else {
-        shareBtn.classList.remove('hidden');
-        const activeGrant = getActiveShareGrant(code);
-        shareLabel.textContent = activeGrant ? formatRemainingShareLabel(activeGrant) : 'Konum Paylaş';
-      }
-
-      document.getElementById('history-speed').textContent = `${Math.round(user.speedKmh || 0)} km/s`;
-      document.getElementById('history-total-walked').textContent = `${((user.totalDistanceM || 0) / 1000).toFixed(2)} km`;
-
-      if (isMe) {
-        document.getElementById('history-distance-apart').textContent = 'Siz';
-      } else if (me && typeof me.lat === 'number' && typeof user.lat === 'number' && !user.paused && peerVisible) {
-        document.getElementById('history-distance-apart').textContent = formatDistanceText(haversineMeters(me.lat, me.lng, user.lat, user.lng));
-      } else {
-        document.getElementById('history-distance-apart').textContent = '—';
-      }
-
-      const todayKey = getTodayDateKey();
-      const todayStops = (user.dwellStops || []).filter((s) => s.dateKey === todayKey && s.durationMin >= 2);
-      const todayZoneEvents = (user.zoneEvents || []).filter((ev) => ev.dateKey === todayKey);
-      const todayTrailCount = (user.trail || []).length;
-
-      const timelineList = document.getElementById('history-timeline-list');
-      timelineList.innerHTML = '';
-
-      const combinedEvents = [];
-      todayZoneEvents.forEach((ev) => combinedEvents.push({ kind: 'zone', time: ev.timestamp, data: ev }));
-      todayStops.forEach((st) => combinedEvents.push({ kind: 'stop', time: st.startTime, data: st }));
-      combinedEvents.sort((a, b) => b.time - a.time);
-
-      document.getElementById('history-stops-count').textContent = `${todayTrailCount} Adım • ${combinedEvents.length} Kayıt`;
-
-      if (!combinedEvents.length && todayTrailCount === 0) {
-        timelineList.innerHTML = `<div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3 text-center"><p class="text-xs font-semibold text-slate-600">Bugün henüz adım noktası veya konum giriş/çıkış kaydı oluşmadı.</p></div>`;
-      } else {
-        combinedEvents.forEach((item) => {
-          const row = document.createElement('div');
-          if (item.kind === 'zone') {
-            const ev = item.data;
-            const isEnter = ev.type === 'enter';
-            row.className = isEnter
-              ? 'bg-forestDeep-50/80 border border-forestDeep-200 rounded-2xl p-3 flex items-center justify-between gap-2'
-              : 'bg-amber-50/90 border border-amber-200 rounded-2xl p-3 flex items-center justify-between gap-2';
-            row.innerHTML = `
-              <div class="min-w-0">
-                <span class="font-mono text-xs font-extrabold ${isEnter ? 'text-forestDeep-800' : 'text-amber-900'}">${escapeHtml(ev.clockStr)} &bull; ${isEnter ? 'Konuma Ulaştı' : 'Konumdan Ayrıldı'}</span>
-                <p class="text-[11px] font-bold text-slate-700 mt-0.5 truncate">${escapeHtml(ev.zoneName)} (${escapeHtml(ev.addressText || ev.zoneName)})</p>
-              </div>
-              <span class="px-2 py-0.5 rounded-md text-[10px] font-extrabold shrink-0 ${isEnter ? 'bg-forestDeep-600 text-white' : 'bg-amber-500 text-white'}">${isEnter ? 'Giriş' : 'Çıkış'}</span>
-            `;
-          } else {
-            const stop = item.data;
-            row.className = 'bg-sky-50/60 border border-sky-100 rounded-2xl p-3 flex items-center justify-between gap-2';
-            row.innerHTML = `
-              <div>
-                <span class="font-mono text-xs font-extrabold text-slate-900">${formatHourMinute(stop.startTime)} - ${formatHourMinute(stop.endTime)}</span>
-                <p class="text-[11px] font-semibold text-slate-500 mt-0.5">Aynı noktada sabit bekleme</p>
-              </div>
-              <span class="px-2.5 py-1 rounded-xl bg-sky-600 text-white font-mono text-xs font-extrabold">${formatDurationMinutes(stop.durationMin)}</span>
-            `;
-          }
-          timelineList.appendChild(row);
-        });
-      }
-
-      const familyBtn = document.getElementById('btn-history-toggle-family');
-      const removeBtn = document.getElementById('btn-history-remove-friend');
-      if (isMe) {
-        familyBtn.classList.add('hidden');
-        removeBtn.classList.add('hidden');
-      } else {
-        familyBtn.classList.remove('hidden');
-        removeBtn.classList.remove('hidden');
-        const inFamily = state.familyCircleCodes.includes(code);
-        familyBtn.textContent = inFamily ? 'Aile Çemberinden Çıkar' : 'Aile Çemberine Ekle';
-      }
-    }
-
-    document.getElementById('btn-history-toggle-step-trails').addEventListener('click', () => {
-      if (state.selectedDetailCode) toggleStepTrailsForPerson(state.selectedDetailCode);
-    });
-
-    document.getElementById('btn-history-share-location').addEventListener('click', () => {
-      if (!state.selectedDetailCode || state.selectedDetailCode === state.personalCode) return;
-      const u = state.usersByCode[state.selectedDetailCode];
-      openShareDurationModal(state.selectedDetailCode, u?.name || state.selectedDetailCode);
-    });
-
-    document.getElementById('btn-history-assign-zone').addEventListener('click', () => {
-      const targetCode = state.selectedDetailCode || state.personalCode;
-      document.getElementById('modal-person-history').classList.add('hidden');
-      openCreateZoneModalForPerson(targetCode);
-    });
-
-    function clearTrailsForSpecificUser(targetCode) {
-      if (!targetCode) return;
-      const targetUser = state.usersByCode[targetCode];
-      if (!targetUser) return;
-
-      targetUser.trail = [];
-      targetUser.dwellStops = [];
-      targetUser.zoneEvents = [];
-      targetUser.totalDistanceM = 0;
-
-      if (targetCode === state.personalCode) {
-        activeDwellCandidate = null;
-        if (typeof targetUser.lat === 'number' && typeof targetUser.lng === 'number' && !targetUser.paused) {
-          targetUser.trail.push({ lat: targetUser.lat, lng: targetUser.lng, time: Date.now() });
-          saveLastKnownGps(targetUser.lat, targetUser.lng, targetUser.trail, 0);
-        }
-        syncMyProfileToCloud();
-      }
-
-      renderUserOnMap(targetUser);
-      renderAllLists();
-      if (state.selectedDetailCode === targetCode) renderPersonHistoryModalContent(targetCode);
-      showToast(`${targetUser.name} (${targetCode}) kullanıcısının izleri temizlendi`, 'emerald');
-    }
-
-    function openClearTrailsModalWithSelector(preselectCode = state.personalCode) {
-      const sel = document.getElementById('select-clear-trail-person');
-      sel.innerHTML = '';
-      const allCodes = [state.personalCode, ...getAllVisibleCodes()];
-      allCodes.forEach((c) => {
-        const u = state.usersByCode[c];
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c === state.personalCode
-          ? `${state.userName} (Siz • ${c})`
-          : `${u?.name || c} (${c})`;
-        if (c === preselectCode) opt.selected = true;
-        sel.appendChild(opt);
-      });
-      document.getElementById('modal-confirm-clear').classList.remove('hidden');
-    }
-
-    document.getElementById('btn-request-clear-trails').addEventListener('click', () => openClearTrailsModalWithSelector(state.personalCode));
-    document.getElementById('btn-history-clear-this-person').addEventListener('click', () => {
-      const target = state.selectedDetailCode || state.personalCode;
-      document.getElementById('modal-person-history').classList.add('hidden');
-      openClearTrailsModalWithSelector(target);
-    });
-    document.getElementById('btn-cancel-clear-trails').addEventListener('click', () => document.getElementById('modal-confirm-clear').classList.add('hidden'));
-    document.getElementById('btn-confirm-clear-trails').addEventListener('click', () => {
-      const selectedCode = document.getElementById('select-clear-trail-person').value || state.personalCode;
-      document.getElementById('modal-confirm-clear').classList.add('hidden');
-      clearTrailsForSpecificUser(selectedCode);
-    });
-
-    /* =========================================================================
-       15. KİŞİYE GÖRE KONUM İŞARETLEME MODALI
-       ========================================================================= */
-    function populateZoneOwnerDropdown(selectedCode = state.personalCode) {
-      const sel = document.getElementById('select-zone-owner-person');
-      sel.innerHTML = '';
-      const allCodes = [state.personalCode, ...getAllVisibleCodes()];
-      allCodes.forEach((c) => {
-        const u = state.usersByCode[c];
-        const opt = document.createElement('option');
-        opt.value = c;
-        opt.textContent = c === state.personalCode
-          ? `${state.userName} (Siz • ${c})`
-          : `${u?.name || c} (${c})`;
-        if (c === selectedCode) opt.selected = true;
-        sel.appendChild(opt);
-      });
-    }
-
-    function openCreateZoneModalForPerson(targetCode = state.personalCode) {
-      populateZoneOwnerDropdown(targetCode);
-      state.pendingZoneCoords = null;
-      const targetUser = state.usersByCode[targetCode];
-      document.getElementById('zone-coords-status').textContent = targetUser && typeof targetUser.lat === 'number'
-        ? `${targetUser.name} Konumu`
-        : 'Haritadan Nokta Seçin';
-      document.getElementById('modal-create-zone').classList.remove('hidden');
-    }
-
-    document.getElementById('btn-open-zone-modal').addEventListener('click', () => openCreateZoneModalForPerson(state.personalCode));
-    document.getElementById('btn-close-zone-modal').addEventListener('click', () => document.getElementById('modal-create-zone').classList.add('hidden'));
-    document.querySelectorAll('.zone-preset-btn').forEach((btn) => btn.addEventListener('click', () => { document.getElementById('input-zone-name').value = btn.dataset.zonePreset; }));
-
-    document.getElementById('select-zone-owner-person').addEventListener('change', (e) => {
-      state.pendingZoneCoords = null;
-      const u = state.usersByCode[e.target.value];
-      document.getElementById('zone-coords-status').textContent = u && typeof u.lat === 'number'
-        ? `${u.name} Konumu`
-        : 'Haritadan Nokta Seçin';
-    });
-
-    document.getElementById('btn-zone-person-gps').addEventListener('click', () => {
-      const ownerCode = document.getElementById('select-zone-owner-person').value || state.personalCode;
-      const targetUser = state.usersByCode[ownerCode];
-      if (!targetUser || typeof targetUser.lat !== 'number' || targetUser.paused || !canISeePeerLocation(targetUser)) {
-        showToast('Seçili kişinin anlık konumu şu an alınamıyor; haritadan seçebilirsiniz', 'amber');
-        return;
-      }
-      state.pendingZoneCoords = { lat: targetUser.lat, lng: targetUser.lng };
-      document.getElementById('zone-coords-status').textContent = `${targetUser.lat.toFixed(4)}, ${targetUser.lng.toFixed(4)}`;
-    });
-
-    document.getElementById('btn-zone-pick-on-map').addEventListener('click', () => {
-      document.getElementById('modal-create-zone').classList.add('hidden');
-      state.pickingZoneOnMap = true;
-      document.getElementById('geofence-pick-banner').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-cancel-pick-zone').addEventListener('click', () => {
-      state.pickingZoneOnMap = false;
-      document.getElementById('geofence-pick-banner').classList.add('hidden');
-    });
-
-    map.on('click', (e) => {
-      if (!state.pickingZoneOnMap) return;
-      state.pickingZoneOnMap = false;
-      document.getElementById('geofence-pick-banner').classList.add('hidden');
-      state.pendingZoneCoords = { lat: e.lngLat.lat, lng: e.lngLat.lng };
-      document.getElementById('zone-coords-status').textContent = `${e.lngLat.lat.toFixed(4)}, ${e.lngLat.lng.toFixed(4)}`;
-      document.getElementById('modal-create-zone').classList.remove('hidden');
-    });
-
-    document.getElementById('btn-save-zone').addEventListener('click', async () => {
-      const name = document.getElementById('input-zone-name').value.trim();
-      if (!name) { showToast('Lütfen konum için bir ad girin (ör. Ev, İş, Okul)', 'amber'); return; }
-
-      const ownerCode = document.getElementById('select-zone-owner-person').value || state.personalCode;
-      const targetUser = state.usersByCode[ownerCode];
-      const coords = state.pendingZoneCoords || (targetUser && typeof targetUser.lat === 'number' && canISeePeerLocation(targetUser) ? { lat: targetUser.lat, lng: targetUser.lng } : null);
-      if (!coords) { showToast('Lütfen haritadan bir nokta seçin', 'amber'); return; }
-
-      const zoneId = 'zone_' + Date.now();
-      const readableAddress = await resolveReadableAddress(coords.lat, coords.lng, name);
-
-      const newZone = {
-        id: zoneId,
-        name,
-        targetCode: ownerCode,
-        targetName: targetUser?.name || ownerCode,
-        address: readableAddress,
-        lat: coords.lat,
-        lng: coords.lng,
-        radius: ZONE_TRIGGER_RADIUS_M
-      };
-
-      state.geofences[zoneId] = newZone;
-      state.cachedAddressByZoneId[zoneId] = readableAddress;
-      state.zonePresence[`${ownerCode}_${zoneId}`] = true;
-
-      renderZoneOnMap(newZone);
-      persistAccountState();
-      syncMyProfileToCloud();
-      renderZonesCompactList();
-
-      document.getElementById('modal-create-zone').classList.add('hidden');
-      document.getElementById('input-zone-name').value = '';
-      state.pendingZoneCoords = null;
-      map.flyTo({ center: [coords.lng, coords.lat], zoom: 17, duration: 750 });
-      showToast(`"${name}" konumu ${getZoneOwnerDisplayName(newZone)} için işaretlendi`, 'emerald');
-    });
-
-    /* =========================================================================
-       16. KONUM İŞARETÇİSİ VE AYARLAR MODALI
-       ========================================================================= */
-    function updatePinLivePreview() {
-      const badge = document.getElementById('pin-live-preview-badge');
-      const nameEl = document.getElementById('pin-live-preview-name');
-      badge.style.backgroundColor = state.draftPinColor;
-      nameEl.textContent = state.userName || 'Kullanıcı';
-      badge.innerHTML = state.draftPinSymbol !== 'initials' && CUSTOM_SYMBOLS[state.draftPinSymbol]
-        ? CUSTOM_SYMBOLS[state.draftPinSymbol].svg
-        : `<span class="text-sm font-extrabold">${escapeHtml(getInitials(state.userName))}</span>`;
-    }
-
-    function openProfileModal() {
-      state.draftPinColor = state.userColor;
-      state.draftPinSymbol = state.userSymbol || 'initials';
-      const colorContainer = document.getElementById('profile-color-options');
-      colorContainer.innerHTML = '';
-      PIN_COLORS.forEach((hex) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `w-8 h-8 rounded-full border-2 transition ${state.draftPinColor === hex ? 'border-slate-900 scale-110' : 'border-transparent'}`;
-        btn.style.backgroundColor = hex;
-        btn.addEventListener('click', () => { state.draftPinColor = hex; openProfileModal(); });
-        colorContainer.appendChild(btn);
-      });
-
-      const symbolContainer = document.getElementById('profile-symbol-options');
-      symbolContainer.innerHTML = '';
-      Object.entries(CUSTOM_SYMBOLS).forEach(([key, sym]) => {
-        const selected = state.draftPinSymbol === key;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = selected
-          ? 'py-2 px-2 rounded-xl border-2 border-sky-600 bg-sky-50 text-sky-800 flex flex-col items-center gap-1 transition'
-          : 'py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 flex flex-col items-center gap-1 transition';
-        btn.innerHTML = `${sym.svg}<span class="text-[10px] font-bold">${sym.label}</span>`;
-        btn.addEventListener('click', () => { state.draftPinSymbol = key; openProfileModal(); });
-        symbolContainer.appendChild(btn);
-      });
-
-      updatePinLivePreview();
-      document.getElementById('modal-profile-settings').classList.remove('hidden');
-    }
-
-    function openAccountSettingsModal() {
-      document.getElementById('settings-username').value = state.username;
-      document.getElementById('settings-display-name').value = state.userName;
-      document.getElementById('settings-new-password').value = '';
-      document.getElementById('settings-error-msg').classList.add('hidden');
-      updateNotificationSettingsUI();
-      updateBatteryUI();
-      document.getElementById('modal-account-settings').classList.remove('hidden');
-    }
-
-    async function applyAccountSettingsChanges(newUsername, newDisplayName, newPasswordOrNull) {
-      const accounts = loadAccountsMap();
-      const oldUsername = state.username;
-
-      if (newUsername !== oldUsername) {
-        if (accounts[newUsername]) {
-          document.getElementById('settings-error-msg').textContent = 'Bu kullanıcı adı zaten alınmış.';
-          document.getElementById('settings-error-msg').classList.remove('hidden');
-          return;
-        }
-        const existingRecord = accounts[oldUsername] || {};
-        delete accounts[oldUsername];
-        accounts[newUsername] = { ...existingRecord, username: newUsername };
-        saveAccountsMap(accounts);
-        state.username = newUsername;
-        saveActiveSessionUsername(newUsername);
-      }
-
-      state.userName = newDisplayName || newUsername;
-      if (newPasswordOrNull) state.passwordHash = hashPassword(newPasswordOrNull);
-
-      persistAccountState();
-      syncMyProfileToCloud();
-      renderAllLists();
-
-      document.getElementById('modal-confirm-password').classList.add('hidden');
       document.getElementById('modal-account-settings').classList.add('hidden');
-      showToast('Hesap ve tercihler kaydedildi', 'emerald');
+      logoutFromAccount();
+      showToast('Hesabınız ve tüm konum verileriniz kalıcı olarak silindi', 'sky');
     }
-
-    /* =========================================================================
-       17. ALT ÇEKMECE SÜRÜKLEME & GENİŞLETME
-       ========================================================================= */
-    const bottomSheet = document.getElementById('bottom-sheet');
-    const sheetDragZone = document.getElementById('sheet-drag-zone');
-    const sheetArrowIcon = document.getElementById('sheet-arrow-icon');
-
-    function setBottomSheetPreset(preset) {
-      state.sheetHeightPreset = preset;
-      if (window.innerWidth >= 1024) {
-        bottomSheet.classList.toggle('lg-collapsed', preset === 'collapsed');
-        sheetArrowIcon.style.transform = preset === 'collapsed' ? 'rotate(180deg)' : 'rotate(0deg)';
-        return;
-      }
-      if (preset === 'collapsed') { bottomSheet.style.height = '64px'; sheetArrowIcon.style.transform = 'rotate(180deg)'; }
-      else if (preset === 'expanded') { bottomSheet.style.height = '82dvh'; sheetArrowIcon.style.transform = 'rotate(0deg)'; }
-      else { bottomSheet.style.height = '44dvh'; sheetArrowIcon.style.transform = 'rotate(0deg)'; }
-    }
-
-    let sheetDragging = false;
-    let dragStartY = 0;
-    let dragStartHeight = 0;
-
-    function startSheetDrag(clientY) {
-      if (window.innerWidth >= 1024) return;
-      sheetDragging = true;
-      dragStartY = clientY;
-      dragStartHeight = bottomSheet.getBoundingClientRect().height;
-      bottomSheet.classList.add('dragging');
-    }
-
-    function moveSheetDrag(clientY) {
-      if (!sheetDragging) return;
-      const dy = dragStartY - clientY;
-      const minH = 64;
-      const maxH = window.innerHeight * 0.88;
-      bottomSheet.style.height = `${Math.max(minH, Math.min(maxH, dragStartHeight + dy))}px`;
-    }
-
-    function endSheetDrag() {
-      if (!sheetDragging) return;
-      sheetDragging = false;
-      bottomSheet.classList.remove('dragging');
-      const currentH = bottomSheet.getBoundingClientRect().height;
-      const vh = window.innerHeight;
-      if (currentH < vh * 0.22) setBottomSheetPreset('collapsed');
-      else if (currentH > vh * 0.62) setBottomSheetPreset('expanded');
-      else setBottomSheetPreset('half');
-    }
-
-    sheetDragZone.addEventListener('touchstart', (e) => { if (!e.target.closest('button')) startSheetDrag(e.touches[0].clientY); }, { passive: true });
-    window.addEventListener('touchmove', (e) => { if (sheetDragging) moveSheetDrag(e.touches[0].clientY); }, { passive: true });
-    window.addEventListener('touchend', endSheetDrag);
-
-    sheetDragZone.addEventListener('mousedown', (e) => { if (!e.target.closest('button')) startSheetDrag(e.clientY); });
-    window.addEventListener('mousemove', (e) => { if (sheetDragging) moveSheetDrag(e.clientY); });
-    window.addEventListener('mouseup', endSheetDrag);
-
-    document.getElementById('btn-toggle-sheet-size').addEventListener('click', () => {
-      if (state.sheetHeightPreset === 'collapsed') setBottomSheetPreset('half');
-      else if (state.sheetHeightPreset === 'half') setBottomSheetPreset('expanded');
-      else setBottomSheetPreset('collapsed');
-    });
-
-    /* =========================================================================
-       18. TOAST VE TÜM BUTON BAĞLANTILARI
-       ========================================================================= */
-    function showToast(message, tone = 'sky') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const borderColor = tone === 'emerald' ? 'border-emerald-400/50' : tone === 'amber' ? 'border-amber-400/60' : 'border-sky-400/50';
-      const dotColor = tone === 'emerald' ? 'bg-emerald-400' : tone === 'amber' ? 'bg-amber-400' : 'bg-sky-400';
-
-      toast.className = `animate-toast pointer-events-auto glass-dark text-white px-4 py-2.5 rounded-2xl border ${borderColor} shadow-xl flex items-center gap-2.5 max-w-sm`;
-      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span class="text-xs font-semibold leading-snug">${escapeHtml(message)}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 260);
-      }, 4200);
-    }
-
-    function updateSoundButtonUI() {
-      document.getElementById('icon-sound-active').classList.toggle('hidden', !state.soundEnabled);
-      document.getElementById('icon-sound-muted').classList.toggle('hidden', state.soundEnabled);
-    }
-
-    function copyTextSafely(text) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).catch(() => {});
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        ta.remove();
-      }
-      showToast(`Takip kodunuz kopyalandı: ${text}`, 'emerald');
-    }
-
-    document.getElementById('tab-login').addEventListener('click', () => switchAuthTab('login'));
-    document.getElementById('tab-register').addEventListener('click', () => switchAuthTab('register'));
 
     document.getElementById('auth-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const rawUser = document.getElementById('auth-username').value.trim().toLowerCase();
-      const rawName = document.getElementById('auth-display-name').value.trim();
-      const rawPwd = document.getElementById('auth-password').value;
+      const rawUsername = document.getElementById('auth-username').value.trim();
+      const rawDisplayName = document.getElementById('auth-display-name').value.trim();
+      const rawPassword = document.getElementById('auth-password').value;
+      const errEl = document.getElementById('auth-error-msg');
+      errEl.classList.add('hidden');
 
-      if (!rawUser || rawUser.length < 3) { showAuthError('Kullanıcı adı en az 3 karakter olmalıdır.'); return; }
-      if (!/^[a-z0-9._-]+$/.test(rawUser)) { showAuthError('Kullanıcı adı yalnızca harf, rakam, nokta ve alt çizgi içerebilir.'); return; }
+      if (!rawUsername) {
+        errEl.textContent = 'Lütfen bir kullanıcı adı girin.';
+        errEl.classList.remove('hidden');
+        return;
+      }
 
+      const policyError = validatePasswordPolicy(rawPassword);
+      if (policyError) {
+        errEl.textContent = policyError;
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const normalizedUsername = rawUsername.toLowerCase();
+      const pwdHash = hashPassword(rawPassword);
       const accounts = loadAccountsMap();
 
       if (state.authMode === 'register') {
-        const pwdErr = validatePasswordPolicy(rawPwd);
-        if (pwdErr) { showAuthError(pwdErr); return; }
-        if (accounts[rawUser]) { showAuthError('Bu kullanıcı adı zaten kayıtlı. Giriş Yap sekmesini kullanın.'); return; }
-        const cloudAcc = await fetchCloudAccount(rawUser);
-        if (cloudAcc) { showAuthError('Bu kullanıcı adı zaten kayıtlı.'); return; }
+        const cloudExisting = await fetchCloudAccount(normalizedUsername);
+        if (accounts[normalizedUsername] || cloudExisting) {
+          errEl.textContent = 'Bu kullanıcı adı zaten kayıtlı. Lütfen Giriş Yap sekmesini kullanın.';
+          errEl.classList.remove('hidden');
+          return;
+        }
 
-        const uniquePersonalCode = await generateUniquePersonalCode();
-        const newAccount = {
-          username: rawUser,
-          passwordHash: hashPassword(rawPwd),
-          userId: state.auth?.currentUser?.uid || ('usr_' + Math.random().toString(36).substring(2, 10)),
-          personalCode: uniquePersonalCode,
-          userName: rawName || rawUser,
-          userColor: PIN_COLORS[Math.floor(Math.random() * PIN_COLORS.length)],
+        const uniqueCode = await generateUniquePersonalCode();
+        const finalDisplayName = rawDisplayName || rawUsername;
+
+        const newAcc = {
+          username: normalizedUsername,
+          passwordHash: pwdHash,
+          userId: 'usr_' + Math.random().toString(36).substring(2, 10),
+          personalCode: uniqueCode,
+          userName: finalDisplayName,
+          userColor: '#0284C7',
           userSymbol: 'initials',
           batteryPermissionGranted: false,
           batteryLevel: null,
@@ -5526,146 +4313,563 @@
           familyCircleCodes: [],
           customCircles: [{ id: DEFAULT_FAMILY_CIRCLE_ID, name: 'Ortak Aile Çemberi', isSharedCircle: true, members: [] }],
           geofences: {},
-          createdAt: Date.now()
+          updatedAt: Date.now()
         };
 
-        accounts[rawUser] = newAccount;
+        accounts[normalizedUsername] = newAcc;
         saveAccountsMap(accounts);
-        await saveCloudAccount(newAccount);
-        completeAuthentication(newAccount);
-        showToast('Orbis hesabınız oluşturuldu', 'emerald');
+        await saveCloudAccount(newAcc);
+        enterAuthenticatedApp(newAcc, true);
+        showToast(`Hoş geldiniz ${finalDisplayName}! Takip kodunuz: ${uniqueCode}`, 'emerald');
       } else {
-        let existing = accounts[rawUser];
+        let existing = accounts[normalizedUsername];
+        if (!existing) existing = await fetchCloudAccount(normalizedUsername);
+
         if (!existing) {
-          existing = await fetchCloudAccount(rawUser);
-          if (existing) { accounts[rawUser] = existing; saveAccountsMap(accounts); }
+          errEl.textContent = 'Bu kullanıcı adı bulunamadı. Yeni hesap için Kayıt Ol sekmesini kullanın.';
+          errEl.classList.remove('hidden');
+          return;
         }
-        if (!existing) { showAuthError('Bu kullanıcı adına ait hesap bulunamadı. Kayıt Ol sekmesinden hesap açın.'); return; }
-        if (existing.passwordHash !== hashPassword(rawPwd)) { showAuthError('Girdiğiniz şifre hatalı.'); return; }
+        if (existing.passwordHash && existing.passwordHash !== pwdHash) {
+          errEl.textContent = 'Şifre hatalı. Lütfen tekrar deneyin.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!existing.passwordHash) existing.passwordHash = pwdHash;
+        if (!existing.personalCode) existing.personalCode = await generateUniquePersonalCode();
 
-        completeAuthentication(existing);
-        showToast(`Hoş geldiniz, ${existing.userName}`, 'emerald');
+        accounts[normalizedUsername] = existing;
+        saveAccountsMap(accounts);
+        await saveCloudAccount(existing);
+        enterAuthenticatedApp(existing, false);
+        showToast(`Tekrar hoş geldiniz, ${existing.userName || existing.username}`, 'emerald');
       }
     });
 
-    document.getElementById('btn-banner-enable-notif').addEventListener('click', () => requestSystemNotificationPermission());
-    document.getElementById('btn-request-os-notif-in-settings').addEventListener('click', () => requestSystemNotificationPermission());
+    /* =========================================================================
+       12. LİSTELER, ÖZEL LİSTELER, KİŞİ DETAYI & KONUM İŞARETLEME
+       ========================================================================= */
+    function getActiveCustomCircle() {
+      return state.customCircles.find((c) => c.id === state.activeCircleId) || state.customCircles[0];
+    }
 
-    document.getElementById('btn-quick-battery-settings').addEventListener('click', () => openBatteryPermissionModal());
-    document.getElementById('header-battery-badge').addEventListener('click', () => openBatteryPermissionModal());
+    function renderCustomCirclesSection() {
+      syncFamilyCircleFromCustomCircles();
+      const tabsEl = document.getElementById('custom-circles-tabs');
+      const titleEl = document.getElementById('active-circle-title');
+      const descEl = document.getElementById('active-circle-desc');
+      const countBadge = document.getElementById('active-circle-count-badge');
+      const deleteCircleBtn = document.getElementById('btn-delete-active-circle');
+      const membersListEl = document.getElementById('active-circle-members-list');
 
-    document.getElementById('btn-toggle-battery-permission').addEventListener('click', async () => {
-      if (state.batteryPermissionGranted) {
-        state.batteryPermissionGranted = false;
-        state.batteryLevel = null;
-        state.batteryCharging = false;
-        updateBatteryUI();
-        persistAccountState();
-        syncMyProfileToCloud();
-        renderAllLists();
-        showToast('Pil izni kapatıldı', 'sky');
+      const activeCircle = getActiveCustomCircle();
+      if (!activeCircle) return;
+
+      tabsEl.innerHTML = state.customCircles.map((circle) => {
+        const isSelected = circle.id === activeCircle.id;
+        const cls = isSelected
+          ? 'px-3 py-1.5 rounded-xl bg-forestDeep-600 text-white text-[11px] font-extrabold shrink-0 shadow-sm transition'
+          : 'px-3 py-1.5 rounded-xl bg-white/90 hover:bg-white text-forestDeep-900 border border-forestDeep-600/20 text-[11px] font-bold shrink-0 transition';
+        return `<button type="button" data-circle-tab-id="${escapeHtml(circle.id)}" class="${cls}">${escapeHtml(circle.name)} (${circle.members.length})</button>`;
+      }).join('');
+
+      tabsEl.querySelectorAll('[data-circle-tab-id]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCircleId = btn.dataset.circleTabId;
+          renderCustomCirclesSection();
+        });
+      });
+
+      titleEl.textContent = activeCircle.name;
+      descEl.textContent = activeCircle.isSharedCircle
+        ? 'Bu listedeki kişiler birbirinin konumunu görebilir'
+        : 'Özel kişi listeniz — istediğiniz zaman kişi ekleyip çıkarabilirsiniz';
+      countBadge.textContent = `${activeCircle.members.length} Üye`;
+      deleteCircleBtn.classList.toggle('hidden', activeCircle.id === DEFAULT_FAMILY_CIRCLE_ID);
+
+      if (activeCircle.members.length === 0) {
+        membersListEl.innerHTML = `<p class="text-[11px] text-slate-500 text-center py-2">Bu listede henüz kişi yok. "+ Kişilerden Seç" ile ekleyin.</p>`;
+        return;
+      }
+
+      membersListEl.innerHTML = activeCircle.members.map((code) => {
+        const u = state.usersByCode[code];
+        const canSee = u ? canISeePeerLocation(u) : false;
+        const name = u?.name || code;
+        const color = u?.color || '#059669';
+        const statusText = !u ? 'Bağlanıyor...' : (!canSee ? 'Konum paylaşımı kapalı' : (u.paused ? 'Duraklatıldı' : 'Canlı'));
+        return `
+          <div class="flex items-center justify-between gap-2 bg-slate-50/90 border border-slate-200/70 rounded-xl px-2.5 py-1.5">
+            <div class="flex items-center gap-2 min-w-0 cursor-pointer" data-focus-code="${escapeHtml(code)}">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color:${color};"></span>
+              <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(name)}</span>
+              <span class="text-[10px] font-mono text-slate-400">${escapeHtml(code)}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px] font-bold text-slate-500">${statusText}</span>
+              <button type="button" data-remove-from-circle="${escapeHtml(code)}" class="px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[10px] font-bold transition">Çıkar</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      membersListEl.querySelectorAll('[data-focus-code]').forEach((el) => {
+        el.addEventListener('click', () => focusOnUserCode(el.dataset.focusCode));
+      });
+
+      membersListEl.querySelectorAll('[data-remove-from-circle]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const codeToRemove = btn.dataset.removeFromCircle;
+          activeCircle.members = activeCircle.members.filter((c) => c !== codeToRemove);
+          syncMyProfileToCloud();
+          renderAllLists();
+          showToast(`${codeToRemove} "${activeCircle.name}" listesinden çıkarıldı`, 'sky');
+        });
+      });
+    }
+
+    function openPickMembersModalForActiveCircle() {
+      const activeCircle = getActiveCustomCircle();
+      if (!activeCircle) return;
+      document.getElementById('pick-members-modal-title').textContent = `"${activeCircle.name}" — Kişi Seç`;
+      const listEl = document.getElementById('pick-members-checkbox-list');
+
+      const candidates = Array.from(new Set(state.trackedCodes)).filter((c) => c && c !== state.personalCode);
+      if (candidates.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-4">Henüz bireysel kişi eklemediniz. Önce yukarıdan takip kodu ile kişi ekleyin.</p>`;
       } else {
-        state.batteryPermissionGranted = true;
-        persistAccountState();
-        await initBatteryMonitor();
-        syncMyProfileToCloud();
-        renderAllLists();
-        showToast(
-          state.batteryHardwareSupported
-            ? `Pil izni verildi (%${state.batteryLevel})`
-            : 'Pil izni verildi (cihaz sensörü kontrol edildi)',
-          'emerald'
-        );
+        listEl.innerHTML = candidates.map((code) => {
+          const u = state.usersByCode[code];
+          const name = u?.name || code;
+          const color = u?.color || '#0284C7';
+          const checked = activeCircle.members.includes(code) ? 'checked' : '';
+          return `
+            <label class="flex items-center justify-between gap-3 p-2.5 rounded-2xl border border-slate-200 hover:bg-sky-50/50 cursor-pointer transition">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="w-8 h-8 rounded-xl flex items-center justify-center text-white text-xs font-extrabold shrink-0" style="background-color:${color};">${escapeHtml(getInitials(name))}</span>
+                <div class="min-w-0">
+                  <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(name)}</p>
+                  <p class="text-[10px] font-mono text-slate-500">${escapeHtml(code)}</p>
+                </div>
+              </div>
+              <input type="checkbox" data-pick-member-code="${escapeHtml(code)}" ${checked} class="w-4 h-4 accent-forestDeep-600 rounded" />
+            </label>
+          `;
+        }).join('');
       }
+
+      document.getElementById('modal-pick-circle-members').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-pick-members-modal').addEventListener('click', openPickMembersModalForActiveCircle);
+    document.getElementById('btn-close-pick-members-modal').addEventListener('click', () => {
+      document.getElementById('modal-pick-circle-members').classList.add('hidden');
     });
 
-    document.getElementById('btn-approve-battery-perm').addEventListener('click', async () => {
-      state.batteryPermissionGranted = true;
-      persistAccountState();
-      document.getElementById('modal-battery-permission').classList.add('hidden');
-      await initBatteryMonitor();
+    document.getElementById('btn-save-picked-members').addEventListener('click', async () => {
+      const activeCircle = getActiveCustomCircle();
+      if (!activeCircle) return;
+      const checkedCodes = [];
+      document.querySelectorAll('[data-pick-member-code]:checked').forEach((chk) => {
+        checkedCodes.push(chk.dataset.pickMemberCode);
+      });
+
+      const prevMembers = activeCircle.members || [];
+      const newlyAdded = checkedCodes.filter((c) => !prevMembers.includes(c));
+      activeCircle.members = checkedCodes;
+
+      document.getElementById('modal-pick-circle-members').classList.add('hidden');
       syncMyProfileToCloud();
+
+      if (activeCircle.isSharedCircle && newlyAdded.length > 0) {
+        for (const peerCode of newlyAdded) {
+          await sendFamilyCircleInviteToPeer(peerCode);
+        }
+        showToast(`${newlyAdded.length} kişiye Ortak Aile Çemberi daveti gönderildi`, 'emerald');
+      } else {
+        showToast(`"${activeCircle.name}" listesi güncellendi (${checkedCodes.length} kişi)`, 'emerald');
+      }
       renderAllLists();
-      showToast(
-        state.batteryHardwareSupported
-          ? `Pil izni onaylandı: %${state.batteryLevel}`
-          : 'Pil izni onaylandı',
-        'emerald'
-      );
     });
 
-    document.getElementById('btn-deny-battery-perm').addEventListener('click', () => {
-      state.batteryPermissionGranted = false;
-      state.batteryLevel = null;
-      state.batteryCharging = false;
-      updateBatteryUI();
+    document.getElementById('btn-open-create-circle-modal').addEventListener('click', () => {
+      document.getElementById('input-new-circle-name').value = '';
+      document.getElementById('modal-create-custom-circle').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-create-circle-modal').addEventListener('click', () => {
+      document.getElementById('modal-create-custom-circle').classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm-create-circle').addEventListener('click', () => {
+      const nameInput = document.getElementById('input-new-circle-name');
+      const title = nameInput.value.trim();
+      if (!title) { showToast('Lütfen bir liste adı yazın', 'amber'); return; }
+      const newId = 'circle_' + Date.now().toString(36);
+      state.customCircles.push({ id: newId, name: title, isSharedCircle: false, members: [] });
+      state.activeCircleId = newId;
       persistAccountState();
-      syncMyProfileToCloud();
-      renderAllLists();
-      document.getElementById('modal-battery-permission').classList.add('hidden');
+      document.getElementById('modal-create-custom-circle').classList.add('hidden');
+      renderCustomCirclesSection();
+      openPickMembersModalForActiveCircle();
     });
 
-    document.getElementById('btn-header-code').addEventListener('click', () => copyTextSafely(state.personalCode));
-    document.getElementById('btn-copy-my-code').addEventListener('click', () => copyTextSafely(state.personalCode));
-
-    document.getElementById('btn-header-layer').addEventListener('click', () => {
-      const order = ['orbis_light', 'standard', 'satellite'];
-      setMapLayer(order[(order.indexOf(state.activeLayer) + 1) % order.length]);
-    });
-
-    document.querySelectorAll('.map-layer-btn').forEach((btn) => btn.addEventListener('click', () => setMapLayer(btn.dataset.mapLayer)));
-
-    document.getElementById('btn-header-sound').addEventListener('click', () => {
-      state.soundEnabled = !state.soundEnabled;
-      updateSoundButtonUI();
+    document.getElementById('btn-delete-active-circle').addEventListener('click', () => {
+      const activeCircle = getActiveCustomCircle();
+      if (!activeCircle || activeCircle.id === DEFAULT_FAMILY_CIRCLE_ID) return;
+      state.customCircles = state.customCircles.filter((c) => c.id !== activeCircle.id);
+      state.activeCircleId = DEFAULT_FAMILY_CIRCLE_ID;
       persistAccountState();
-      if (state.soundEnabled) playNotificationTone('enter', true);
-      showToast(state.soundEnabled ? 'Özel bildirim sesi açık' : 'Bildirim sesi sessize alındı', 'sky');
+      renderCustomCirclesSection();
+      showToast(`"${activeCircle.name}" listesi silindi`, 'sky');
     });
 
-    document.getElementById('btn-focus-me').addEventListener('click', () => {
+    function renderIncomingRequestsList() {
+      const box = document.getElementById('incoming-requests-box');
+      const countEl = document.getElementById('incoming-requests-count');
+      const listEl = document.getElementById('incoming-requests-list');
+      if (!box || !countEl || !listEl) return;
+
+      const reqs = state.incomingRequests || [];
+      countEl.textContent = String(reqs.length);
+      if (reqs.length === 0) { box.classList.add('hidden'); listEl.innerHTML = ''; return; }
+
+      box.classList.remove('hidden');
+      listEl.innerHTML = '';
+
+      reqs.forEach((req) => {
+        const isCircle = Boolean(req.isFamilyCircle);
+        const row = document.createElement('div');
+        row.className = 'bg-white border border-amber-200 rounded-xl p-2.5 space-y-2 shadow-sm';
+        row.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-7 h-7 rounded-lg flex items-center justify-center text-white text-[11px] font-extrabold shrink-0" style="background-color:${req.fromColor || '#0284C7'};">
+                ${escapeHtml(getInitials(req.fromName || req.fromCode))}
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(req.fromName || req.fromCode)} <span class="font-mono text-[10px] text-slate-500">(${escapeHtml(req.fromCode)})</span></p>
+                <p class="text-[10px] font-semibold ${isCircle ? 'text-forestDeep-700' : 'text-sky-700'} truncate">
+                  ${isCircle ? 'Ortak Aile Çemberi daveti' : 'Arkadaşlık & konum takip isteği'}
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" class="req-approve-only py-1.5 px-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-[10px] font-extrabold transition">Sadece Onayla</button>
+            <button type="button" class="req-approve-share py-1.5 px-2 rounded-lg bg-forestDeep-600 hover:bg-forestDeep-700 text-white text-[10px] font-extrabold transition">Onayla ve Paylaş</button>
+            <button type="button" class="req-reject py-1.5 px-2 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-[10px] font-extrabold transition">Reddet</button>
+          </div>
+        `;
+        row.querySelector('.req-approve-only').addEventListener('click', () => respondToIncomingRequest(req, 'approve_only'));
+        row.querySelector('.req-approve-share').addEventListener('click', () => respondToIncomingRequest(req, 'approve_and_share'));
+        row.querySelector('.req-reject').addEventListener('click', () => respondToIncomingRequest(req, 'reject'));
+        listEl.appendChild(row);
+      });
+    }
+
+    function renderAllLists() {
+      const container = document.getElementById('people-list-container');
+      const countBadge = document.getElementById('active-members-count');
+      const codes = Array.from(new Set([state.personalCode, ...getAllVisibleCodes()]));
+
+      countBadge.textContent = String(codes.length);
+      renderCustomCirclesSection();
+
       const me = state.usersByCode[state.personalCode];
-      if (!me || typeof me.lat !== 'number') { showToast('GPS konumunuz henüz sabitlenmedi', 'amber'); return; }
-      map.flyTo({ center: [me.lng, me.lat], zoom: 17, duration: 750 });
-    });
+      container.innerHTML = codes.map((code) => {
+        const u = state.usersByCode[code] || { code, name: code, color: '#0284C7', symbol: 'initials', speedKmh: 0, totalDistanceM: 0, paused: false, online: false, lat: null, lng: null };
+        const isMe = code === state.personalCode;
+        const canSee = isMe || canISeePeerLocation(u);
+        const hasCoords = canSee && !u.paused && typeof u.lat === 'number' && typeof u.lng === 'number';
+        const distMeters = !isMe && hasCoords && me && typeof me.lat === 'number' ? haversineMeters(me.lat, me.lng, u.lat, u.lng) : null;
 
-    document.getElementById('btn-fit-everyone').addEventListener('click', () => {
-      const coords = Object.values(state.usersByCode)
-        .filter((u) => !u.paused && !u.signedOut && canISeePeerLocation(u) && typeof u.lat === 'number' && typeof u.lng === 'number')
-        .map((u) => [u.lng, u.lat]);
-      if (!coords.length) return;
-      if (coords.length === 1) { map.flyTo({ center: coords[0], zoom: 16, duration: 750 }); return; }
-      const bounds = new maplibregl.LngLatBounds(coords[0], coords[0]);
-      coords.forEach((c) => bounds.extend(c));
-      map.fitBounds(bounds, { padding: { top: 100, bottom: 260, left: 60, right: 60 }, maxZoom: 16, duration: 850 });
-    });
+        const isMoving = canSee && !u.paused && (u.speedKmh || 0) >= 2.5;
+        const statusLabel = !canSee
+          ? (u.paused ? 'Konum Paylaşımı Kapalı' : 'Konum Paylaşımı Bekleniyor')
+          : (u.paused ? 'Konum Gizli' : (isMoving ? `${Math.round(u.speedKmh)} km/s` : 'Sabit'));
 
-    document.getElementById('btn-toggle-privacy').addEventListener('click', () => {
-      state.isPaused = !state.isPaused;
-      const btn = document.getElementById('btn-toggle-privacy');
-      const dot = document.getElementById('privacy-dot');
-      const txt = document.getElementById('privacy-text');
+        const statusClass = !canSee || u.paused
+          ? 'bg-slate-100 text-slate-500'
+          : (isMoving ? 'bg-forestDeep-100 text-forestDeep-700' : 'bg-sky-100 text-sky-700');
 
-      if (state.isPaused) {
-        btn.className = 'px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-300 text-rose-700 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
-        dot.className = 'w-2 h-2 rounded-full bg-rose-600';
-        txt.textContent = 'Duraklatıldı';
-        showToast('Konum paylaşımı gizlendi', 'amber');
-      } else {
-        btn.className = 'px-3 py-1.5 rounded-xl bg-forestDeep-50 hover:bg-forestDeep-100 border border-forestDeep-600/30 text-forestDeep-700 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
-        dot.className = 'w-2 h-2 rounded-full bg-forestDeep-600';
-        txt.textContent = 'Konum Açık';
-        showToast('Canlı konum paylaşımı aktif', 'emerald');
+        let batInlineHtml = '';
+        if (typeof u.batteryLevel === 'number') {
+          batInlineHtml = u.batteryCharging
+            ? `<span class="inline-flex items-center gap-0.5 font-mono text-amber-600 font-extrabold">&bull; %${u.batteryLevel} ${getChargingLightningSvg('w-3 h-3', 'text-amber-500')}</span>`
+            : `<span class="font-mono text-slate-500 font-bold">&bull; %${u.batteryLevel}</span>`;
+        }
+
+        const grant = !isMe ? getActiveShareGrant(code) : null;
+        const shareBadge = !isMe
+          ? `<span class="px-1.5 py-0.5 rounded-md text-[9px] font-extrabold ${grant ? 'bg-forestDeep-100 text-forestDeep-800' : 'bg-slate-100 text-slate-500'}">${grant ? formatRemainingShareLabel(grant) : 'Paylaşılmıyor'}</span>`
+          : '';
+
+        const isTrailShown = Boolean(state.visibleStepTrailsForCode[code]);
+        const trailBtnHtml = canSee && hasCoords
+          ? `<button type="button" data-quick-trail-code="${escapeHtml(code)}" class="px-2 py-1 rounded-lg text-[10px] font-extrabold transition ${isTrailShown ? 'bg-sky-600 text-white' : 'bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200'}">${isTrailShown ? 'İzleri Gizle' : 'İzleri Gör'}</button>`
+          : '';
+
+        const pinColor = u.color || '#0284C7';
+        const symKey = u.symbol || 'initials';
+        const badgeContent = symKey !== 'initials' && CUSTOM_SYMBOLS[symKey]
+          ? `<div class="w-4 h-4 text-white flex items-center justify-center">${CUSTOM_SYMBOLS[symKey].svg}</div>`
+          : `<span class="text-xs font-extrabold text-white">${escapeHtml(getInitials(u.name || code))}</span>`;
+
+        return `
+          <div data-open-history-code="${escapeHtml(code)}" class="bg-white hover:bg-sky-50/50 border border-slate-200/80 rounded-2xl p-2.5 flex items-center justify-between gap-2 cursor-pointer transition shadow-sm">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0 shadow-sm" style="background-color:${pinColor};">${badgeContent}</div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(u.name || code)}</span>
+                  ${isMe ? '<span class="px-1.5 py-0.2 rounded bg-sky-100 text-sky-700 text-[9px] font-extrabold">SEN</span>' : ''}
+                  ${shareBadge}
+                </div>
+                <div class="text-[11px] text-slate-500 flex items-center gap-1.5 flex-wrap">
+                  <span>${!canSee ? 'Konum paylaşımı kapalı' : (hasCoords ? (distMeters !== null ? `${formatDistanceText(distMeters)} uzaklıkta` : 'Canlı konum aktif') : 'Konum bekleniyor...')}</span>
+                  ${batInlineHtml}
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              ${trailBtnHtml}
+              <span class="px-2 py-1 rounded-xl text-[10px] font-extrabold ${statusClass}">${statusLabel}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('[data-open-history-code]').forEach((card) => {
+        card.addEventListener('click', () => openPersonHistoryModal(card.dataset.openHistoryCode));
+      });
+
+      container.querySelectorAll('[data-quick-trail-code]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const tCode = btn.dataset.quickTrailCode;
+          state.visibleStepTrailsForCode[tCode] = !state.visibleStepTrailsForCode[tCode];
+          const targetUser = state.usersByCode[tCode];
+          if (targetUser) renderStepMarkersForUser(targetUser);
+          renderAllLists();
+          showToast(state.visibleStepTrailsForCode[tCode] ? `${targetUser?.name || tCode} adım izleri haritada gösteriliyor` : `${targetUser?.name || tCode} adım izleri gizlendi`, 'sky');
+        });
+      });
+
+      renderZonesCompactList();
+    }
+
+    function renderZonesCompactList() {
+      const listEl = document.getElementById('zones-compact-list');
+      const zones = Object.values(state.geofences);
+      if (zones.length === 0) {
+        listEl.innerHTML = `<p class="text-[11px] text-slate-400 text-center py-2">Henüz kişi için kayıtlı konum (Ev, İş, Okul...) yok.</p>`;
+        return;
       }
-      updateMyTelemetryHeader();
-      syncMyProfileToCloud();
+      listEl.innerHTML = zones.map((z) => {
+        const ownerName = getZoneOwnerDisplayName(z);
+        return `
+          <div class="flex items-center justify-between gap-2 bg-forestDeep-50/60 border border-forestDeep-600/20 rounded-xl px-2.5 py-2">
+            <div class="min-w-0 cursor-pointer" data-focus-zone-id="${escapeHtml(z.id)}">
+              <p class="text-xs font-extrabold text-forestDeep-900 truncate">${escapeHtml(ownerName)}: ${escapeHtml(z.name)}</p>
+              <p class="text-[10px] text-slate-500 truncate">${escapeHtml(z.address || `${z.lat.toFixed(4)}, ${z.lng.toFixed(4)}`)} &bull; ${z.radius || ZONE_TRIGGER_RADIUS_M}m</p>
+            </div>
+            <button type="button" data-delete-zone-id="${escapeHtml(z.id)}" class="px-2 py-1 rounded-lg bg-white hover:bg-rose-50 text-rose-600 border border-rose-200 text-[10px] font-bold shrink-0 transition">Sil</button>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-focus-zone-id]').forEach((el) => {
+        el.addEventListener('click', () => {
+          const z = state.geofences[el.dataset.focusZoneId];
+          if (z) map.flyTo({ center: [z.lng, z.lat], zoom: 17, duration: 750 });
+        });
+      });
+
+      listEl.querySelectorAll('[data-delete-zone-id]').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const zId = btn.dataset.deleteZoneId;
+          delete state.geofences[zId];
+          removeZoneFromMap(zId);
+          syncMyProfileToCloud();
+          renderZonesCompactList();
+          showToast('Kayıtlı konum silindi', 'sky');
+        });
+      });
+    }
+
+    function openPersonHistoryModal(code) {
+      state.selectedDetailCode = code;
+      renderPersonHistoryModalContent(code);
+      document.getElementById('modal-person-history').classList.remove('hidden');
+    }
+
+    function renderPersonHistoryModalContent(code) {
+      const u = state.usersByCode[code];
+      if (!u) return;
+      const isMe = code === state.personalCode;
+      const me = state.usersByCode[state.personalCode];
+      const canSee = isMe || canISeePeerLocation(u);
+
+      const pinColor = u.color || '#0284C7';
+      const symKey = u.symbol || 'initials';
+      const badgeEl = document.getElementById('history-avatar-badge');
+      badgeEl.style.backgroundColor = pinColor;
+      badgeEl.innerHTML = symKey !== 'initials' && CUSTOM_SYMBOLS[symKey]
+        ? `<div class="w-6 h-6 text-white flex items-center justify-center">${CUSTOM_SYMBOLS[symKey].svg}</div>`
+        : `<span class="text-sm font-extrabold text-white">${escapeHtml(getInitials(u.name))}</span>`;
+
+      document.getElementById('history-person-name').textContent = u.name;
+      document.getElementById('history-person-code-pill').textContent = code;
+      document.getElementById('history-last-update').textContent = `Son güncelleme: ${formatRelativeTime(u.updatedAt)}`;
+
+      const batPill = document.getElementById('history-battery-pill');
+      if (typeof u.batteryLevel === 'number') {
+        batPill.classList.remove('hidden');
+        batPill.innerHTML = formatBatteryBadgeHtml(u);
+      } else {
+        batPill.classList.add('hidden');
+      }
+
+      const trailBtn = document.getElementById('btn-history-toggle-step-trails');
+      const trailLabel = document.getElementById('btn-history-trails-label');
+      const isTrailActive = Boolean(state.visibleStepTrailsForCode[code]);
+      trailLabel.textContent = isTrailActive ? 'İzleri Gizle' : 'İzleri Gör';
+      trailBtn.className = isTrailActive
+        ? 'py-2.5 px-3 rounded-2xl bg-sky-600 text-white border border-sky-600 text-xs font-extrabold flex items-center justify-center gap-1.5 transition'
+        : 'py-2.5 px-3 rounded-2xl bg-sky-50 hover:bg-sky-100 text-sky-900 border border-sky-200 text-xs font-extrabold flex items-center justify-center gap-1.5 transition';
+
+      const shareBtn = document.getElementById('btn-history-share-location');
+      const shareLabel = document.getElementById('btn-history-share-label');
+      if (isMe) {
+        shareBtn.classList.add('hidden');
+      } else {
+        shareBtn.classList.remove('hidden');
+        const grant = getActiveShareGrant(code);
+        shareLabel.textContent = grant ? formatRemainingShareLabel(grant) : 'Konum Paylaş';
+      }
+
+      const statusPill = document.getElementById('history-status-pill');
+      if (!canSee) {
+        statusPill.textContent = u.paused ? 'Konum Gizli' : 'Konum Paylaşılmıyor';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+      } else if (u.paused) {
+        statusPill.textContent = 'Gizli';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600';
+      } else if ((u.speedKmh || 0) >= 2.5) {
+        statusPill.textContent = 'Hareket Halinde';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-forestDeep-100 text-forestDeep-700';
+      } else {
+        statusPill.textContent = 'Sabit';
+        statusPill.className = 'px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-700';
+      }
+
+      document.getElementById('history-speed').textContent = canSee && !u.paused ? `${Math.round(u.speedKmh || 0)} km/s` : '--';
+
+      if (isMe) {
+        document.getElementById('history-distance-apart').textContent = 'Siz';
+      } else if (canSee && !u.paused && typeof u.lat === 'number' && me && typeof me.lat === 'number') {
+        document.getElementById('history-distance-apart').textContent = formatDistanceText(haversineMeters(me.lat, me.lng, u.lat, u.lng));
+      } else {
+        document.getElementById('history-distance-apart').textContent = '--';
+      }
+
+      document.getElementById('history-total-walked').textContent = canSee
+        ? `${((u.totalDistanceM || 0) / 1000).toFixed(2)} km`
+        : '--';
+
+      const familyBtn = document.getElementById('btn-history-toggle-family');
+      const removeBtn = document.getElementById('btn-history-remove-friend');
+      if (!isMe) {
+        familyBtn.classList.remove('hidden');
+        removeBtn.classList.remove('hidden');
+        const inFamily = state.familyCircleCodes.includes(code);
+        familyBtn.textContent = inFamily ? 'Aile Çemberinden Çıkar' : 'Aile Çemberine Ekle';
+      } else {
+        familyBtn.classList.add('hidden');
+        removeBtn.classList.add('hidden');
+      }
+
+      const timelineEl = document.getElementById('history-timeline-list');
+      if (!canSee) {
+        timelineEl.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center text-xs text-slate-500">Bu kişinin konum paylaşımı şu an kapalı veya süreli paylaşım aktif değil.</div>`;
+        document.getElementById('history-stops-count').textContent = '0 Kayıt';
+        return;
+      }
+
+      const combinedItems = [];
+      (u.zoneEvents || []).forEach((ev) => {
+        combinedItems.push({
+          kind: 'zone_event',
+          ts: ev.timestamp || 0,
+          title: ev.type === 'enter' ? `${ev.zoneName} konumuna ulaştı` : `${ev.zoneName} konumundan ayrıldı`,
+          sub: `${ev.clockStr || formatHourMinute(ev.timestamp)} • ${ev.addressText || ev.zoneName}`,
+          tone: ev.type === 'enter' ? 'emerald' : 'amber'
+        });
+      });
+
+      (u.dwellStops || []).forEach((st) => {
+        combinedItems.push({
+          kind: 'dwell',
+          ts: st.endTime || st.startTime || 0,
+          title: `${formatDurationMinutes(st.durationMin)} bekleme yapıldı`,
+          sub: `${formatHourMinute(st.startTime)} – ${formatHourMinute(st.endTime)} • ${st.lat.toFixed(4)}, ${st.lng.toFixed(4)}`,
+          tone: 'sky'
+        });
+      });
+
+      (u.trail || []).slice(-15).forEach((pt, idx) => {
+        combinedItems.push({
+          kind: 'step',
+          ts: pt.time || 0,
+          title: `Adım noktası #${idx + 1}`,
+          sub: `${formatHourMinute(pt.time)} • ${pt.lat.toFixed(5)}, ${pt.lng.toFixed(5)}`,
+          tone: 'slate'
+        });
+      });
+
+      combinedItems.sort((a, b) => b.ts - a.ts);
+      document.getElementById('history-stops-count').textContent = `${combinedItems.length} Kayıt`;
+
+      if (combinedItems.length === 0) {
+        timelineEl.innerHTML = `<div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center text-xs text-slate-500">Henüz adım noktası, bölge giriş/çıkışı veya bekleme kaydı yok.</div>`;
+        return;
+      }
+
+      timelineEl.innerHTML = combinedItems.slice(0, 30).map((item) => {
+        const badgeStyle = item.tone === 'emerald'
+          ? 'bg-forestDeep-100 text-forestDeep-800 border-forestDeep-200'
+          : item.tone === 'amber'
+            ? 'bg-amber-100 text-amber-900 border-amber-200'
+            : item.tone === 'sky'
+              ? 'bg-sky-100 text-sky-800 border-sky-200'
+              : 'bg-slate-100 text-slate-700 border-slate-200';
+        return `
+          <div class="border rounded-2xl p-2.5 ${badgeStyle}">
+            <p class="text-xs font-extrabold">${escapeHtml(item.title)}</p>
+            <p class="text-[10px] font-mono opacity-85 mt-0.5">${escapeHtml(item.sub)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.getElementById('btn-history-toggle-step-trails').addEventListener('click', () => {
+      const code = state.selectedDetailCode;
+      if (!code) return;
+      state.visibleStepTrailsForCode[code] = !state.visibleStepTrailsForCode[code];
+      const u = state.usersByCode[code];
+      if (u) renderStepMarkersForUser(u);
+      renderPersonHistoryModalContent(code);
       renderAllLists();
     });
 
-    document.getElementById('btn-add-single-person').addEventListener('click', () => {
-      const input = document.getElementById('input-friend-code');
-      addPersonByCode(input.value);
-      input.value = '';
+    document.getElementById('btn-history-share-location').addEventListener('click', () => {
+      const code = state.selectedDetailCode;
+      if (!code || code === state.personalCode) return;
+      const u = state.usersByCode[code];
+      openShareDurationModal(code, u?.name || code, null);
     });
 
     document.getElementById('btn-close-history-modal').addEventListener('click', () => {
@@ -5674,11 +4878,25 @@
     });
 
     document.getElementById('btn-history-fly-to').addEventListener('click', () => {
-      const u = state.usersByCode[state.selectedDetailCode];
+      const code = state.selectedDetailCode;
       document.getElementById('modal-person-history').classList.add('hidden');
-      if (u && typeof u.lat === 'number' && !u.paused && canISeePeerLocation(u)) {
-        map.flyTo({ center: [u.lng, u.lat], zoom: 17, duration: 750 });
-      }
+      state.selectedDetailCode = null;
+      if (code) focusOnUserCode(code);
+    });
+
+    document.getElementById('btn-history-assign-zone').addEventListener('click', () => {
+      const code = state.selectedDetailCode || state.personalCode;
+      document.getElementById('modal-person-history').classList.add('hidden');
+      state.selectedDetailCode = null;
+      openZoneModalForPerson(code);
+    });
+
+    document.getElementById('btn-history-clear-this-person').addEventListener('click', () => {
+      const code = state.selectedDetailCode;
+      if (!code) return;
+      document.getElementById('modal-person-history').classList.add('hidden');
+      state.selectedDetailCode = null;
+      openClearTrailsModal(code);
     });
 
     document.getElementById('btn-history-toggle-family').addEventListener('click', async () => {
@@ -5686,30 +4904,247 @@
       if (!code || code === state.personalCode) return;
       const fam = state.customCircles.find((c) => c.id === DEFAULT_FAMILY_CIRCLE_ID);
       if (!fam) return;
-
-      if (fam.members.includes(code)) {
+      const exists = fam.members.includes(code);
+      if (exists) {
         fam.members = fam.members.filter((c) => c !== code);
-        showToast(`${code} Ortak Aile Çemberinden çıkarıldı`, 'sky');
+        syncMyProfileToCloud();
+        renderAllLists();
+        renderPersonHistoryModalContent(code);
+        showToast('Aile Çemberinden çıkarıldı', 'sky');
       } else {
         fam.members.push(code);
+        if (!state.trackedCodes.includes(code)) state.trackedCodes.push(code);
+        syncMyProfileToCloud();
         await sendFamilyCircleInviteToPeer(code);
-        showToast(`${code} Ortak Aile Çemberine eklendi`, 'emerald');
+        renderAllLists();
+        renderPersonHistoryModalContent(code);
+        showToast('Ortak Aile Çemberine eklendi ve davet gönderildi', 'emerald');
       }
-      syncFamilyCircleFromCustomCircles();
-      persistAccountState();
-      syncMyProfileToCloud();
-      renderAllLists();
-      renderPersonHistoryModalContent(code);
     });
 
     document.getElementById('btn-history-remove-friend').addEventListener('click', () => {
       const code = state.selectedDetailCode;
+      if (!code || code === state.personalCode) return;
       document.getElementById('modal-person-history').classList.add('hidden');
       state.selectedDetailCode = null;
-      if (code && code !== state.personalCode) removeTrackedPerson(code);
+      removeTrackedPerson(code);
     });
 
-    document.getElementById('btn-open-profile-modal').addEventListener('click', openProfileModal);
+    function openClearTrailsModal(preselectedCode = null) {
+      const selectEl = document.getElementById('select-clear-trail-person');
+      const codes = Array.from(new Set([state.personalCode, ...getAllVisibleCodes()]));
+      selectEl.innerHTML = codes.map((c) => {
+        const u = state.usersByCode[c];
+        const label = c === state.personalCode ? `Sen (${state.userName})` : `${u?.name || c} (${c})`;
+        return `<option value="${escapeHtml(c)}">${escapeHtml(label)}</option>`;
+      }).join('');
+      if (preselectedCode && codes.includes(preselectedCode)) {
+        selectEl.value = preselectedCode;
+      } else {
+        selectEl.value = state.personalCode;
+      }
+      document.getElementById('modal-confirm-clear').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-request-clear-trails').addEventListener('click', () => openClearTrailsModal(null));
+    document.getElementById('btn-cancel-clear-trails').addEventListener('click', () => {
+      document.getElementById('modal-confirm-clear').classList.add('hidden');
+    });
+
+    document.getElementById('btn-confirm-clear-trails').addEventListener('click', () => {
+      const targetCode = document.getElementById('select-clear-trail-person').value || state.personalCode;
+      document.getElementById('modal-confirm-clear').classList.add('hidden');
+
+      const targetUser = state.usersByCode[targetCode];
+      if (targetUser) {
+        targetUser.trail = targetUser.lat !== null && targetUser.lng !== null
+          ? [{ lat: targetUser.lat, lng: targetUser.lng, time: Date.now() }]
+          : [];
+        targetUser.dwellStops = [];
+        targetUser.zoneEvents = [];
+        targetUser.totalDistanceM = 0;
+        renderStepMarkersForUser(targetUser);
+      }
+
+      if (targetCode === state.personalCode) {
+        activeDwellCandidate = targetUser && targetUser.lat !== null
+          ? { lat: targetUser.lat, lng: targetUser.lng, startTime: Date.now(), dateKey: getTodayDateKey(), committedStopId: null }
+          : null;
+        if (targetUser) saveLastKnownGps(targetUser.lat, targetUser.lng, targetUser.trail, 0);
+        syncMyProfileToCloud();
+      } else if (state.firebaseReady && state.db && state.auth?.currentUser) {
+        setDoc(doc(state.db, getCollectionPath('users'), targetCode), {
+          trail: targetUser?.trail || [],
+          dwellStops: [],
+          zoneEvents: [],
+          totalDistanceM: 0
+        }, { merge: true }).catch(() => {});
+      }
+
+      if (state.selectedDetailCode === targetCode) renderPersonHistoryModalContent(targetCode);
+      renderAllLists();
+      showToast(`${targetUser?.name || targetCode} kişisinin adım izleri temizlendi`, 'emerald');
+    });
+
+    function populateZoneOwnerSelect(selectedCode = null) {
+      const sel = document.getElementById('select-zone-owner-person');
+      const codes = Array.from(new Set([state.personalCode, ...getAllVisibleCodes()]));
+      sel.innerHTML = codes.map((c) => {
+        const u = state.usersByCode[c];
+        const label = c === state.personalCode ? `Sen (${state.userName})` : `${u?.name || c} (${c})`;
+        return `<option value="${escapeHtml(c)}">${escapeHtml(label)}</option>`;
+      }).join('');
+      sel.value = selectedCode && codes.includes(selectedCode) ? selectedCode : state.personalCode;
+      updateZoneDefaultCoordsFromSelectedOwner();
+    }
+
+    function updateZoneDefaultCoordsFromSelectedOwner() {
+      if (state.pendingZoneCoords) return;
+      const ownerCode = document.getElementById('select-zone-owner-person').value || state.personalCode;
+      const ownerUser = state.usersByCode[ownerCode];
+      if (ownerUser && typeof ownerUser.lat === 'number' && typeof ownerUser.lng === 'number') {
+        document.getElementById('zone-coords-status').textContent = `${ownerUser.name} (${ownerUser.lat.toFixed(4)}, ${ownerUser.lng.toFixed(4)})`;
+      } else {
+        const center = map.getCenter();
+        document.getElementById('zone-coords-status').textContent = `Harita Orta (${center.lat.toFixed(4)}, ${center.lng.toFixed(4)})`;
+      }
+    }
+
+    document.getElementById('select-zone-owner-person').addEventListener('change', () => {
+      state.pendingZoneCoords = null;
+      updateZoneDefaultCoordsFromSelectedOwner();
+    });
+
+    function openZoneModalForPerson(ownerCode = null) {
+      state.pendingZoneCoords = null;
+      document.getElementById('input-zone-name').value = '';
+      populateZoneOwnerSelect(ownerCode);
+      document.getElementById('modal-create-zone').classList.remove('hidden');
+    }
+
+    document.getElementById('btn-open-zone-modal').addEventListener('click', () => openZoneModalForPerson(null));
+    document.getElementById('btn-close-zone-modal').addEventListener('click', () => document.getElementById('modal-create-zone').classList.add('hidden'));
+
+    document.querySelectorAll('.zone-preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => { document.getElementById('input-zone-name').value = btn.dataset.zonePreset; });
+    });
+
+    document.getElementById('btn-zone-person-gps').addEventListener('click', () => {
+      state.pendingZoneCoords = null;
+      updateZoneDefaultCoordsFromSelectedOwner();
+      showToast('Seçili kişinin mevcut konumu baz alındı', 'sky');
+    });
+
+    document.getElementById('btn-zone-pick-on-map').addEventListener('click', () => {
+      state.pickingZoneOnMap = true;
+      document.getElementById('modal-create-zone').classList.add('hidden');
+      document.getElementById('geofence-pick-banner').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-cancel-pick-zone').addEventListener('click', () => {
+      state.pickingZoneOnMap = false;
+      document.getElementById('geofence-pick-banner').classList.add('hidden');
+      document.getElementById('modal-create-zone').classList.remove('hidden');
+    });
+
+    map.on('click', (e) => {
+      if (!state.pickingZoneOnMap) return;
+      state.pickingZoneOnMap = false;
+      state.pendingZoneCoords = { lat: e.lngLat.lat, lng: e.lngLat.lng };
+      document.getElementById('geofence-pick-banner').classList.add('hidden');
+      document.getElementById('zone-coords-status').textContent = `${e.lngLat.lat.toFixed(4)}, ${e.lngLat.lng.toFixed(4)}`;
+      document.getElementById('modal-create-zone').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-save-zone').addEventListener('click', async () => {
+      const name = document.getElementById('input-zone-name').value.trim();
+      if (!name) { showToast('Lütfen konum adını girin (Ev, İş, Okul...)', 'amber'); return; }
+
+      const targetCode = document.getElementById('select-zone-owner-person').value || state.personalCode;
+      const targetUser = state.usersByCode[targetCode];
+      const mapCenter = map.getCenter();
+
+      let coords = state.pendingZoneCoords;
+      if (!coords) {
+        if (targetUser && typeof targetUser.lat === 'number' && typeof targetUser.lng === 'number') {
+          coords = { lat: targetUser.lat, lng: targetUser.lng };
+        } else {
+          coords = { lat: mapCenter.lat, lng: mapCenter.lng };
+        }
+      }
+
+      const zoneId = 'zone_' + Date.now().toString(36);
+      const zoneObj = {
+        id: zoneId,
+        name,
+        targetCode,
+        targetName: targetUser?.name || targetCode,
+        lat: coords.lat,
+        lng: coords.lng,
+        radius: ZONE_TRIGGER_RADIUS_M,
+        address: name
+      };
+
+      state.geofences[zoneId] = zoneObj;
+      state.pendingZoneCoords = null;
+      delete state.zonePresence[`${targetCode}_${zoneId}`];
+
+      renderZoneOnMap(zoneObj);
+      syncMyProfileToCloud();
+      renderAllLists();
+      document.getElementById('modal-create-zone').classList.add('hidden');
+      showToast(`${getZoneOwnerDisplayName(zoneObj)} için "${name}" yeşil konum işareti eklendi`, 'emerald');
+
+      const resolvedAddr = await resolveReadableAddress(coords.lat, coords.lng, name);
+      if (state.geofences[zoneId]) {
+        state.geofences[zoneId].address = resolvedAddr;
+        state.cachedAddressByZoneId[zoneId] = resolvedAddr;
+        syncMyProfileToCloud();
+        renderAllLists();
+      }
+    });
+
+    /* =========================================================================
+       13. İŞARETÇİ ÖZELLEŞTİRME, AYARLAR & ALT PANEL
+       ========================================================================= */
+    function renderProfileCustomizers() {
+      const colorContainer = document.getElementById('profile-color-options');
+      colorContainer.innerHTML = PIN_COLORS.map((hex) => {
+        const selected = state.draftPinColor === hex;
+        return `<button type="button" data-pin-color="${hex}" class="w-8 h-8 rounded-full transition transform ${selected ? 'scale-110 ring-2 ring-offset-2 ring-slate-900' : 'hover:scale-105'}" style="background-color:${hex};"></button>`;
+      }).join('');
+
+      colorContainer.querySelectorAll('[data-pin-color]').forEach((btn) => {
+        btn.addEventListener('click', () => { state.draftPinColor = btn.dataset.pinColor; renderProfileCustomizers(); });
+      });
+
+      const symbolContainer = document.getElementById('profile-symbol-options');
+      symbolContainer.innerHTML = Object.entries(CUSTOM_SYMBOLS).map(([key, item]) => {
+        const selected = state.draftPinSymbol === key;
+        const cls = selected
+          ? 'py-2 px-2 rounded-xl border border-sky-600 bg-sky-50 text-sky-900 text-[11px] font-extrabold flex items-center justify-center gap-1.5 shadow-sm'
+          : 'py-2 px-2 rounded-xl border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 text-[11px] font-bold flex items-center justify-center gap-1.5';
+        return `<button type="button" data-pin-symbol="${key}" class="${cls}"><span class="w-4 h-4 flex items-center justify-center">${item.svg}</span><span>${item.label}</span></button>`;
+      }).join('');
+
+      symbolContainer.querySelectorAll('[data-pin-symbol]').forEach((btn) => {
+        btn.addEventListener('click', () => { state.draftPinSymbol = btn.dataset.pinSymbol; renderProfileCustomizers(); });
+      });
+
+      const previewBadge = document.getElementById('pin-live-preview-badge');
+      previewBadge.style.backgroundColor = state.draftPinColor;
+      previewBadge.innerHTML = state.draftPinSymbol !== 'initials' && CUSTOM_SYMBOLS[state.draftPinSymbol]
+        ? `<div class="w-6 h-6 text-white flex items-center justify-center">${CUSTOM_SYMBOLS[state.draftPinSymbol].svg}</div>`
+        : `<span class="text-sm font-extrabold text-white">${escapeHtml(getInitials(state.userName))}</span>`;
+      document.getElementById('pin-live-preview-name').textContent = state.userName;
+    }
+
+    document.getElementById('btn-open-profile-modal').addEventListener('click', () => {
+      state.draftPinColor = state.userColor;
+      state.draftPinSymbol = state.userSymbol;
+      renderProfileCustomizers();
+      document.getElementById('modal-profile-settings').classList.remove('hidden');
+    });
     document.getElementById('btn-close-profile-modal').addEventListener('click', () => document.getElementById('modal-profile-settings').classList.add('hidden'));
     document.getElementById('btn-save-profile-settings').addEventListener('click', () => {
       state.userColor = state.draftPinColor;
@@ -5717,39 +5152,44 @@
       document.getElementById('modal-profile-settings').classList.add('hidden');
       syncMyProfileToCloud();
       renderAllLists();
-      showToast('Konum işaretçisi güncellendi', 'emerald');
+      showToast('Konum işaretçiniz güncellendi', 'emerald');
     });
 
-    document.getElementById('btn-open-settings-modal').addEventListener('click', openAccountSettingsModal);
+    document.getElementById('btn-open-settings-modal').addEventListener('click', () => {
+      document.getElementById('settings-username').value = state.username;
+      document.getElementById('settings-display-name').value = state.userName;
+      document.getElementById('settings-new-password').value = '';
+      document.getElementById('settings-error-msg').classList.add('hidden');
+      updateBatteryUI();
+      updateNotificationSettingsUI();
+      document.getElementById('modal-account-settings').classList.remove('hidden');
+    });
     document.getElementById('btn-close-settings-modal').addEventListener('click', () => document.getElementById('modal-account-settings').classList.add('hidden'));
 
-    document.getElementById('btn-toggle-notif-master').addEventListener('click', async () => {
+    document.getElementById('btn-request-os-notif-in-settings').addEventListener('click', async () => {
+      await requestSystemNotificationPermission();
+    });
+
+    document.getElementById('btn-banner-enable-notif').addEventListener('click', async () => {
+      await requestSystemNotificationPermission();
+    });
+
+    document.getElementById('btn-toggle-notif-master').addEventListener('click', () => {
       state.notifMasterEnabled = !state.notifMasterEnabled;
       updateNotificationSettingsUI();
       persistAccountState();
-      if (state.notifMasterEnabled) {
-        await registerWebPushSubscriptionWithWorker(false);
-      } else {
-        await unregisterWebPushSubscriptionFromWorker(state.personalCode);
-      }
-      syncMyProfileToCloud();
+      showToast(state.notifMasterEnabled ? 'Bildirimler açıldı' : 'Tüm bildirimler kapatıldı', 'sky');
     });
 
-    document.getElementById('btn-toggle-notif-self').addEventListener('click', async () => {
+    document.getElementById('btn-toggle-notif-self').addEventListener('click', () => {
       state.notifToSelfEnabled = !state.notifToSelfEnabled;
       updateNotificationSettingsUI();
       persistAccountState();
-      if (state.notifToSelfEnabled) {
-        await registerWebPushSubscriptionWithWorker(false);
-      } else {
-        await unregisterWebPushSubscriptionFromWorker(state.personalCode);
-      }
     });
 
     document.getElementById('btn-toggle-notif-peer').addEventListener('click', () => {
       state.notifToPeerEnabled = !state.notifToPeerEnabled;
       updateNotificationSettingsUI();
-      persistAccountState();
       syncMyProfileToCloud();
     });
 
@@ -5767,28 +5207,103 @@
       showToast('Özel Orbis bildirim sesi çalındı', 'sky');
     });
 
+    document.getElementById('btn-quick-battery-settings').addEventListener('click', () => {
+      if (state.batteryPermissionGranted) {
+        queryDeviceBatteryHardware();
+        showToast('Pil sensörü güncellendi', 'sky');
+      } else {
+        openBatteryPermissionModal();
+      }
+    });
+
+    document.getElementById('btn-toggle-battery-permission').addEventListener('click', async () => {
+      if (state.batteryPermissionGranted) {
+        state.batteryPermissionGranted = false;
+        state.batteryLevel = null;
+        state.batteryCharging = false;
+        updateBatteryUI();
+        syncMyProfileToCloud();
+        renderAllLists();
+        showToast('Pil izni kapatıldı', 'sky');
+      } else {
+        openBatteryPermissionModal();
+      }
+    });
+
+    document.getElementById('btn-deny-battery-perm').addEventListener('click', () => {
+      document.getElementById('modal-battery-permission').classList.add('hidden');
+      state.batteryPermissionGranted = false;
+      state.batteryLevel = null;
+      state.batteryCharging = false;
+      updateBatteryUI();
+    });
+
+    document.getElementById('btn-approve-battery-perm').addEventListener('click', async () => {
+      document.getElementById('modal-battery-permission').classList.add('hidden');
+      state.batteryPermissionGranted = true;
+      await initBatteryMonitor();
+      syncMyProfileToCloud();
+      renderAllLists();
+      if (state.batteryHardwareSupported === true && typeof state.batteryLevel === 'number') {
+        showToast(`Pil izni verildi • Şarj: %${state.batteryLevel}`, 'emerald');
+      } else {
+        showToast('Pil izni verildi (tarayıcı pil yüzdesi sensörünü desteklemiyor)', 'amber');
+      }
+    });
+
+    async function applyAccountChanges(newUsername, newDisplayName, newPasswordHashOrNull) {
+      const oldUsername = state.username;
+      const oldCode = state.personalCode;
+      const accounts = loadAccountsMap();
+
+      if (newUsername !== oldUsername) {
+        const cloudDup = await fetchCloudAccount(newUsername);
+        if (accounts[newUsername] || cloudDup) {
+          const errEl = document.getElementById('settings-error-msg');
+          errEl.textContent = 'Bu kullanıcı adı başka bir hesapta kullanılıyor.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (accounts[oldUsername]) delete accounts[oldUsername];
+        if (state.firebaseReady && state.db && state.auth?.currentUser && oldUsername) {
+          await deleteDoc(doc(state.db, getCollectionPath('accounts'), oldUsername)).catch(() => {});
+        }
+        state.username = newUsername;
+        saveActiveSessionUsername(newUsername);
+      }
+
+      state.userName = newDisplayName || newUsername;
+      if (newPasswordHashOrNull) state.passwordHash = newPasswordHashOrNull;
+
+      const me = state.usersByCode[oldCode];
+      if (me) me.name = state.userName;
+
+      syncMyProfileToCloud();
+      renderAllLists();
+      document.getElementById('modal-account-settings').classList.add('hidden');
+      showToast('Hesap ayarları kaydedildi', 'emerald');
+    }
+
     document.getElementById('btn-save-account-settings').addEventListener('click', () => {
-      const nextUsername = document.getElementById('settings-username').value.trim().toLowerCase();
-      const nextDisplayName = document.getElementById('settings-display-name').value.trim();
-      const nextPassword = document.getElementById('settings-new-password').value;
+      const newUsername = document.getElementById('settings-username').value.trim().toLowerCase();
+      const newDisplayName = document.getElementById('settings-display-name').value.trim();
+      const newPassword = document.getElementById('settings-new-password').value;
       const errEl = document.getElementById('settings-error-msg');
       errEl.classList.add('hidden');
 
-      if (!nextUsername || nextUsername.length < 3 || !/^[a-z0-9._-]+$/.test(nextUsername)) {
-        errEl.textContent = 'Geçerli bir kullanıcı adı girin (en az 3 karakter).';
-        errEl.classList.remove('hidden');
-        return;
-      }
+      if (!newUsername) { errEl.textContent = 'Kullanıcı adı boş bırakılamaz.'; errEl.classList.remove('hidden'); return; }
 
-      if (nextPassword && nextPassword.length > 0) {
-        const pwdErr = validatePasswordPolicy(nextPassword);
+      let nextHash = null;
+      if (newPassword.length > 0) {
+        const pwdErr = validatePasswordPolicy(newPassword);
         if (pwdErr) { errEl.textContent = pwdErr; errEl.classList.remove('hidden'); return; }
-        state.pendingAccountSavePayload = { nextUsername, nextDisplayName, nextPassword };
+        nextHash = hashPassword(newPassword);
+        state.pendingAccountSavePayload = { newUsername, newDisplayName, nextHash };
         document.getElementById('modal-confirm-password').classList.remove('hidden');
         return;
       }
 
-      applyAccountSettingsChanges(nextUsername, nextDisplayName, null);
+      applyAccountChanges(newUsername, newDisplayName, null);
     });
 
     document.getElementById('btn-cancel-pwd-change').addEventListener('click', () => {
@@ -5797,15 +5312,18 @@
     });
 
     document.getElementById('btn-confirm-pwd-change').addEventListener('click', () => {
-      if (!state.pendingAccountSavePayload) return;
-      const { nextUsername, nextDisplayName, nextPassword } = state.pendingAccountSavePayload;
+      const p = state.pendingAccountSavePayload;
       state.pendingAccountSavePayload = null;
-      applyAccountSettingsChanges(nextUsername, nextDisplayName, nextPassword);
+      document.getElementById('modal-confirm-password').classList.add('hidden');
+      if (p) applyAccountChanges(p.newUsername, p.newDisplayName, p.nextHash);
     });
 
     document.getElementById('btn-logout-account').addEventListener('click', () => document.getElementById('modal-confirm-logout').classList.remove('hidden'));
     document.getElementById('btn-cancel-logout').addEventListener('click', () => document.getElementById('modal-confirm-logout').classList.add('hidden'));
-    document.getElementById('btn-confirm-logout').addEventListener('click', logoutFromAccount);
+    document.getElementById('btn-confirm-logout').addEventListener('click', () => {
+      document.getElementById('modal-confirm-logout').classList.add('hidden');
+      logoutFromAccount();
+    });
 
     document.getElementById('btn-open-delete-account-modal').addEventListener('click', () => {
       document.getElementById('delete-account-password').value = '';
@@ -5814,39 +5332,217 @@
     });
     document.getElementById('btn-cancel-delete-account').addEventListener('click', () => document.getElementById('modal-confirm-delete-account').classList.add('hidden'));
     document.getElementById('btn-confirm-delete-account').addEventListener('click', () => {
-      const enteredPwd = document.getElementById('delete-account-password').value;
-      const errEl = document.getElementById('delete-account-error');
-      if (!enteredPwd || hashPassword(enteredPwd) !== state.passwordHash) {
-        errEl.textContent = 'Mevcut şifreniz doğrulanamadı.';
-        errEl.classList.remove('hidden');
-        return;
-      }
-      deleteAccountPermanently();
+      permanentlyDeleteAccount(document.getElementById('delete-account-password').value);
     });
 
-    /* =========================================================================
-       19. BAŞLATMA
-       ========================================================================= */
-    switchAuthTab('login');
+    document.getElementById('btn-header-layer').addEventListener('click', () => {
+      const order = ['orbis_light', 'standard', 'satellite'];
+      const next = order[(order.indexOf(state.activeLayer) + 1) % order.length];
+      setMapLayer(next);
+      showToast(`Harita görünümü: ${MAP_LAYERS[next].shortLabel}`, 'sky');
+    });
 
-    (async () => {
-      const activeUser = loadActiveSessionUsername();
-      const accounts = loadAccountsMap();
+    document.querySelectorAll('.map-layer-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        setMapLayer(btn.dataset.mapLayer);
+        showToast(`Harita görünümü: ${MAP_LAYERS[btn.dataset.mapLayer].shortLabel}`, 'sky');
+      });
+    });
 
-      if (activeUser && accounts[activeUser]) {
-        completeAuthentication(accounts[activeUser]);
-        await initFirebaseEngine();
-        const cloudLatest = await fetchCloudAccount(activeUser);
-        if (cloudLatest) {
-          applyAccountToState(cloudLatest);
-          persistAccountState();
-          renderAllLists();
-          await runForegroundDeltaSync(true);
-        }
-      } else {
-        document.documentElement.classList.remove('orbis-authed-boot');
-        await initFirebaseEngine();
+    document.getElementById('btn-header-sound').addEventListener('click', () => {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('icon-sound-active').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('icon-sound-muted').classList.toggle('hidden', state.soundEnabled);
+      persistAccountState();
+      if (state.soundEnabled) playNotificationTone('enter', true);
+      showToast(state.soundEnabled ? 'Uyarı sesi aktif' : 'Uyarı sesi kapatıldı', 'sky');
+    });
+
+    function copyPersonalCode() {
+      const code = state.personalCode;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).catch(() => {});
+      showToast(`Kişisel takip kodunuz kopyalandı: ${code}`, 'emerald');
+    }
+    document.getElementById('btn-header-code').addEventListener('click', copyPersonalCode);
+    document.getElementById('btn-copy-my-code').addEventListener('click', copyPersonalCode);
+
+    document.getElementById('btn-add-single-person').addEventListener('click', () => {
+      addPersonByCode(friendCodeInputEl.value);
+      friendCodeInputEl.value = '';
+    });
+
+    friendCodeInputEl.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addPersonByCode(friendCodeInputEl.value);
+        friendCodeInputEl.value = '';
       }
+    });
+
+    document.getElementById('btn-toggle-privacy').addEventListener('click', () => {
+      state.isPaused = !state.isPaused;
+      const dot = document.getElementById('privacy-dot');
+      const text = document.getElementById('privacy-text');
+      const btn = document.getElementById('btn-toggle-privacy');
+      if (state.isPaused) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        text.textContent = 'Konum Kapalı';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-slate-100 border border-slate-300 text-slate-600 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
+        showToast('Canlı konum paylaşımı kapatıldı', 'amber');
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-forestDeep-600';
+        text.textContent = 'Konum Açık';
+        btn.className = 'px-3 py-1.5 rounded-xl bg-forestDeep-50 hover:bg-forestDeep-100 border border-forestDeep-600/30 text-forestDeep-700 font-bold text-xs flex items-center gap-1.5 transition active:scale-95';
+        pollGpsOnce();
+        showToast('Canlı konum paylaşımı açıldı', 'emerald');
+      }
+      updateMyTelemetryHeader();
+      syncMyProfileToCloud();
+      renderAllLists();
+    });
+
+    function focusOnUserCode(code) {
+      const u = state.usersByCode[code];
+      if (!u || !canISeePeerLocation(u) || typeof u.lat !== 'number' || typeof u.lng !== 'number') {
+        showToast('Bu kişinin şu an aktif konum paylaşımı yok', 'amber');
+        return;
+      }
+      map.flyTo({ center: [u.lng, u.lat], zoom: 17, duration: 750 });
+    }
+
+    document.getElementById('btn-focus-me').addEventListener('click', () => {
+      pollGpsOnce();
+      focusOnUserCode(state.personalCode);
+    });
+
+    document.getElementById('btn-fit-everyone').addEventListener('click', () => {
+      const coords = Object.values(state.usersByCode)
+        .filter((u) => canISeePeerLocation(u) && !u.paused && typeof u.lat === 'number' && typeof u.lng === 'number')
+        .map((u) => [u.lng, u.lat]);
+      if (coords.length === 0) return;
+      if (coords.length === 1) { map.flyTo({ center: coords[0], zoom: 16, duration: 750 }); return; }
+      const bounds = new maplibregl.LngLatBounds();
+      coords.forEach((c) => bounds.extend(c));
+      map.fitBounds(bounds, { padding: 80, maxZoom: 17, duration: 800 });
+    });
+
+    const sheetEl = document.getElementById('bottom-sheet');
+    const sheetDragZone = document.getElementById('sheet-drag-zone');
+    const sheetArrowIcon = document.getElementById('sheet-arrow-icon');
+
+    function setBottomSheetPreset(preset) {
+      state.sheetHeightPreset = preset;
+      const isLg = window.innerWidth >= 1024;
+      if (isLg) {
+        sheetEl.style.height = '';
+        sheetEl.classList.toggle('lg-collapsed', preset === 'collapsed');
+        sheetArrowIcon.style.transform = preset === 'collapsed' ? 'rotate(180deg)' : 'rotate(0deg)';
+        return;
+      }
+      sheetEl.classList.remove('lg-collapsed');
+      if (preset === 'collapsed') { sheetEl.style.height = '76px'; sheetArrowIcon.style.transform = 'rotate(180deg)'; }
+      else if (preset === 'full') { sheetEl.style.height = '82dvh'; sheetArrowIcon.style.transform = 'rotate(0deg)'; }
+      else { sheetEl.style.height = '44dvh'; sheetArrowIcon.style.transform = 'rotate(0deg)'; }
+    }
+
+    document.getElementById('btn-toggle-sheet-size').addEventListener('click', (e) => {
+      e.stopPropagation();
+      setBottomSheetPreset(state.sheetHeightPreset === 'collapsed' ? 'half' : 'collapsed');
+    });
+
+    let dragStartY = 0;
+    let dragStartHeight = 0;
+    let isDraggingSheet = false;
+
+    sheetDragZone.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button')) return;
+      if (window.innerWidth >= 1024) {
+        setBottomSheetPreset(state.sheetHeightPreset === 'collapsed' ? 'half' : 'collapsed');
+        return;
+      }
+      isDraggingSheet = true;
+      dragStartY = e.clientY;
+      dragStartHeight = sheetEl.getBoundingClientRect().height;
+      sheetEl.classList.add('dragging');
+      sheetDragZone.setPointerCapture(e.pointerId);
+    });
+
+    sheetDragZone.addEventListener('pointermove', (e) => {
+      if (!isDraggingSheet) return;
+      const deltaY = dragStartY - e.clientY;
+      const maxH = window.innerHeight * 0.84;
+      const nextH = Math.min(maxH, Math.max(76, dragStartHeight + deltaY));
+      sheetEl.style.height = `${nextH}px`;
+    });
+
+    const endSheetDrag = (e) => {
+      if (!isDraggingSheet) return;
+      isDraggingSheet = false;
+      sheetEl.classList.remove('dragging');
+      try { sheetDragZone.releasePointerCapture(e.pointerId); } catch {}
+      const currentH = sheetEl.getBoundingClientRect().height;
+      const vh = window.innerHeight;
+      if (currentH < 135) setBottomSheetPreset('collapsed');
+      else if (currentH > vh * 0.62) setBottomSheetPreset('full');
+      else setBottomSheetPreset('half');
+    };
+    sheetDragZone.addEventListener('pointerup', endSheetDrag);
+    sheetDragZone.addEventListener('pointercancel', endSheetDrag);
+
+    document.getElementById('btn-install-pwa-app').addEventListener('click', async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          try { localStorage.setItem(PWA_INSTALLED_KEY, '1'); } catch {}
+          updatePwaInstallBannerVisibility();
+          showToast('Orbis ana ekranınıza uygulama ve widget olarak eklendi', 'emerald');
+        }
+        deferredInstallPrompt = null;
+        return;
+      }
+      document.getElementById('modal-install-pwa-guide').classList.remove('hidden');
+    });
+
+    document.getElementById('btn-close-pwa-guide').addEventListener('click', () => document.getElementById('modal-install-pwa-guide').classList.add('hidden'));
+    document.getElementById('btn-ok-pwa-guide').addEventListener('click', () => document.getElementById('modal-install-pwa-guide').classList.add('hidden'));
+
+    function showToast(message, tone = 'sky') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const palette = tone === 'emerald'
+        ? 'bg-forestDeep-900 text-white border-emerald-400/40'
+        : tone === 'amber'
+          ? 'bg-amber-950 text-amber-100 border-amber-400/40'
+          : 'glass-dark text-white';
+      toast.className = `animate-toast pointer-events-auto max-w-sm w-full px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs font-bold ${palette}`;
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-sky-400 shrink-0"></span><span class="leading-snug">${escapeHtml(message)}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => { toast.style.opacity = '0'; toast.style.transition = 'opacity 0.25s ease'; setTimeout(() => toast.remove(), 260); }, 3400);
+    }
+
+    (async function bootApp() {
+      const savedUsername = loadActiveSessionUsername();
+      if (savedUsername) {
+        const accounts = loadAccountsMap();
+        let savedAcc = accounts[savedUsername];
+        if (!savedAcc) {
+          await initFirebaseEngine();
+          savedAcc = await fetchCloudAccount(savedUsername);
+          if (savedAcc) { accounts[savedUsername] = savedAcc; saveAccountsMap(accounts); }
+        } else {
+          initFirebaseEngine();
+        }
+
+        if (savedAcc) {
+          enterAuthenticatedApp(savedAcc, false);
+          return;
+        }
+        saveActiveSessionUsername(null);
+      }
+
+      switchAuthTab('login');
+      initFirebaseEngine();
     })();
   </script>
 </body>
